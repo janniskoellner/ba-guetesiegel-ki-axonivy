@@ -1,0 +1,261 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A1F2FFC9D5A7000",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "FachlichePruefung.FachlichePruefung.FachlichePruefungData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start()",
+      "config" : {
+        "signature" : "start",
+        "result" : {
+          "params" : [ {
+            "name" : "entscheidung",
+            "type" : "String",
+            "desc" : "Entscheidung des Bauleiters"
+          }, {
+            "name" : "einbehaltProzent",
+            "type" : "java.lang.Double",
+            "desc" : "Einbehalt in Prozent"
+          }, {
+            "name" : "neueProjektnummer",
+            "type" : "String",
+            "desc" : "Zielprojekt bei Neuzuweisung"
+          }, {
+            "name" : "neuerBauleiter",
+            "type" : "String",
+            "desc" : "Zielbauleiter bei Neuzuweisung"
+          }, {
+            "name" : "ablehnungsgrund",
+            "type" : "String",
+            "desc" : "Grund der Ablehnung"
+          }, {
+            "name" : "emailAnLieferant",
+            "type" : "Boolean",
+            "desc" : "E-Mail an Lieferant senden"
+          }, {
+            "name" : "begruendung",
+            "type" : "String",
+            "desc" : "Begruendung der Entscheidung"
+          } ],
+          "map" : {
+            "result.entscheidung" : "in.entscheidung",
+            "result.einbehaltProzent" : "in.pruefung.sicherheitseinbehaltProzent",
+            "result.neueProjektnummer" : "in.neueProjektnummer",
+            "result.neuerBauleiter" : "in.neuerBauleiter",
+            "result.ablehnungsgrund" : "in.ablehnungsgrund",
+            "result.emailAnLieferant" : "in.emailAnLieferant",
+            "result.begruendung" : "in.begruendung"
+          }
+        },
+        "guid" : "1A1F2FFC9D710000"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f6" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "Script",
+      "name" : "Mock-Daten initialisieren",
+      "config" : {
+        "output" : {
+          "code" : [
+            "in.rechnungssteller = \"Bauzentrum Rüppel GmbH\";",
+            "in.rechnungsnummer = \"KSR 2841269\";",
+            "in.rechnungsdatum = new ch.ivyteam.ivy.scripting.objects.Date(2026, 11, 6);",
+            "in.rechnungsbetrag = 494.33;",
+            "in.empfaenger = \"Wilhelm Pulver Baudekoration GmbH & Co. KG\";",
+            "in.projekt = \"3969 - Nordring 40, Groß-Gerau\";",
+            "in.rechnungsart = \"MATERIAL\";",
+            "",
+            "// Positionen, Summen, Einbehalte und fruehere Rechnungen: zentrale Mockdaten (Java)",
+            "in.pruefung = pvb_rechnungseingang.mock.MockDaten.pruefergebnisBauleiter();",
+            "in.dokumente = pvb_rechnungseingang.mock.MockDaten.dokumente();",
+            "",
+            "in.neueProjektnummer = \"\";",
+            "in.neuerBauleiter = \"\";",
+            "in.ablehnungsgrund = \"\";",
+            "in.emailAnLieferant = false;",
+            "in.begruendung = \"\";",
+            "in.entscheidung = \"\";"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 256, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f17", "to" : "f25" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 608, "y" : 64 }
+      }
+    }, {
+      "id" : "f7",
+      "type" : "HtmlDialogEventStart",
+      "name" : "freigeben",
+      "config" : {
+        "guid" : "1A1F2FFC9D710001"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f18", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "Script",
+      "name" : "Freigabe setzen",
+      "config" : {
+        "output" : {
+          "code" : [
+            "in.entscheidung = \"FREIGEGEBEN\";"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 256, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f9" }
+      ]
+    }, {
+      "id" : "f9",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 416, "y" : 160 }
+      }
+    }, {
+      "id" : "f10",
+      "type" : "HtmlDialogEventStart",
+      "name" : "neuZuweisen",
+      "config" : {
+        "guid" : "1A1F2FFC9D710002"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 256 }
+      },
+      "connect" : [
+        { "id" : "f20", "to" : "f11" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "Script",
+      "name" : "Neuzuweisung setzen",
+      "config" : {
+        "output" : {
+          "code" : [
+            "in.entscheidung = \"NEU_ZUGEWIESEN\";"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 256, "y" : 256 }
+      },
+      "connect" : [
+        { "id" : "f21", "to" : "f12" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 416, "y" : 256 }
+      }
+    }, {
+      "id" : "f13",
+      "type" : "HtmlDialogEventStart",
+      "name" : "ablehnen",
+      "config" : {
+        "guid" : "1A1F2FFC9D710003"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 352 }
+      },
+      "connect" : [
+        { "id" : "f22", "to" : "f14" }
+      ]
+    }, {
+      "id" : "f14",
+      "type" : "Script",
+      "name" : "Ablehnung setzen",
+      "config" : {
+        "output" : {
+          "code" : [
+            "in.entscheidung = \"ABGELEHNT\";"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 256, "y" : 352 }
+      },
+      "connect" : [
+        { "id" : "f23", "to" : "f15" }
+      ]
+    }, {
+      "id" : "f15",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 416, "y" : 352 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "1A1F2FFC9D710004"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 448 }
+      },
+      "connect" : [
+        { "id" : "f5", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 416, "y" : 448 }
+      }
+    }, {
+      "id" : "f25",
+      "type" : "Script",
+      "name" : "Kürzungssummen berechnen",
+      "config" : {
+        "output" : {
+          "code" : [
+            "pvb_rechnungseingang.pruefung.KuerzungRechner.berechne(in.pruefung);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 432, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f27", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f24",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "kuerzungenBerechnen()",
+      "config" : {
+        "signature" : "kuerzungenBerechnen",
+        "guid" : "1A1F2FFC9D710005"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 544 }
+      },
+      "connect" : [
+        { "id" : "f26", "to" : "f25", "via" : [ { "x" : 528, "y" : 544 }, { "x" : 528, "y" : 112 } ] }
+      ]
+    } ]
+}

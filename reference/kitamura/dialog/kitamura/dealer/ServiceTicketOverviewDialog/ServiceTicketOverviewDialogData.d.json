@@ -1,0 +1,59 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ServiceTicketOverviewDialogData",
+  "namespace" : "kitamura.dealer.ServiceTicketOverviewDialog",
+  "fields" : [ {
+    "name" : "internalView",
+    "type" : "Boolean",
+    "modifiers" : [ ],
+    "comment" : "Which side of the portal is reading: false is the dealer looking at their own tickets, true is Kitamura looking at the whole network. The calling process sets it - the dialog never works it out from the session, so a dealer cannot end up on the internal list"
+  }, {
+    "name" : "dealer",
+    "type" : "kitamura.dealer.Dealer",
+    "modifiers" : [ ],
+    "comment" : "The dealer whose tickets are shown, taken from the signed in user; empty on the internal view, where the list is not one dealer's"
+  }, {
+    "name" : "dealerCount",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "How many dealers the internal list covers, said in the header band instead of a single dealer name"
+  }, {
+    "name" : "allTickets",
+    "type" : "java.util.List<kitamura.dealer.ServiceTicketRow>",
+    "modifiers" : [ ],
+    "comment" : "Every ticket of that dealer, the newest one first - the filter never touches this list, so it can always be gone back to"
+  }, {
+    "name" : "tickets",
+    "type" : "java.util.List<kitamura.dealer.ServiceTicketRow>",
+    "modifiers" : [ ],
+    "comment" : "What the table shows: the tickets that are left over after status and search"
+  }, {
+    "name" : "statusFilter",
+    "modifiers" : [ ],
+    "comment" : "The status the list is narrowed down to, empty for every status"
+  }, {
+    "name" : "searchText",
+    "modifiers" : [ ],
+    "comment" : "What the dealer typed into the search: ticket number, serial number, customer, subject, error code or technician"
+  }, {
+    "name" : "totalCount",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "How many tickets the dealer has altogether - counted over all tickets, so the figure does not move when the list is filtered"
+  }, {
+    "name" : "openCount",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "How many of them are still being worked on"
+  }, {
+    "name" : "machineDownCount",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "How many open tickets are about a machine that cannot produce - the figure service acts on first"
+  }, {
+    "name" : "waitingCount",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "How many tickets are back with the dealer because service asked for more information"
+  } ]
+}

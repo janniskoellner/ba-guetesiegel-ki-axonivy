@@ -1,0 +1,31 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "DashboardNotice",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "publishedOn",
+    "type" : "java.time.LocalDate",
+    "modifiers" : [ ],
+    "comment" : "Day Kitamura published the notice"
+  }, {
+    "name" : "publishedOnText",
+    "modifiers" : [ ],
+    "comment" : "That day as dd.MM.yyyy, put into words here because the Ivy date converter does not know java.time"
+  }, {
+    "name" : "category",
+    "modifiers" : [ ],
+    "comment" : "What the notice is about, e.g. price list, product or service"
+  }, {
+    "name" : "title",
+    "modifiers" : [ ],
+    "comment" : "Headline of the notice"
+  }, {
+    "name" : "text",
+    "modifiers" : [ ],
+    "comment" : "The notice itself, a sentence or two"
+  }, {
+    "name" : "icon",
+    "modifiers" : [ ],
+    "comment" : "Streamline icon class the notice is marked with"
+  } ]
+}

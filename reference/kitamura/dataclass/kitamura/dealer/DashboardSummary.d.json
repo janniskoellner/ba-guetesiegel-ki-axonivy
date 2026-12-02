@@ -1,0 +1,65 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "DashboardSummary",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "openOrders",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "Orders of this dealer that have not been delivered yet"
+  }, {
+    "name" : "orderCount",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "Number of orders the dealer placed in the chosen period"
+  }, {
+    "name" : "orderVolume",
+    "type" : "java.lang.Double",
+    "modifiers" : [ ],
+    "comment" : "What those orders add up to, in the currency of the dealer"
+  }, {
+    "name" : "orderVolumeTrendPercent",
+    "type" : "java.lang.Double",
+    "modifiers" : [ ],
+    "comment" : "How the volume compares to the period of the same length before it, in percent"
+  }, {
+    "name" : "averageOrderValue",
+    "type" : "java.lang.Double",
+    "modifiers" : [ ],
+    "comment" : "Volume divided by the number of orders of the period"
+  }, {
+    "name" : "openClaims",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "Warranty claims of this dealer that are not closed yet"
+  }, {
+    "name" : "claimCount",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "Warranty claims the dealer reported altogether"
+  }, {
+    "name" : "installedMachines",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "Machines this dealer has installed at customers"
+  }, {
+    "name" : "machinesInWarranty",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "How many of them are still covered by the warranty"
+  }, {
+    "name" : "servicesDue",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "Machines whose next service is due within the next 60 days, overdue ones included"
+  }, {
+    "name" : "averageDeliveryDays",
+    "type" : "java.lang.Double",
+    "modifiers" : [ ],
+    "comment" : "Days between order and delivery, averaged over the delivered orders of the period"
+  }, {
+    "name" : "currency",
+    "modifiers" : [ ],
+    "comment" : "Currency the amounts are in, taken over from the dealer"
+  } ]
+}

@@ -1,0 +1,117 @@
+/* Styling of the DashboardDialog of the dealer portal.
+   Grid, spacing and flex come from PrimeFlex; this file only holds what PrimeFlex has no class for:
+   the dealer header band, the accent of a KPI tile, the status tags of the tables, the height of a
+   chart and the notice rows.
+   Colours come from the theme variables with a hard coded fallback, so the dialog also looks right in
+   a theme that does not define the PrimeOne palette. */
+
+/* --- dealer header band ------------------------------------------------------------------------ */
+
+.dashboard-summary {
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--surface-border, #dee2e6);
+  border-left: 6px solid var(--primary-color, #2196f3);
+}
+
+/* --- KPI tiles --------------------------------------------------------------------------------- */
+
+/* The accent tells the six tiles apart at a glance; the colours are the ones of the charts, so a
+   tile and the chart underneath it read as the same subject. */
+.dashboard-tile {
+  border-top: 3px solid var(--surface-border, #dee2e6);
+}
+
+.dashboard-tile-open {
+  border-top-color: #6b7a8f;
+}
+
+.dashboard-tile-orders {
+  border-top-color: #2a78d6;
+}
+
+.dashboard-tile-volume {
+  border-top-color: #1baf7a;
+}
+
+.dashboard-tile-claims {
+  border-top-color: #e34948;
+}
+
+.dashboard-tile-machines {
+  border-top-color: #4a3aa7;
+}
+
+.dashboard-tile-service {
+  border-top-color: #eda100;
+}
+
+/* Up is not automatically good: more turnover is, an overdue service is not. Both directions only
+   ever colour the trend line of the volume tile, where up does mean up. */
+.dashboard-trend-up {
+  color: var(--green-600, #1d8a4e);
+}
+
+.dashboard-trend-down {
+  color: var(--red-500, #e34948);
+}
+
+/* --- status tags ------------------------------------------------------------------------------- */
+
+/* A status is the first thing the eye looks for in a row, so it is a tag and not a word among the
+   dates. The severities are the ones DealerDashboard answers. */
+.dashboard-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-200, #eaecef);
+  color: var(--text-color-secondary, #6c757d);
+}
+
+.dashboard-tag-success {
+  background: var(--green-100, #d7f5dd);
+  color: var(--green-700, #1d6b34);
+}
+
+.dashboard-tag-info {
+  background: var(--blue-100, #dbeafe);
+  color: var(--blue-700, #1d4ed8);
+}
+
+.dashboard-tag-warning {
+  background: var(--yellow-100, #fdf2d7);
+  color: var(--yellow-800, #8a5a00);
+}
+
+.dashboard-tag-danger {
+  background: var(--red-100, #fde4e4);
+  color: var(--red-700, #b32020);
+}
+
+/* --- tables ------------------------------------------------------------------------------------ */
+
+.dashboard-table {
+  /* On a narrow screen the table scrolls instead of squeezing the columns to nothing. */
+  overflow-x: auto;
+}
+
+/* --- charts ------------------------------------------------------------------------------------ */
+
+/* The chart models have their aspect ratio switched off, which means the canvas takes the height of
+   its box - and a box without a height would collapse to nothing. */
+.dashboard-chart {
+  height: 20rem;
+}
+
+.dashboard-chart-sm {
+  height: 16rem;
+}
+
+/* --- notices ----------------------------------------------------------------------------------- */
+
+.dashboard-notice {
+  background: var(--highlight-bg, #eff6ff);
+  color: var(--highlight-text-color, #1e40af);
+}

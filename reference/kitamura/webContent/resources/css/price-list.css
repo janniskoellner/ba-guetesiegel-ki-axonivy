@@ -1,0 +1,56 @@
+/* Styling of the PriceListDialog of the dealer portal.
+   Grid, spacing and flex come from PrimeFlex; this file only holds what PrimeFlex has no class for:
+   the dealer header band, the state tag of a price list version and the download link.
+   Colours come from the theme variables with a hard coded fallback, so the dialog also looks right in
+   a theme that does not define the PrimeOne palette. */
+
+/* --- fields ---------------------------------------------------------------------------------- */
+
+/* Label over input comes from the flex column on the group; the width has to be written here,
+   because the PrimeFlex form classes only stretch components that carry the PrimeFlex p-* names,
+   while the JSF widgets render as ui-inputfield and ui-selectonemenu. */
+.price-list-field .ui-inputfield,
+.price-list-field .ui-selectonemenu {
+  width: 100%;
+}
+
+/* --- dealer header band ---------------------------------------------------------------------- */
+
+.price-list-summary {
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--surface-border, #dee2e6);
+  border-left: 6px solid var(--primary-color, #2196f3);
+}
+
+/* --- versions --------------------------------------------------------------------------------- */
+
+.price-list-documents,
+.price-list-entries {
+  /* On a narrow screen the table scrolls instead of squeezing the columns to nothing. */
+  overflow-x: auto;
+}
+
+/* Which version is in force is the first thing a dealer looks for, so it is a tag and not a word
+   among the dates. */
+.price-list-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--surface-200, #eaecef);
+  color: var(--text-color-secondary, #6c757d);
+}
+
+.price-list-tag-current {
+  background: var(--green-100, #d7f5dd);
+  color: var(--green-700, #1d6b34);
+}
+
+/* Icon and text of the download stay on one line, whatever the column width leaves over. */
+.price-list-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}

@@ -1,0 +1,236 @@
+/* Styling of the InitialInvoiceReview dialog.
+   Everything that PrimeFlex can do (grid, spacing, flex) is done with its utility classes; this file
+   only holds what PrimeFlex has no class for: the traffic light colours of the findings, the invoice
+   header band, the document frame and the highlight of an invoice line that does not add up.
+   Colours come from the theme variables with a hard coded fallback, so the dialog also looks right in
+   a theme that does not define the PrimeOne palette. */
+
+/* --- fields ---------------------------------------------------------------------------------- */
+
+/* PrimeFlex leaves the label of a .field as inline-block, and .p-fluid only stretches components
+   that carry the PrimeFlex p-* names, while the JSF widgets render as ui-inputfield,
+   ui-selectonemenu and ui-inputnumber. Both together let a short label and a narrow widget share a
+   line, so the label ends up next to its input instead of above it. Written per field group here,
+   so the label always sits over a widget that fills the column. */
+.invoice-fields .field > label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.invoice-fields .field .ui-inputfield,
+.invoice-fields .field .ui-selectonemenu,
+.invoice-fields .field .ui-inputnumber {
+  width: 100%;
+}
+
+/* The date picker with an icon is an input and a button in one span. Without this the input takes
+   the whole span and pushes the button onto a second line, so the span becomes the row and the
+   input takes what the button leaves over. */
+.invoice-fields .field .ui-calendar {
+  display: flex;
+  width: 100%;
+}
+
+.invoice-fields .field .ui-calendar .ui-inputfield {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.invoice-fields .field .ui-calendar .ui-datepicker-trigger {
+  flex: 0 0 auto;
+}
+
+/* --- invoice header band ------------------------------------------------------------------- */
+
+.invoice-summary {
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--surface-border, #dee2e6);
+  border-left: 6px solid var(--primary-color, #2196f3);
+}
+
+/* --- findings ------------------------------------------------------------------------------ */
+
+.invoice-finding {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.invoice-finding i {
+  margin-top: 0.1rem;
+}
+
+.invoice-finding-error {
+  border-left-color: var(--red-500, #d9534f);
+  background: rgba(217, 83, 79, 0.1);
+}
+
+.invoice-finding-warning {
+  border-left-color: var(--yellow-600, #e2a03f);
+  background: rgba(226, 160, 63, 0.12);
+}
+
+.invoice-finding-info {
+  border-left-color: var(--blue-500, #5b9bd5);
+  background: rgba(91, 155, 213, 0.1);
+}
+
+.invoice-finding-ok {
+  border-left-color: var(--green-500, #4caf50);
+  background: rgba(76, 175, 80, 0.1);
+}
+
+/* Counter next to an accordion section title. */
+.invoice-badge {
+  display: inline-block;
+  min-width: 1.25rem;
+  padding: 0 0.4rem;
+  border-radius: 10px;
+  background: var(--surface-500, #9e9e9e);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.invoice-badge-error {
+  background: var(--red-500, #d9534f);
+}
+
+.invoice-badge-warning {
+  background: var(--yellow-600, #e2a03f);
+}
+
+.invoice-badge-info {
+  background: var(--blue-500, #5b9bd5);
+}
+
+/* The accordion header is a flex row, so the section title may take the whole width and push the
+   badge to the right. */
+.invoice-section-title {
+  flex: 1 1 auto;
+}
+
+.ui-accordion-header {
+  display: flex;
+}
+
+/* --- invoice lines ------------------------------------------------------------------------- */
+
+.invoice-items {
+  font-size: 0.875rem;
+  /* Ten columns in two thirds of the page: on a narrow screen the table scrolls instead of
+     squeezing the inputs to nothing. */
+  overflow-x: auto;
+}
+
+/* Ten columns of inputs only fit when the inputs may shrink with their cell. */
+.invoice-items .ui-inputfield {
+  width: 100%;
+  min-width: 3rem;
+}
+
+.invoice-items .ui-datatable-data > tr.invoice-item-invalid > td {
+  background: rgba(217, 83, 79, 0.1);
+}
+
+/* Sum of the lines, shown next to the totals of the invoice. */
+.invoice-totals {
+  background: var(--surface-100, #f6f8fa);
+  border: 1px dashed var(--surface-border, #dee2e6);
+}
+
+/* --- splitter ------------------------------------------------------------------------------ */
+
+/* No height and no overflow of its own: the splitter grows with the taller of the two panels and
+   the page scrolls, so nothing is trapped behind an inner scrollbar. The gutter is only dragged
+   sideways, so it does not need a fixed height either - stretching over the full content height is
+   what makes it grabbable everywhere. */
+/* The theme draws a card frame around the splitter, which only doubles the frames of the panels
+   inside it. Written against .ui-splitter as well, so it outweighs the theme rule regardless of the
+   order the stylesheets end up in. */
+.ui-splitter.invoice-splitter {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.ui-splitter-gutter {
+  transition: background-color 0.2s ease-in-out;
+}
+.ui-splitter-gutter:hover {
+  background-color: rgba(0, 0, 0, 0.15) !important;
+}
+.ui-splitter-gutter-handle {
+  display: none !important;
+}
+
+.invoice-splitter-data {
+  padding-right: 0.5rem;
+}
+
+.invoice-splitter-viewer {
+  padding-left: 0.5rem;
+}
+
+/* --- document viewer ----------------------------------------------------------------------- */
+
+/* The form is far taller than the document, so the viewer follows the reviewer down the page
+   instead of scrolling out of sight at the top. The splitter panel around it stretches over the
+   whole splitter, which is the room the sticky panel travels in. */
+.invoice-viewer-panel {
+  position: sticky;
+  top: 1rem;
+}
+
+/* An <iframe> without an explicit height falls back to the browser default of 150px, and PrimeFlex 3
+   has no viewport-height utility - hence this rule. The placeholder reuses the class so it occupies
+   the same space. Roughly one screen: taller and the sticky panel would have nowhere left to move. */
+.invoice-viewer {
+  width: 100%;
+  height: calc(100vh - 8rem);
+  min-height: 30rem;
+  border: 0;
+}
+
+/* --- narrow screens ------------------------------------------------------------------------ */
+
+/* Two panels side by side need width. Below that the splitter is stacked: the gutter is dragged
+   with a pointer anyway, and PrimeFaces writes the panel widths as an inline flex-basis, so that
+   has to be overridden. */
+@media screen and (max-width: 960px) {
+  .invoice-splitter {
+    flex-direction: column;
+  }
+
+  .invoice-splitter .ui-splitter-gutter {
+    display: none;
+  }
+
+  .invoice-splitter > .ui-splitter-panel {
+    flex-basis: auto !important;
+    width: 100%;
+  }
+
+  .invoice-splitter-data,
+  .invoice-splitter-viewer {
+    padding: 0;
+  }
+
+  /* Stacked, the viewer sits below the form - sticking it there would keep an empty box on screen
+     while the reviewer works through the fields above it. */
+  .invoice-viewer-panel {
+    position: static;
+  }
+
+  .invoice-viewer {
+    height: 70vh;
+  }
+}

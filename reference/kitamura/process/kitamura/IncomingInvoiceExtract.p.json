@@ -1,0 +1,163 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FB8419528A02EE",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "kitamura.IncomingInvoiceExtractData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "call(File)",
+      "config" : {
+        "signature" : "call",
+        "input" : {
+          "params" : [
+            { "name" : "document", "type" : "java.io.File", "desc" : "The invoice document natif.ai reads the data out of" }
+          ],
+          "map" : {
+            "out.document" : "param.document"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "extraction", "type" : "kitamura.idp.dto.ProcessingResult", "desc" : "The finished natif.ai answer, its extractions hold the invoice fields" }
+          ],
+          "map" : {
+            "result.extraction" : "in.processingResult"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f3", "to" : "f18" }
+      ]
+    }, {
+      "id" : "f2",
+      "type" : "Script",
+      "name" : "Post document",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.idp.IdpClient;",
+            "import kitamura.idp.ProcessingOptions;",
+            "import kitamura.idp.dto.ProcessingResult;",
+            "",
+            "// IDP.WaitForSeconds is 0, so natif.ai answers 202 with the processing id only and the",
+            "// results are picked up by the loop below.",
+            "ProcessingResult posted = IdpClient.shared().capture(in.document, ProcessingOptions.extractionsOnly());",
+            "in.processingResult = posted;",
+            "in.processingId = posted.getProcessingId();",
+            "in.httpStatusCode = posted.getStatusCode();",
+            "in.postedAt = java.time.Instant.now();",
+            "ivy.log.info(\"natif.ai took '\" + in.document.getName() + \"' as \" + in.processingId",
+            "    + \" (HTTP \" + in.httpStatusCode + \")\");"
+          ]
+        },
+        "sudo" : true
+      },
+      "visual" : {
+        "at" : { "x" : 352, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f16" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "Script",
+      "name" : "Fetch results",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.idp.IdpClient;",
+            "import kitamura.idp.ProcessingOptions;",
+            "import kitamura.idp.dto.ProcessingResult;",
+            "",
+            "// Raises idp:processing:timeout once IDP.PollTimeoutSeconds have passed since the post,",
+            "// so a document natif.ai never finishes cannot loop forever.",
+            "ProcessingResult fetched = IdpClient.shared().pollResults(in.processingId, in.postedAt,",
+            "    ProcessingOptions.extractionsOnly());",
+            "in.processingResult = fetched;",
+            "in.httpStatusCode = fetched.getStatusCode();",
+            "ivy.log.debug(\"natif.ai answered HTTP \" + in.httpStatusCode + \" for \" + in.processingId);"
+          ]
+        },
+        "sudo" : true
+      },
+      "visual" : {
+        "at" : { "x" : 736, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f5" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "Alternative",
+      "name" : "extracted?",
+      "config" : {
+        "conditions" : {
+          "f11" : "in.processingResult.isCompleted()",
+          "f15" : "!in.processingResult.isCompleted()"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 920, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f1", "label" : {
+            "name" : "results are there",
+            "offset" : { "x" : -3, "y" : -10 }
+          } },
+        { "id" : "f15", "to" : "f16", "via" : [ { "x" : 856, "y" : 64 }, { "x" : 856, "y" : 192 }, { "x" : 568, "y" : 192 } ], "label" : {
+            "name" : "no results yet",
+            "segment" : 2.47,
+            "offset" : { "x" : 1, "y" : -18 }
+          } }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 1080, "y" : 64 }
+      }
+    }, {
+      "id" : "f16",
+      "type" : "Script",
+      "name" : "Wait",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import java.util.concurrent.TimeUnit;",
+            "TimeUnit.SECONDS.sleep(10);"
+          ]
+        },
+        "sudo" : true
+      },
+      "visual" : {
+        "at" : { "x" : 568, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f17", "to" : "f4", "color" : "default" }
+      ]
+    }, {
+      "id" : "f18",
+      "type" : "TaskSwitchEvent",
+      "config" : {
+        "task" : {
+          "responsible" : {
+            "roles" : [
+              "SYSTEM"
+            ]
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 192, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f20", "to" : "f2", "color" : "default" }
+      ]
+    } ]
+}

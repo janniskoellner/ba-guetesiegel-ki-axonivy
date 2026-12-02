@@ -1,0 +1,153 @@
+<!-- Page frame of every dialog: on the grey page the header bar, below it the hints of the page, then one white box
+     with the content (body) and, in a dialog with several steps, the footer bar.
+     Place: webContent/layouts/app-page.xhtml, stylesheet webContent/resources/app/app.css,
+     script webContent/resources/app/app.js.
+     Parameters (ui:param):
+       pageTitle        heading of the page (required), shown in the header
+       pageSubject      the record the page is about, e.g. the invoice number, shown after the heading; empty = none
+       pageDescription  one short grey line below the heading (e.g. who does what in this step); empty = none
+       backAction       name of the dialog event behind the back arrow, e.g. "close"; empty = no arrow
+       backLeavesTask   true = the back arrow leaves the task instead: the task is reset (stays open) and the user goes
+                        to the task list; the event is not fired, so the calling process does not continue
+                        (fired by the bean appPage, src/<project>/bean/AppPage.java)
+       leaveWarning     true = the back arrow asks before leaving, but only if an input was changed (app.js)
+       info             short help text, shown as a hint below the header
+       infoLevel        colour of the info text: info (blue, default) or warning (yellow)
+       successMessage   shown as toast that fades out; empty = none
+       errorMessage     shown as toast that stays until the next action or until the user closes it; empty = none
+       pageLayout       split = body left, aside right (e.g. the document beside the form); empty = body only.
+                        The aside can be folded away to the right (button top right of the aside, choice kept
+                        per browser by app.js)
+       footerLayout     actions = all footer buttons right (decision buttons, no "Zurück" on the left); empty = standard
+     Insert points (ui:define):
+       actions          buttons and tags in the header, top right (stay visible while scrolling)
+       header-extra     below the title row, inside the sticky header, e.g. the step progress
+       hints            hints and confirmations about the whole page, on the grey page above the box; hints about one
+                        input stay at the input
+       body             content of the page, inside the white box: tabs, filter and table, panels
+       aside            only with pageLayout="split": right column of the box, stays visible while scrolling
+       footer           only dialogs with several steps: the buttons that lead through the steps, in a bar that always
+                        stands at the bottom of the window; a ui-button-secondary ("Zurück") stands left, the others right
+     Messages without a field (p:messages) and the jump to the first invalid input (p:focus) come from the frame.
+     CMS texts used: /Labels/Back, /Labels/Close, /Labels/LeaveConfirm/{Header,Question,Stay,Leave},
+     /Labels/AsideCollapse, /Labels/AsideExpand -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces"
+  xmlns:pt="jakarta.faces.passthrough" template="/ivy-form/layouts/form.xhtml">
+  <!-- Types of the parameters for the XHTML validator of Axon Ivy ("name:java type", direct children of the root):
+       without them every parameter is reported as "Managed bean or local variable not found" -->
+  <!-- pageTitle:java.lang.String -->
+  <!-- pageSubject:java.lang.String -->
+  <!-- pageDescription:java.lang.String -->
+  <!-- backAction:java.lang.String -->
+  <!-- leaveWarning:java.lang.Boolean -->
+  <!-- backLeavesTask:java.lang.Boolean -->
+  <!-- info:java.lang.String -->
+  <!-- infoLevel:java.lang.String -->
+  <!-- successMessage:java.lang.String -->
+  <!-- errorMessage:java.lang.String -->
+  <!-- pageLayout:java.lang.String -->
+  <!-- footerLayout:java.lang.String -->
+  <ui:define name="title">#{pageTitle} #{pageSubject}</ui:define>
+  <ui:define name="content">
+    <!-- Branding of the project: the library ivy-branding of form.xhtml delivers the engine default -->
+    <link rel="stylesheet" href="#{ivy.html.wr('resources/ivy-branding/custom.css')}" />
+    <h:outputStylesheet library="app" name="app.css" />
+    <h:outputScript library="app" name="app.js" />
+    <h:form id="form">
+      <div class="app-page i-flex i-gap i-flex-col">
+        <div class="app-page-header app-page-bar">
+          <div class="app-page-heading">
+            <p:commandButton id="back" rendered="#{not empty backAction and not leaveWarning}"
+                             action="#{appPage.back(backAction, backLeavesTask)}"
+                             process="@this" update="@form" icon="ti ti-arrow-left"
+                             title="#{ivy.cms.co('/Labels/Back')}" ariaLabel="#{ivy.cms.co('/Labels/Back')}"
+                             styleClass="ui-button-secondary ui-button-flat" />
+            <p:commandButton id="back-guarded" rendered="#{not empty backAction and leaveWarning}" type="button"
+                             onclick="appPage.leave()" icon="ti ti-arrow-left"
+                             title="#{ivy.cms.co('/Labels/Back')}" ariaLabel="#{ivy.cms.co('/Labels/Back')}"
+                             styleClass="ui-button-secondary ui-button-flat" />
+            <div class="app-page-heading-text">
+              <h1 class="app-page-title">
+                #{pageTitle}
+                <ui:fragment rendered="#{not empty pageSubject}"><span class="app-page-subject">#{pageSubject}</span></ui:fragment>
+              </h1>
+              <ui:fragment rendered="#{not empty pageDescription}"><span class="app-page-description">#{pageDescription}</span></ui:fragment>
+            </div>
+          </div>
+          <div class="app-page-actions">
+            <ui:insert name="actions" />
+          </div>
+          <div class="app-page-header-extra">
+            <ui:insert name="header-extra" />
+          </div>
+        </div>
+
+        <ui:fragment rendered="#{not empty backAction and leaveWarning}">
+          <p:remoteCommand id="leave-page" name="appLeave" action="#{appPage.back(backAction, backLeavesTask)}"
+                           process="@this" update="@form" />
+          <p:confirmDialog id="leave-confirm" widgetVar="appLeaveConfirm" closable="false"
+                           header="#{ivy.cms.co('/Labels/LeaveConfirm/Header')}"
+                           message="#{ivy.cms.co('/Labels/LeaveConfirm/Question')}">
+            <p:commandButton id="leave-stay" type="button" value="#{ivy.cms.co('/Labels/LeaveConfirm/Stay')}"
+                             onclick="PF('appLeaveConfirm').hide()" styleClass="ui-button-secondary ui-button-flat" />
+            <p:commandButton id="leave" type="button" value="#{ivy.cms.co('/Labels/LeaveConfirm/Leave')}"
+                             onclick="PF('appLeaveConfirm').hide(); appLeave();" styleClass="ui-button-primary" />
+          </p:confirmDialog>
+        </ui:fragment>
+
+        <h:panelGroup id="page-info" layout="block" rendered="#{not empty info}"
+                      styleClass="app-hint #{infoLevel eq 'warning' ? 'app-hint-warning' : 'app-hint-info'}">
+          <h:outputText styleClass="ti #{infoLevel eq 'warning' ? 'ti-alert-triangle' : 'ti-info-circle'}" pt:aria-hidden="true" />
+          <div class="app-hint-body">#{info}</div>
+        </h:panelGroup>
+
+        <h:panelGroup id="success-message" layout="block" styleClass="app-toast app-toast-success" rendered="#{not empty successMessage}">
+          <h:outputText styleClass="ti ti-circle-check" pt:aria-hidden="true" /><h:outputText value="#{successMessage}" />
+          <p:commandButton id="success-message-close" type="button" icon="ti ti-x" onclick="appPage.closeToast(this)"
+                           title="#{ivy.cms.co('/Labels/Close')}" ariaLabel="#{ivy.cms.co('/Labels/Close')}"
+                           styleClass="app-toast-close ui-button-flat" />
+        </h:panelGroup>
+        <h:panelGroup id="warning-validation" layout="block" styleClass="app-toast app-toast-error" rendered="#{not empty errorMessage}">
+          <h:outputText styleClass="ti ti-alert-circle" pt:aria-hidden="true" /><h:outputText value="#{errorMessage}" pt:role="alert" />
+          <p:commandButton id="warning-validation-close" type="button" icon="ti ti-x" onclick="appPage.closeToast(this)"
+                           title="#{ivy.cms.co('/Labels/Close')}" ariaLabel="#{ivy.cms.co('/Labels/Close')}"
+                           styleClass="app-toast-close ui-button-flat" />
+        </h:panelGroup>
+
+        <p:messages id="messages" showDetail="true" closable="true" />
+        <!-- After a failed validation jump to the first invalid input -->
+        <p:focus id="first-invalid" context="@form" rendered="#{facesContext.validationFailed}" />
+
+        <ui:insert name="hints" />
+
+        <div class="app-content-box #{pageLayout eq 'split' ? 'app-content-split' : ''}">
+          <div class="app-content-main i-flex i-gap i-flex-col">
+            <ui:insert name="body" />
+          </div>
+          <ui:fragment rendered="#{pageLayout eq 'split'}">
+            <aside class="app-content-aside">
+              <div class="app-aside-toggle">
+                <p:commandButton id="aside-collapse" type="button" icon="ti ti-chevrons-right"
+                                 onclick="appPage.toggleAside()"
+                                 title="#{ivy.cms.co('/Labels/AsideCollapse')}" ariaLabel="#{ivy.cms.co('/Labels/AsideCollapse')}"
+                                 styleClass="ui-button-secondary ui-button-flat app-aside-collapse" />
+                <p:commandButton id="aside-expand" type="button" icon="ti ti-chevrons-left"
+                                 onclick="appPage.toggleAside()"
+                                 title="#{ivy.cms.co('/Labels/AsideExpand')}" ariaLabel="#{ivy.cms.co('/Labels/AsideExpand')}"
+                                 styleClass="ui-button-secondary ui-button-flat app-aside-expand" />
+              </div>
+              <div class="app-content-aside-body">
+                <ui:insert name="aside" />
+              </div>
+            </aside>
+          </ui:fragment>
+        </div>
+
+        <div class="app-page-footer #{footerLayout eq 'actions' ? 'app-page-footer-actions' : ''}">
+          <ui:insert name="footer" />
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>

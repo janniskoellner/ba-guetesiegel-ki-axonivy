@@ -1,0 +1,25 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "IncomingInvoiceExtractData",
+  "namespace" : "kitamura",
+  "fields" : [ {
+    "name" : "document",
+    "type" : "java.io.File",
+    "comment" : "The invoice document that is handed to natif.ai"
+  }, {
+    "name" : "processingId",
+    "comment" : "Id natif.ai answered the posted document with; the key of every result call"
+  }, {
+    "name" : "postedAt",
+    "type" : "java.time.Instant",
+    "comment" : "Moment the document was posted, the start of the IDP.PollTimeoutSeconds window"
+  }, {
+    "name" : "processingResult",
+    "type" : "kitamura.idp.dto.ProcessingResult",
+    "comment" : "Last answer of natif.ai; carries the extractions once it is completed"
+  }, {
+    "name" : "httpStatusCode",
+    "type" : "java.lang.Integer",
+    "comment" : "Status of the last answer: 201 posted, 200 results are there, 202 still processing"
+  } ]
+}

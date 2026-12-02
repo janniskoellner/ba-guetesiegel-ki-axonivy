@@ -1,0 +1,43 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "InitialInvoiceReviewData",
+  "namespace" : "kitamura.InitialInvoiceReview",
+  "fields" : [ {
+    "name" : "incomingInvoiceProcess",
+    "type" : "kitamura.IncomingInvoiceProcessData",
+    "modifiers" : [ ]
+  }, {
+    "name" : "validation",
+    "type" : "kitamura.review.InvoiceValidation",
+    "comment" : "Findings of the last validation run, shown next to the data they complain about",
+    "modifiers" : [ ]
+  }, {
+    "name" : "documentViewerUrl",
+    "comment" : "URL of the DocuWare viewer for the invoice document; empty shows the placeholder",
+    "modifiers" : [ ]
+  }, {
+    "name" : "activeSections",
+    "comment" : "Indexes of the open accordion tabs, kept over AJAX updates",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cancelReason",
+    "comment" : "Key of the reason the reviewer cancels the invoice with",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cancelComment",
+    "comment" : "Optional remark the reviewer adds to the cancellation",
+    "modifiers" : [ ]
+  }, {
+    "name" : "sendBackRecipient",
+    "comment" : "Address the invoice goes back to; prefilled with the sender, the reviewer may correct it",
+    "modifiers" : [ ]
+  }, {
+    "name" : "sendBackMessage",
+    "comment" : "Message that would go back to the sender; the PoC only records it",
+    "modifiers" : [ ]
+  }, {
+    "name" : "reviewMessage",
+    "comment" : "Shown when the review cannot be handed on, e.g. because errors are still open",
+    "modifiers" : [ ]
+  } ]
+}

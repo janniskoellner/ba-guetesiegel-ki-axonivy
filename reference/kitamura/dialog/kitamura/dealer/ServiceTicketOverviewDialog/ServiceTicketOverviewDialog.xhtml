@@ -1,0 +1,849 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:p="primefaces"
+>
+  <h:body>
+    <ui:composition template="/layouts/frame-10-full-width.xhtml">
+      <ui:define name="title"
+        >#{data.internalView ?
+        ivy.cms.co('/DealerPortal/ServiceTickets/Internal/Title') :
+        ivy.cms.co('/DealerPortal/ServiceTickets/Dialog/Title')}</ui:define
+      >
+      <ui:define name="content">
+        <h:outputStylesheet library="css" name="service-ticket-overview.css" />
+        <h:outputScript library="js" name="service-ticket-overview.js" />
+
+        <h:form id="form">
+          <p:messages
+            id="messages"
+            closable="true"
+            showDetail="true"
+            skipDetailIfEqualsSummary="true"
+          />
+
+          <!-- Whose tickets these are, and how many of them are still waiting for an answer. The
+               figures are counted over every ticket, so they stay put while the list below is
+               narrowed down. -->
+          <p:outputPanel
+            id="ticket-summary"
+            styleClass="ticket-summary flex flex-wrap align-items-end justify-content-between gap-3 p-3 mb-3 border-round"
+          >
+            <!-- The dealer reads their own name here. Kitamura reads the network instead - there is
+                 no single dealer to name, and pretending there were would be the wrong page. -->
+            <h:panelGroup
+              id="summary-dealer"
+              layout="block"
+              styleClass="flex flex-column gap-1"
+              rendered="#{not data.internalView}"
+            >
+              <h:outputText
+                id="summary-dealer-label"
+                value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/Dealer')}"
+                styleClass="text-sm text-color-secondary"
+              />
+              <h:outputText
+                id="summary-dealer-name"
+                value="#{data.dealer.name}"
+                styleClass="text-2xl font-semibold"
+              />
+              <h:panelGroup
+                id="summary-dealer-number"
+                styleClass="text-sm text-color-secondary"
+              >
+                <h:outputText
+                  id="summary-dealer-number-value"
+                  value="#{data.dealer.dealerNumber}"
+                />
+                <h:outputText id="summary-dealer-separator" value=" · " />
+                <h:outputText
+                  id="summary-dealer-country"
+                  value="#{data.dealer.country}"
+                />
+              </h:panelGroup>
+            </h:panelGroup>
+
+            <h:panelGroup
+              id="summary-network"
+              layout="block"
+              styleClass="flex flex-column gap-1"
+              rendered="#{data.internalView}"
+            >
+              <h:outputText
+                id="summary-network-label"
+                value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Internal/Scope')}"
+                styleClass="text-sm text-color-secondary"
+              />
+              <h:outputText
+                id="summary-network-name"
+                value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Internal/AllDealers')}"
+                styleClass="text-2xl font-semibold"
+              />
+              <h:outputFormat
+                id="summary-network-count"
+                value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Internal/DealerCount')}"
+                styleClass="text-sm text-color-secondary"
+              >
+                <f:param value="#{data.dealerCount}" />
+              </h:outputFormat>
+            </h:panelGroup>
+
+            <h:panelGroup
+              id="summary-counts"
+              layout="block"
+              styleClass="flex flex-wrap gap-4"
+            >
+              <h:panelGroup
+                id="count-total"
+                layout="block"
+                styleClass="flex flex-column gap-1"
+              >
+                <h:outputText
+                  id="count-total-label"
+                  value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Kpi/Total')}"
+                  styleClass="text-sm text-color-secondary"
+                />
+                <h:outputText
+                  id="count-total-value"
+                  value="#{data.totalCount}"
+                  styleClass="text-2xl font-bold"
+                />
+              </h:panelGroup>
+
+              <h:panelGroup
+                id="count-open"
+                layout="block"
+                styleClass="flex flex-column gap-1"
+              >
+                <h:outputText
+                  id="count-open-label"
+                  value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Kpi/Open')}"
+                  styleClass="text-sm text-color-secondary"
+                />
+                <h:outputText
+                  id="count-open-value"
+                  value="#{data.openCount}"
+                  styleClass="text-2xl font-bold"
+                />
+              </h:panelGroup>
+
+              <h:panelGroup
+                id="count-waiting"
+                layout="block"
+                styleClass="flex flex-column gap-1"
+              >
+                <!-- The same number read from two sides: a ticket in "information needed" waits on
+                     the dealer, and that is what each side has to be told. -->
+                <h:outputText
+                  id="count-waiting-label"
+                  value="#{data.internalView ? ivy.cms.co('/DealerPortal/ServiceTickets/Internal/Waiting') : ivy.cms.co('/DealerPortal/ServiceTickets/Kpi/Waiting')}"
+                  styleClass="text-sm text-color-secondary"
+                />
+                <h:outputText
+                  id="count-waiting-value"
+                  value="#{data.waitingCount}"
+                  styleClass="text-2xl font-bold ticket-count-waiting"
+                />
+              </h:panelGroup>
+
+              <!-- A machine that cannot produce is what a dealer phones about. It is the last
+                   figure of the band, in red, because it is the one that decides the day. -->
+              <h:panelGroup
+                id="count-down"
+                layout="block"
+                styleClass="flex flex-column gap-1"
+              >
+                <h:outputText
+                  id="count-down-label"
+                  value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Kpi/MachineDown')}"
+                  styleClass="text-sm text-color-secondary"
+                />
+                <h:outputText
+                  id="count-down-value"
+                  value="#{data.machineDownCount}"
+                  styleClass="text-2xl font-bold ticket-count-down"
+                />
+              </h:panelGroup>
+            </h:panelGroup>
+          </p:outputPanel>
+
+          <p:panel id="tickets-panel">
+            <f:facet name="header">
+              <h:panelGroup
+                id="tickets-header"
+                styleClass="flex align-items-center gap-2"
+              >
+                <h:panelGroup
+                  id="tickets-header-icon"
+                  styleClass="si si-tools-wench"
+                />
+                <h:outputText
+                  id="tickets-header-text"
+                  value="#{data.internalView ? ivy.cms.co('/DealerPortal/ServiceTickets/Internal/Section') : ivy.cms.co('/DealerPortal/ServiceTickets/Section/Tickets')}"
+                />
+              </h:panelGroup>
+            </f:facet>
+
+            <!-- Status and search narrow the same list down, so both run through the same method
+                 and both update the table as a whole. -->
+            <h:panelGroup
+              id="ticket-filter"
+              layout="block"
+              styleClass="flex flex-wrap align-items-end justify-content-between gap-3 mb-3"
+            >
+              <h:panelGroup
+                id="filter-status"
+                layout="block"
+                styleClass="flex flex-column gap-1"
+              >
+                <h:outputText
+                  id="filter-status-label"
+                  value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Filter/Status')}"
+                  styleClass="text-sm text-color-secondary"
+                />
+                <p:selectOneButton
+                  id="status-filter"
+                  value="#{data.statusFilter}"
+                  unselectable="false"
+                  styleClass="ticket-status-filter"
+                >
+                  <f:selectItem
+                    itemLabel="#{ivy.cms.co('/DealerPortal/ServiceTickets/Filter/All')}"
+                    itemValue=""
+                  />
+                  <f:selectItem
+                    itemLabel="#{ivy.cms.co('/DealerPortal/ServiceTickets/Status/Submitted')}"
+                    itemValue="submitted"
+                  />
+                  <f:selectItem
+                    itemLabel="#{ivy.cms.co('/DealerPortal/ServiceTickets/Status/MoreInfo')}"
+                    itemValue="moreInfo"
+                  />
+                  <f:selectItem
+                    itemLabel="#{ivy.cms.co('/DealerPortal/ServiceTickets/Status/Accepted')}"
+                    itemValue="accepted"
+                  />
+                  <f:selectItem
+                    itemLabel="#{ivy.cms.co('/DealerPortal/ServiceTickets/Status/InProgress')}"
+                    itemValue="inProgress"
+                  />
+                  <f:selectItem
+                    itemLabel="#{ivy.cms.co('/DealerPortal/ServiceTickets/Status/WaitingForParts')}"
+                    itemValue="waitingForParts"
+                  />
+                  <f:selectItem
+                    itemLabel="#{ivy.cms.co('/DealerPortal/ServiceTickets/Status/Resolved')}"
+                    itemValue="resolved"
+                  />
+                  <f:selectItem
+                    itemLabel="#{ivy.cms.co('/DealerPortal/ServiceTickets/Status/Closed')}"
+                    itemValue="closed"
+                  />
+                  <f:selectItem
+                    itemLabel="#{ivy.cms.co('/DealerPortal/ServiceTickets/Status/Cancelled')}"
+                    itemValue="cancelled"
+                  />
+                  <p:ajax
+                    listener="#{logic.filter}"
+                    process="@this"
+                    update=":form:tickets-table :form:filter-hint"
+                  />
+                </p:selectOneButton>
+              </h:panelGroup>
+
+              <h:panelGroup
+                id="filter-search"
+                layout="block"
+                styleClass="flex flex-column gap-1"
+              >
+                <h:outputText
+                  id="filter-search-label"
+                  value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Filter/Search')}"
+                  styleClass="text-sm text-color-secondary"
+                />
+                <h:panelGroup
+                  id="filter-search-controls"
+                  layout="block"
+                  styleClass="flex align-items-center gap-2"
+                >
+                  <p:inputText
+                    id="search-text"
+                    value="#{data.searchText}"
+                    placeholder="#{ivy.cms.co('/DealerPortal/ServiceTickets/Filter/SearchPlaceholder')}"
+                    styleClass="ticket-search"
+                  >
+                    <p:ajax
+                      event="keyup"
+                      delay="400"
+                      listener="#{logic.filter}"
+                      process="@this"
+                      update=":form:tickets-table :form:filter-hint"
+                    />
+                  </p:inputText>
+                  <p:commandButton
+                    id="reset-filter"
+                    value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Filter/Reset')}"
+                    icon="si si-synchronize-arrows"
+                    actionListener="#{logic.reset}"
+                    process="@this"
+                    update=":form:tickets-table :form:ticket-filter :form:filter-hint"
+                    styleClass="ui-button-secondary"
+                  />
+                </h:panelGroup>
+              </h:panelGroup>
+            </h:panelGroup>
+
+            <h:panelGroup id="filter-hint" layout="block" styleClass="mb-2">
+              <h:outputFormat
+                id="filter-hint-text"
+                value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Filter/Hint')}"
+                styleClass="text-sm text-color-secondary"
+              >
+                <f:param value="#{data.tickets.size()}" />
+                <f:param value="#{data.totalCount}" />
+              </h:outputFormat>
+            </h:panelGroup>
+
+            <!-- The table is the page. Every row carries the one line the dealer sorts and searches
+                 on; what is behind the fault - the description, the contact and the machine file -
+                 sits in the expansion, so eight columns do not become twenty-five. -->
+            <p:dataTable
+              id="tickets-table"
+              widgetVar="ticketsTable"
+              var="row"
+              value="#{data.tickets}"
+              rowKey="#{row.ticket.ticketNumber}"
+              styleClass="ticket-table"
+              stripedRows="true"
+              sortMode="single"
+              allowUnsorting="true"
+              responsiveLayout="scroll"
+              paginator="true"
+              rows="10"
+              paginatorPosition="bottom"
+              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+              currentPageReportTemplate="{startRecord}-{endRecord} / {totalRecords}"
+              rowsPerPageTemplate="10,25,50"
+              emptyMessage="#{ivy.cms.co('/DealerPortal/ServiceTickets/Table/Empty')}"
+            >
+              <p:column
+                id="toggler-column"
+                styleClass="ticket-toggler-column"
+                ariaHeaderText="#{ivy.cms.co('/DealerPortal/ServiceTickets/Table/Details')}"
+                width="3%"
+              >
+                <p:rowToggler id="row-toggler" />
+              </p:column>
+
+              <p:column
+                id="ticket-number-column"
+                headerText="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/TicketNumber')}"
+                sortBy="#{row.ticket.ticketNumber}"
+                width="10%"
+              >
+                <h:outputText
+                  id="ticket-number"
+                  value="#{row.ticket.ticketNumber}"
+                  styleClass="font-semibold"
+                />
+              </p:column>
+
+              <p:column
+                id="reported-column"
+                headerText="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/Reported')}"
+                sortBy="#{row.reportedOn}"
+                sortOrder="desc"
+                width="11%"
+                styleClass="white-space-nowrap"
+              >
+                <h:outputText
+                  id="reported-date"
+                  value="#{row.reportedOnText}"
+                />
+                <h:outputFormat
+                  id="reported-age"
+                  value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Table/Age')}"
+                  styleClass="block text-sm text-color-secondary"
+                  rendered="#{row.open}"
+                >
+                  <f:param value="#{row.ageDays}" />
+                </h:outputFormat>
+              </p:column>
+
+              <!-- Only on the internal list: a dealer's own list would carry their name in every
+                   row and say nothing. -->
+              <p:column
+                id="dealer-column"
+                headerText="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/Dealer')}"
+                sortBy="#{row.ticket.dealerName}"
+                width="14%"
+                rendered="#{data.internalView}"
+              >
+                <h:outputText
+                  id="dealer-name"
+                  value="#{row.ticket.dealerName}"
+                />
+                <h:outputText
+                  id="dealer-number"
+                  value="#{row.ticket.dealerNumber}"
+                  styleClass="block text-sm text-color-secondary"
+                />
+              </p:column>
+
+              <p:column
+                id="customer-column"
+                headerText="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/Customer')}"
+                sortBy="#{row.ticket.customerName}"
+                width="#{data.internalView ? '12%' : '16%'}"
+              >
+                <h:outputText
+                  id="customer-name"
+                  value="#{row.ticket.customerName}"
+                />
+                <h:outputText
+                  id="customer-location"
+                  value="#{row.ticket.machine.location}"
+                  styleClass="block text-sm text-color-secondary"
+                />
+              </p:column>
+
+              <p:column
+                id="machine-column"
+                headerText="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/Machine')}"
+                sortBy="#{row.ticket.machineSerialNumber}"
+                width="#{data.internalView ? '12%' : '14%'}"
+              >
+                <h:outputText
+                  id="machine-serial"
+                  value="#{row.ticket.machineSerialNumber}"
+                  styleClass="block font-medium"
+                />
+                <h:outputText
+                  id="machine-model"
+                  value="#{row.ticket.machine.model}"
+                  styleClass="block text-sm text-color-secondary"
+                />
+              </p:column>
+
+              <p:column
+                id="subject-column"
+                headerText="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/Subject')}"
+                sortBy="#{row.ticket.subject}"
+                width="#{data.internalView ? '14%' : '22%'}"
+              >
+                <h:outputText id="subject-text" value="#{row.ticket.subject}" />
+                <h:panelGroup
+                  id="subject-badges"
+                  styleClass="flex flex-wrap align-items-center gap-2 mt-1"
+                >
+                  <h:outputText
+                    id="subject-category"
+                    value="#{row.categoryLabel}"
+                    styleClass="text-sm text-color-secondary"
+                    rendered="#{not empty row.categoryLabel}"
+                  />
+                  <!-- A machine that stands still is the one thing that must be readable without
+                       opening the row. -->
+                  <h:outputText
+                    id="subject-machine-down"
+                    value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/MachineDown')}"
+                    styleClass="ticket-badge ticket-badge-down"
+                    rendered="#{row.ticket.machineDown}"
+                  />
+                </h:panelGroup>
+              </p:column>
+
+              <p:column
+                id="priority-column"
+                headerText="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/Priority')}"
+                sortBy="#{row.ticket.priority}"
+                width="9%"
+              >
+                <h:outputText
+                  id="priority-badge"
+                  value="#{row.priorityLabel}"
+                  styleClass="ticket-badge ticket-priority-#{row.ticket.priority}"
+                  rendered="#{not empty row.ticket.priority}"
+                />
+              </p:column>
+
+              <p:column
+                id="status-column"
+                headerText="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/Status')}"
+                sortBy="#{row.ticket.status}"
+                width="13%"
+              >
+                <h:outputText
+                  id="status-tag"
+                  value="#{row.statusLabel}"
+                  styleClass="ticket-tag ticket-tag-#{row.statusSeverity}"
+                />
+                <h:outputText
+                  id="status-assignee"
+                  value="#{row.ticket.assignedTo}"
+                  styleClass="block text-sm text-color-secondary"
+                  rendered="#{not empty row.ticket.assignedTo}"
+                />
+              </p:column>
+
+              <p:rowExpansion id="ticket-details">
+                <div class="grid ticket-expansion">
+                  <!-- What was reported. -->
+                  <div class="col-12 lg:col-5">
+                    <div class="ticket-card h-full">
+                      <div class="ticket-card-title">
+                        <h:panelGroup
+                          id="fault-icon"
+                          styleClass="si si-alert-circle"
+                        />
+                        <h:outputText
+                          id="fault-title"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Section/Fault')}"
+                        />
+                      </div>
+
+                      <div class="ticket-row">
+                        <h:outputText
+                          id="fault-category-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/Category')}"
+                          styleClass="ticket-label"
+                        />
+                        <h:outputText
+                          id="fault-category-value"
+                          value="#{row.categoryLabel}"
+                          styleClass="ticket-value"
+                        />
+                      </div>
+                      <div class="ticket-row">
+                        <h:outputText
+                          id="fault-code-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/ErrorCode')}"
+                          styleClass="ticket-label"
+                        />
+                        <h:panelGroup id="fault-code-group">
+                          <h:outputText
+                            id="fault-code-value"
+                            value="#{row.ticket.errorCode}"
+                            styleClass="ticket-value"
+                            rendered="#{not empty row.ticket.errorCode}"
+                          />
+                          <h:outputText
+                            id="fault-code-none"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Review/NoErrorCode')}"
+                            styleClass="ticket-value ticket-value-none"
+                            rendered="#{empty row.ticket.errorCode}"
+                          />
+                        </h:panelGroup>
+                      </div>
+                      <div class="ticket-row">
+                        <h:outputText
+                          id="fault-warranty-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/Warranty')}"
+                          styleClass="ticket-label"
+                        />
+                        <h:panelGroup id="fault-warranty-group">
+                          <h:outputText
+                            id="fault-warranty-in"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Warranty/In')}"
+                            styleClass="ticket-badge ticket-warranty-in"
+                            rendered="#{row.ticket.underWarranty}"
+                          />
+                          <h:outputText
+                            id="fault-warranty-out"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Warranty/Out')}"
+                            styleClass="ticket-badge ticket-warranty-out"
+                            rendered="#{not empty row.ticket.underWarranty and not row.ticket.underWarranty}"
+                          />
+                        </h:panelGroup>
+                      </div>
+
+                      <h:outputText
+                        id="fault-description-label"
+                        value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/Description')}"
+                        styleClass="ticket-block-label"
+                      />
+                      <h:outputText
+                        id="fault-description-value"
+                        value="#{row.ticket.description}"
+                        styleClass="ticket-block"
+                      />
+
+                      <h:panelGroup
+                        id="fault-steps"
+                        layout="block"
+                        rendered="#{not empty row.ticket.stepsTaken}"
+                      >
+                        <h:outputText
+                          id="fault-steps-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/StepsTaken')}"
+                          styleClass="ticket-block-label"
+                        />
+                        <h:outputText
+                          id="fault-steps-value"
+                          value="#{row.ticket.stepsTaken}"
+                          styleClass="ticket-block"
+                        />
+                      </h:panelGroup>
+
+                      <!-- Only set while the ticket is back with the dealer: what service is
+                           waiting for. It is the reason the ticket sits on their desk again. -->
+                      <h:panelGroup
+                        id="fault-note"
+                        layout="block"
+                        styleClass="ticket-note p-3 mt-3 border-round"
+                        rendered="#{not empty row.ticket.serviceNote}"
+                      >
+                        <h:outputText
+                          id="fault-note-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/ServiceNote')}"
+                          styleClass="block font-semibold mb-1"
+                        />
+                        <h:outputText
+                          id="fault-note-value"
+                          value="#{row.ticket.serviceNote}"
+                        />
+                      </h:panelGroup>
+                    </div>
+                  </div>
+
+                  <!-- The machine file behind the serial number. -->
+                  <div class="col-12 lg:col-4">
+                    <div class="ticket-card h-full">
+                      <div class="ticket-card-title">
+                        <h:panelGroup
+                          id="machine-icon"
+                          styleClass="si si-cog-double"
+                        />
+                        <h:outputText
+                          id="machine-title"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Section/Machine')}"
+                        />
+                      </div>
+
+                      <h:panelGroup
+                        id="machine-file"
+                        layout="block"
+                        rendered="#{not empty row.ticket.machine.serialNumber}"
+                      >
+                        <div class="ticket-row">
+                          <h:outputText
+                            id="machine-serial-label"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/SerialNumber')}"
+                            styleClass="ticket-label"
+                          />
+                          <h:outputText
+                            id="machine-serial-value"
+                            value="#{row.ticket.machine.serialNumber}"
+                            styleClass="ticket-value"
+                          />
+                        </div>
+                        <div class="ticket-row">
+                          <h:outputText
+                            id="machine-model-label"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/Model')}"
+                            styleClass="ticket-label"
+                          />
+                          <h:outputText
+                            id="machine-model-value"
+                            value="#{row.ticket.machine.model}"
+                            styleClass="ticket-value"
+                          />
+                        </div>
+                        <div class="ticket-row">
+                          <h:outputText
+                            id="machine-type-label"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/MachineType')}"
+                            styleClass="ticket-label"
+                          />
+                          <h:outputText
+                            id="machine-type-value"
+                            value="#{row.ticket.machine.machineType}"
+                            styleClass="ticket-value"
+                          />
+                        </div>
+                        <div class="ticket-row">
+                          <h:outputText
+                            id="machine-control-label"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/ControlSystem')}"
+                            styleClass="ticket-label"
+                          />
+                          <h:outputText
+                            id="machine-control-value"
+                            value="#{row.ticket.machine.controlSystem}"
+                            styleClass="ticket-value"
+                          />
+                        </div>
+                        <div class="ticket-row">
+                          <h:outputText
+                            id="machine-location-label"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/Location')}"
+                            styleClass="ticket-label"
+                          />
+                          <h:outputText
+                            id="machine-location-value"
+                            value="#{row.ticket.machine.location}"
+                            styleClass="ticket-value"
+                          />
+                        </div>
+                        <div class="ticket-row">
+                          <h:outputText
+                            id="machine-installed-label"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/InstalledOn')}"
+                            styleClass="ticket-label"
+                          />
+                          <h:outputText
+                            id="machine-installed-value"
+                            value="#{row.installedOnText}"
+                            styleClass="ticket-value"
+                          />
+                        </div>
+                        <div class="ticket-row">
+                          <h:outputText
+                            id="machine-warranty-label"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Field/WarrantyUntil')}"
+                            styleClass="ticket-label"
+                          />
+                          <h:outputText
+                            id="machine-warranty-value"
+                            value="#{row.warrantyUntilText}"
+                            styleClass="ticket-value"
+                          />
+                        </div>
+                      </h:panelGroup>
+
+                      <h:panelGroup
+                        id="machine-none"
+                        layout="block"
+                        styleClass="ticket-empty"
+                        rendered="#{empty row.ticket.machine.serialNumber}"
+                      >
+                        <h:panelGroup
+                          id="machine-none-icon"
+                          styleClass="si si-information-circle"
+                        />
+                        <h:outputText
+                          id="machine-none-text"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Table/NoMachine')}"
+                        />
+                      </h:panelGroup>
+                    </div>
+                  </div>
+
+                  <!-- Who service talks to, and when they would like somebody on site. -->
+                  <div class="col-12 lg:col-3">
+                    <div class="ticket-card h-full">
+                      <div class="ticket-card-title">
+                        <h:panelGroup
+                          id="contact-icon"
+                          styleClass="si si-phone-actions-call"
+                        />
+                        <h:outputText
+                          id="contact-title"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Section/Contact')}"
+                        />
+                      </div>
+
+                      <div class="ticket-row">
+                        <h:outputText
+                          id="contact-name-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/ContactName')}"
+                          styleClass="ticket-label"
+                        />
+                        <h:outputText
+                          id="contact-name-value"
+                          value="#{row.ticket.contactName}"
+                          styleClass="ticket-value"
+                        />
+                      </div>
+                      <div class="ticket-row">
+                        <h:outputText
+                          id="contact-phone-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/ContactPhone')}"
+                          styleClass="ticket-label"
+                        />
+                        <h:outputText
+                          id="contact-phone-value"
+                          value="#{row.ticket.contactPhone}"
+                          styleClass="ticket-value"
+                        />
+                      </div>
+                      <div class="ticket-row">
+                        <h:outputText
+                          id="contact-email-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/ContactEmail')}"
+                          styleClass="ticket-label"
+                        />
+                        <h:outputText
+                          id="contact-email-value"
+                          value="#{row.ticket.contactEmail}"
+                          styleClass="ticket-value"
+                        />
+                      </div>
+                      <div class="ticket-row">
+                        <h:outputText
+                          id="contact-visit-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/PreferredVisitDate')}"
+                          styleClass="ticket-label"
+                        />
+                        <h:panelGroup id="contact-visit-group">
+                          <h:outputText
+                            id="contact-visit-value"
+                            value="#{row.preferredVisitDateText}"
+                            styleClass="ticket-value"
+                            rendered="#{not empty row.preferredVisitDateText}"
+                          />
+                          <h:outputText
+                            id="contact-visit-none"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/PreferredVisitDatePlaceholder')}"
+                            styleClass="ticket-value ticket-value-none"
+                            rendered="#{empty row.preferredVisitDateText}"
+                          />
+                        </h:panelGroup>
+                      </div>
+                      <div class="ticket-row">
+                        <h:outputText
+                          id="contact-assigned-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/AssignedTo')}"
+                          styleClass="ticket-label"
+                        />
+                        <h:panelGroup id="contact-assigned-group">
+                          <h:outputText
+                            id="contact-assigned-value"
+                            value="#{row.ticket.assignedTo}"
+                            styleClass="ticket-value"
+                            rendered="#{not empty row.ticket.assignedTo}"
+                          />
+                          <h:outputText
+                            id="contact-assigned-none"
+                            value="#{ivy.cms.co('/DealerPortal/ServiceTickets/Table/NoAssignee')}"
+                            styleClass="ticket-value ticket-value-none"
+                            rendered="#{empty row.ticket.assignedTo}"
+                          />
+                        </h:panelGroup>
+                      </div>
+                      <div class="ticket-row">
+                        <h:outputText
+                          id="contact-reported-label"
+                          value="#{ivy.cms.co('/DealerPortal/ServiceTicket/Field/ReportedDate')}"
+                          styleClass="ticket-label"
+                        />
+                        <h:outputText
+                          id="contact-reported-value"
+                          value="#{row.reportedOnText}"
+                          styleClass="ticket-value"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </p:rowExpansion>
+            </p:dataTable>
+          </p:panel>
+        </h:form>
+      </ui:define>
+    </ui:composition>
+  </h:body>
+</html>

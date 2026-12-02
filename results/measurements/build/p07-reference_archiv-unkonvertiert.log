@@ -1,0 +1,156 @@
+[INFO] Scanning for projects...
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-project-parent/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-project-parent/14.0.0-SNAPSHOT/maven-metadata.xml (622 B at 4.7 kB/s)
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-api-bom/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-api-bom/14.0.0-SNAPSHOT/maven-metadata.xml (615 B at 6.4 kB/s)
+[INFO] 
+[INFO] -------------------------< kitamura:kitamura >--------------------------
+[INFO] Building kitamura 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ iar ]---------------------------------
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-api/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-api/14.0.0-SNAPSHOT/maven-metadata.xml (788 B at 24 kB/s)
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-core-api/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-core-api/14.0.0-SNAPSHOT/maven-metadata.xml (1.0 kB at 30 kB/s)
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-persistence-jpa-api/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-persistence-jpa-api/14.0.0-SNAPSHOT/maven-metadata.xml (1.0 kB at 51 kB/s)
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-htmldialog-api/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-htmldialog-api/14.0.0-SNAPSHOT/maven-metadata.xml (799 B at 32 kB/s)
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-htmldialog-jsf-api/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-htmldialog-jsf-api/14.0.0-SNAPSHOT/maven-metadata.xml (803 B at 45 kB/s)
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-htmldialog-primefaces-api/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-htmldialog-primefaces-api/14.0.0-SNAPSHOT/maven-metadata.xml (1.0 kB at 23 kB/s)
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-rest-api/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-rest-api/14.0.0-SNAPSHOT/maven-metadata.xml (1.0 kB at 30 kB/s)
+[INFO] Downloading from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-webservice-api/14.0.0-SNAPSHOT/maven-metadata.xml
+[INFO] Downloaded from maven.axonivy.com: https://maven.axonivy.com/com/axonivy/ivy/api/ivy-webservice-api/14.0.0-SNAPSHOT/maven-metadata.xml (1.0 kB at 51 kB/s)
+[INFO] 
+[INFO] --- ivy:14.0.0:validate (default-validate) @ kitamura ---
+[INFO] 
+[INFO] --- ivy:14.0.0:ivy-add-generated-source-roots (default-ivy-add-generated-source-roots) @ kitamura ---
+[INFO] 
+[INFO] --- ivy:14.0.0:generate-data-class-sources (default-generate-data-class-sources) @ kitamura ---
+[INFO] Generating Ivy data class sources...
+[INFO] 
+[INFO] --- ivy:14.0.0:generate-dialog-form-sources (default-generate-dialog-form-sources) @ kitamura ---
+[INFO] Generating Ivy dialog form sources...
+[INFO] 
+[INFO] --- ivy:14.0.0:generate-web-service-sources (default-generate-web-service-sources) @ kitamura ---
+[INFO] Generating Ivy web service process sources...
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-source (add-source) @ kitamura ---
+[INFO] Source directory: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src added.
+[INFO] Source directory: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass added.
+[INFO] Source directory: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-wsprocess added.
+[INFO] 
+[INFO] --- ivy:14.0.0:ivy-add-generated-resource-roots (default-ivy-add-generated-resource-roots) @ kitamura ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ kitamura ---
+[INFO] Copying 0 resource from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ kitamura ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling with eclipse [debug deprecation release 25] to target/classes
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[13,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[14,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[15,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[16,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[17,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[18,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[19,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[20,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[21,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[22,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[23,8] The import org.primefaces.model.charts cannot be resolved
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[61,17] BarChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[90,5] BarChartDataSet cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[90,35] BarChartDataSet cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[95,5] ChartData cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[95,26] ChartData cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[99,5] BarChartOptions cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[99,35] BarChartOptions cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[100,5] CartesianScales cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[100,34] CartesianScales cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[101,5] CartesianLinearAxes cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[101,41] CartesianLinearAxes cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[108,5] BarChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[108,31] BarChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[125,17] DonutChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[152,5] DonutChartDataSet cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[152,37] DonutChartDataSet cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[156,5] ChartData cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[156,26] ChartData cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[160,5] DonutChartOptions cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[160,37] DonutChartOptions cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[164,5] DonutChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[164,33] DonutChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[181,17] BarChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[204,5] BarChartDataSet cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[204,35] BarChartDataSet cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[209,5] ChartData cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[209,26] ChartData cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[213,5] BarChartOptions cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[213,35] BarChartOptions cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[215,5] CartesianScales cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[215,34] CartesianScales cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[216,5] CartesianLinearAxes cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[216,41] CartesianLinearAxes cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[223,5] BarChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[223,31] BarChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[243,30] ChartOptions cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[244,5] Legend cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/dealer/DashboardCharts.java:[244,25] Legend cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/idp/InvoiceExtractionMapper.java:[71,13] The method setInvoiceDate(java.util.Date) in the type kitamura.IncomingInvoice is not applicable for the arguments (java.lang.String)
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/idp/InvoiceExtractionMapper.java:[72,13] The method setDueDate(java.util.Date) in the type kitamura.IncomingInvoice is not applicable for the arguments (java.lang.String)
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/idp/InvoiceExtractionMapper.java:[73,13] The method setDeliveryDate(java.util.Date) in the type kitamura.IncomingInvoice is not applicable for the arguments (java.lang.String)
+[WARNING] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src/kitamura/review/InvoiceValidator.java:[276,26] The method isIsoDate(java.lang.String) from the type kitamura.review.InvoiceValidator is never used locally
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[176,11] org.primefaces.model.charts cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[182,10] org.primefaces.model.charts cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[184,12] org.primefaces.model.charts.bar.BarChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[191,30] org.primefaces.model.charts cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[193,5] org.primefaces.model.charts.bar.BarChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[199,11] org.primefaces.model.charts cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[205,10] org.primefaces.model.charts cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[207,12] org.primefaces.model.charts.donut.DonutChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[214,32] org.primefaces.model.charts cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[216,5] org.primefaces.model.charts.donut.DonutChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[222,11] org.primefaces.model.charts cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[228,10] org.primefaces.model.charts cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[230,12] org.primefaces.model.charts.bar.BarChartModel cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[237,29] org.primefaces.model.charts cannot be resolved to a type
+[ERROR] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/generated-sources/ivy-dataclass/kitamura/dealer/DashboardDialog/DashboardDialogData.java:[239,5] org.primefaces.model.charts.bar.BarChartModel cannot be resolved to a type
+[INFO] 
+[INFO] --- ivy:14.0.0:validateProject (default-validateProject) @ kitamura ---
+[ERROR] Project is outdated (version: 140019). Convert it to the current version (140023).
+[INFO] 
+[INFO] --- jandex:3.6.0:jandex (make-index) @ kitamura ---
+[INFO] Saving Jandex index: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/classes/META-INF/jandex.idx
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-test-source (add-test-source) @ kitamura ---
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ kitamura ---
+[INFO] skip non existing resourceDirectory /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/src_test
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ kitamura ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- ivy:14.0.0:ivy-test-vm-runtime (default-ivy-test-vm-runtime) @ kitamura ---
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ kitamura ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- ivy:14.0.0:maven-dependency (default-maven-dependency) @ kitamura ---
+[INFO] Copy maven dependencies...
+[INFO] Maven dependecies: 63 copied.
+[INFO] 
+[INFO] --- ivy:14.0.0:pack-iar (default-pack-iar) @ kitamura ---
+[INFO] Building zip: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.b4lIWGebig/build/target/kitamura-1.0.0-SNAPSHOT.iar
+[INFO] Attached kitamura:kitamura:iar:1.0.0-SNAPSHOT.
+[INFO] 
+[INFO] --- ivy:14.0.0:pack-app (default-pack-app) @ kitamura ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.352 s
+[INFO] Finished at: 2026-12-02T11:11:13+01:00
+[INFO] ------------------------------------------------------------------------

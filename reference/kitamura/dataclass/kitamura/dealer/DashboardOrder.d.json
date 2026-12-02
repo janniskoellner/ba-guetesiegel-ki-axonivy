@@ -1,0 +1,63 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "DashboardOrder",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "orderNumber",
+    "modifiers" : [ ],
+    "comment" : "Order number the dealer finds the order again by"
+  }, {
+    "name" : "orderDate",
+    "type" : "java.time.LocalDate",
+    "modifiers" : [ ],
+    "comment" : "Day the order was placed"
+  }, {
+    "name" : "orderDateText",
+    "modifiers" : [ ],
+    "comment" : "The order date as dd.MM.yyyy. Ivy replaces the standard JSF date converter and its own one does not know java.time, so the dates are put into words here and not in the table."
+  }, {
+    "name" : "customerName",
+    "modifiers" : [ ],
+    "comment" : "Customer the order was placed for"
+  }, {
+    "name" : "category",
+    "modifiers" : [ ],
+    "comment" : "Category of the catalogue the order mostly consists of, the axis of the category chart"
+  }, {
+    "name" : "positions",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ ],
+    "comment" : "Number of positions on the order"
+  }, {
+    "name" : "amount",
+    "type" : "java.lang.Double",
+    "modifiers" : [ ],
+    "comment" : "What the order comes to at the prices of this dealer"
+  }, {
+    "name" : "status",
+    "modifiers" : [ ],
+    "comment" : "One of the status keys of DealerDashboard: submitted, confirmed, shipped or delivered"
+  }, {
+    "name" : "statusLabel",
+    "modifiers" : [ ],
+    "comment" : "The status in words, already taken from the CMS"
+  }, {
+    "name" : "statusSeverity",
+    "modifiers" : [ ],
+    "comment" : "Severity the status tag is drawn in: info, warning, success, danger or secondary"
+  }, {
+    "name" : "deliveryDate",
+    "type" : "java.time.LocalDate",
+    "modifiers" : [ ],
+    "comment" : "Day the order was delivered, or the day it is expected on while it is still open"
+  }, {
+    "name" : "deliveryDateText",
+    "modifiers" : [ ],
+    "comment" : "The delivery date as dd.MM.yyyy"
+  }, {
+    "name" : "delivered",
+    "type" : "Boolean",
+    "modifiers" : [ ],
+    "comment" : "True once the order arrived at the customer, which is what makes deliveryDate a fact"
+  } ]
+}

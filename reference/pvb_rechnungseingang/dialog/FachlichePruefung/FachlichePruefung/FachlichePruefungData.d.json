@@ -1,0 +1,23 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "FachlichePruefungData",
+  "namespace" : "FachlichePruefung.FachlichePruefung",
+  "comment" : "Dialogdaten der fachlichen Pruefung durch den Bauleiter (Mock-Daten im Dialogstart).",
+  "fields" : [
+    { "name" : "rechnungssteller", "comment" : "Name des Rechnungsstellers" },
+    { "name" : "rechnungsnummer", "comment" : "Rechnungsnummer" },
+    { "name" : "rechnungsdatum", "type" : "Date", "comment" : "Rechnungsdatum" },
+    { "name" : "rechnungsbetrag", "type" : "java.lang.Double", "comment" : "Bruttobetrag der Rechnung" },
+    { "name" : "empfaenger", "comment" : "Rechnungsempfaenger" },
+    { "name" : "projekt", "comment" : "Projekt / Baustelle" },
+    { "name" : "rechnungsart", "comment" : "SUBUNTERNEHMER oder MATERIAL" },
+    { "name" : "pruefung", "type" : "pvb_rechnungseingang.Pruefergebnis", "comment" : "Positionen, Kuerzungen, Einbehalte und fruehere Rechnungen (gemeinsam mit der 2. fachlichen Pruefung)" },
+    { "name" : "neueProjektnummer", "comment" : "Zielprojekt bei Neuzuweisung" },
+    { "name" : "neuerBauleiter", "comment" : "Zielbauleiter bei Neuzuweisung" },
+    { "name" : "ablehnungsgrund", "comment" : "Grund der Ablehnung" },
+    { "name" : "emailAnLieferant", "type" : "Boolean", "comment" : "E-Mail an Lieferant senden" },
+    { "name" : "begruendung", "comment" : "Begruendung der Entscheidung" },
+    { "name" : "entscheidung", "comment" : "FREIGEGEBEN, NEU_ZUGEWIESEN oder ABGELEHNT" },
+    { "name" : "dokumente", "type" : "pvb_rechnungseingang.DokumentAnsicht", "comment" : "Dokumentvorschau: Rechnung und Anhaenge (Mock, JourFixe 27.11.2026)" }
+  ]
+}

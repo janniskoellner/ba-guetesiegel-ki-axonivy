@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:ic="http://ivyteam.ch/jsf/component"
+  xmlns:p="primefaces"
+  xmlns:pe="primefaces.extensions"
+>
+  <h:body>
+    <ui:composition template="/layouts/frame-10-full-width.xhtml">
+      <ui:define name="title"
+        >#{ivy.cms.co('/DealerPortal/PriceList/Dialog/Title')}</ui:define
+      >
+      <ui:define name="content">
+        <h:outputStylesheet library="css" name="price-list.css" />
+
+        <h:form id="form">
+          <p:messages
+            id="messages"
+            closable="true"
+            showDetail="true"
+            skipDetailIfEqualsSummary="true"
+          />
+
+          <div class="grid">
+            <div class="col-12 lg:col-10 lg:col-offset-1">
+              <!-- Whose prices these are. A dealer never sees the list of another dealer, and the
+                   header is where that becomes visible. -->
+              <p:outputPanel
+                id="dealer-summary"
+                styleClass="price-list-summary flex flex-wrap align-items-start justify-content-between gap-3 p-3 mb-3 border-round"
+              >
+                <h:panelGroup
+                  id="summary-dealer"
+                  layout="block"
+                  styleClass="flex flex-column gap-1"
+                >
+                  <h:outputText
+                    id="summary-dealer-label"
+                    value="#{ivy.cms.co('/DealerPortal/PriceList/Field/Dealer')}"
+                    styleClass="text-sm text-color-secondary"
+                  />
+                  <h:outputText
+                    id="summary-dealer-name"
+                    value="#{data.dealer.name}"
+                    styleClass="text-2xl font-semibold"
+                  />
+                  <h:panelGroup
+                    id="summary-dealer-number"
+                    styleClass="text-sm text-color-secondary"
+                  >
+                    <h:outputText
+                      id="summary-dealer-number-value"
+                      value="#{data.dealer.dealerNumber}"
+                    />
+                    <h:outputText id="summary-dealer-separator" value=" · " />
+                    <h:outputText
+                      id="summary-dealer-country"
+                      value="#{data.dealer.country}"
+                    />
+                  </h:panelGroup>
+                </h:panelGroup>
+
+                <h:panelGroup
+                  id="summary-version"
+                  layout="block"
+                  styleClass="flex flex-column align-items-end gap-1"
+                >
+                  <h:outputText
+                    id="summary-version-label"
+                    value="#{ivy.cms.co('/DealerPortal/PriceList/Field/Version')}"
+                    styleClass="text-sm text-color-secondary"
+                  />
+                  <h:outputText
+                    id="summary-version-value"
+                    value="#{data.dealer.priceListVersion}"
+                    styleClass="text-3xl font-bold"
+                  />
+                  <h:panelGroup
+                    id="summary-valid-from"
+                    styleClass="text-sm text-color-secondary"
+                  >
+                    <h:outputText
+                      id="summary-valid-from-label"
+                      value="#{ivy.cms.co('/DealerPortal/PriceList/Field/ValidFrom')}: "
+                    />
+                    <h:outputText
+                      id="summary-valid-from-value"
+                      value="#{data.dealer.priceListValidFrom}"
+                    />
+                  </h:panelGroup>
+                </h:panelGroup>
+
+                <h:panelGroup
+                  id="summary-discount"
+                  layout="block"
+                  styleClass="flex flex-column align-items-end gap-1"
+                >
+                  <h:outputText
+                    id="summary-discount-label"
+                    value="#{ivy.cms.co('/DealerPortal/PriceList/Field/Discount')}"
+                    styleClass="text-sm text-color-secondary"
+                  />
+                  <h:panelGroup
+                    id="summary-discount-value"
+                    styleClass="text-3xl font-bold"
+                  >
+                    <h:outputText
+                      id="summary-discount-number"
+                      value="#{data.dealer.discountPercent}"
+                    >
+                      <f:convertNumber
+                        minFractionDigits="0"
+                        maxFractionDigits="1"
+                      />
+                    </h:outputText>
+                    <h:outputText id="summary-discount-sign" value=" %" />
+                  </h:panelGroup>
+                  <h:outputText
+                    id="summary-currency"
+                    value="#{data.dealer.currency}"
+                    styleClass="text-sm text-color-secondary"
+                  />
+                </h:panelGroup>
+              </p:outputPanel>
+
+              <!-- The price list as a file: the version in force and the ones it replaced. -->
+              <p:panel id="documents-panel" styleClass="mb-3">
+                <f:facet name="header">
+                  <h:panelGroup
+                    id="documents-header"
+                    styleClass="flex align-items-center gap-2"
+                  >
+                    <i class="si si-common-file-text" />
+                    <h:outputText
+                      id="documents-header-text"
+                      value="#{ivy.cms.co('/DealerPortal/PriceList/Section/Documents')}"
+                    />
+                  </h:panelGroup>
+                </f:facet>
+
+                <p:dataTable
+                  id="documents-table"
+                  value="#{data.documents}"
+                  var="document"
+                  styleClass="price-list-documents"
+                  responsiveLayout="scroll"
+                  emptyMessage="#{ivy.cms.co('/DealerPortal/PriceList/Documents/Empty')}"
+                >
+                  <p:column
+                    id="document-version-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/Version')}"
+                    width="18%"
+                  >
+                    <h:outputText
+                      id="document-version"
+                      value="#{document.version}"
+                      styleClass="font-semibold"
+                    />
+                  </p:column>
+                  <p:column
+                    id="document-valid-from-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/ValidFrom')}"
+                    width="20%"
+                  >
+                    <h:outputText
+                      id="document-valid-from"
+                      value="#{document.validFrom}"
+                    />
+                  </p:column>
+                  <p:column
+                    id="document-valid-to-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/ValidTo')}"
+                    width="20%"
+                  >
+                    <h:outputText
+                      id="document-valid-to"
+                      value="#{document.validTo}"
+                    />
+                  </p:column>
+                  <p:column
+                    id="document-state-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/State')}"
+                    width="22%"
+                  >
+                    <h:outputText
+                      id="document-state-current"
+                      value="#{ivy.cms.co('/DealerPortal/PriceList/Documents/Current')}"
+                      styleClass="price-list-tag price-list-tag-current"
+                      rendered="#{document.current}"
+                    />
+                    <h:outputText
+                      id="document-state-replaced"
+                      value="#{ivy.cms.co('/DealerPortal/PriceList/Documents/Replaced')}"
+                      styleClass="price-list-tag"
+                      rendered="#{not document.current}"
+                    />
+                  </p:column>
+                  <p:column
+                    id="document-download-column"
+                    styleClass="text-center"
+                    width="20%"
+                  >
+                    <!-- A download cannot travel over an AJAX response: the request has to be a
+                         plain one, which is what ajax="false" makes it. -->
+                    <p:commandLink
+                      id="document-download"
+                      ajax="false"
+                      immediate="true"
+                      process="@none"
+                      styleClass="price-list-download"
+                    >
+                      <i class="si si-download-bottom" />
+                      <h:outputText
+                        id="document-download-text"
+                        value="#{ivy.cms.co('/DealerPortal/PriceList/Button/Download')}"
+                      />
+                      <p:fileDownload value="#{logic.download(document)}" />
+                    </p:commandLink>
+                  </p:column>
+                </p:dataTable>
+              </p:panel>
+
+              <!-- The same prices to look up one by one, without opening the file. -->
+              <p:panel id="prices-panel" styleClass="mb-3">
+                <f:facet name="header">
+                  <h:panelGroup
+                    id="prices-header"
+                    styleClass="flex align-items-center gap-2"
+                  >
+                    <i class="si si-list-bullets" />
+                    <h:outputText
+                      id="prices-header-text"
+                      value="#{ivy.cms.co('/DealerPortal/PriceList/Section/Prices')}"
+                    />
+                  </h:panelGroup>
+                </f:facet>
+
+                <!-- Text and category narrow the list down together, so both are submitted
+                     whichever of the two the dealer just changed. -->
+                <div class="grid mb-2">
+                  <div class="col-12 md:col-8">
+                    <h:panelGroup
+                      id="query-group"
+                      layout="block"
+                      styleClass="price-list-field flex flex-column gap-1"
+                    >
+                      <p:outputLabel
+                        id="query-label"
+                        for="query"
+                        value="#{ivy.cms.co('/DealerPortal/PriceList/Field/Query')}"
+                        styleClass="font-semibold"
+                      />
+                      <p:inputText
+                        id="query"
+                        value="#{data.query}"
+                        placeholder="#{ivy.cms.co('/DealerPortal/PriceList/Field/QueryPlaceholder')}"
+                      >
+                        <p:ajax
+                          event="keyup"
+                          delay="400"
+                          listener="#{logic.search}"
+                          process="@this category"
+                          update=":form:entries-table"
+                        />
+                      </p:inputText>
+                    </h:panelGroup>
+                  </div>
+                  <div class="col-12 md:col-4">
+                    <h:panelGroup
+                      id="category-group"
+                      layout="block"
+                      styleClass="price-list-field flex flex-column gap-1"
+                    >
+                      <p:outputLabel
+                        id="category-label"
+                        for="category"
+                        value="#{ivy.cms.co('/DealerPortal/PriceList/Field/Category')}"
+                        styleClass="font-semibold"
+                      />
+                      <p:selectOneMenu id="category" value="#{data.category}">
+                        <f:selectItem
+                          itemLabel="#{ivy.cms.co('/DealerPortal/PriceList/Prices/AllCategories')}"
+                          itemValue=""
+                        />
+                        <f:selectItems value="#{data.categories}" />
+                        <p:ajax
+                          listener="#{logic.search}"
+                          process="@this query"
+                          update=":form:entries-table"
+                        />
+                      </p:selectOneMenu>
+                    </h:panelGroup>
+                  </div>
+                </div>
+
+                <p:dataTable
+                  id="entries-table"
+                  value="#{data.entries}"
+                  var="entry"
+                  styleClass="price-list-entries"
+                  responsiveLayout="scroll"
+                  paginator="true"
+                  rows="10"
+                  rowsPerPageTemplate="10,25,50"
+                  paginatorPosition="bottom"
+                  emptyMessage="#{ivy.cms.co('/DealerPortal/PriceList/Prices/Empty')}"
+                >
+                  <p:column
+                    id="entry-article-number-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/ArticleNumber')}"
+                    sortBy="#{entry.articleNumber}"
+                    width="11%"
+                  >
+                    <h:outputText
+                      id="entry-article-number"
+                      value="#{entry.articleNumber}"
+                    />
+                  </p:column>
+                  <p:column
+                    id="entry-article-name-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/ArticleName')}"
+                    sortBy="#{entry.name}"
+                    width="19%"
+                  >
+                    <h:outputText
+                      id="entry-article-name"
+                      value="#{entry.name}"
+                    />
+                  </p:column>
+                  <p:column
+                    id="entry-category-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/Category')}"
+                    sortBy="#{entry.category}"
+                    width="16%"
+                  >
+                    <h:outputText
+                      id="entry-category"
+                      value="#{entry.category}"
+                    />
+                  </p:column>
+                  <p:column
+                    id="entry-unit-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/Unit')}"
+                    width="10%"
+                  >
+                    <h:outputText id="entry-unit" value="#{entry.unit}" />
+                  </p:column>
+                  <p:column
+                    id="entry-list-price-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/ListPrice')}"
+                    styleClass="text-right"
+                    width="15%"
+                  >
+                    <h:outputText
+                      id="entry-list-price"
+                      value="#{entry.listPrice}"
+                    >
+                      <f:convertNumber
+                        type="currency"
+                        currencyCode="#{data.dealer.currency}"
+                        minFractionDigits="2"
+                        maxFractionDigits="2"
+                      />
+                    </h:outputText>
+                  </p:column>
+                  <p:column
+                    id="entry-discount-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/DiscountPercent')}"
+                    styleClass="text-right"
+                    width="12%"
+                  >
+                    <h:outputText
+                      id="entry-discount"
+                      value="#{entry.discountPercent}"
+                    >
+                      <f:convertNumber
+                        minFractionDigits="0"
+                        maxFractionDigits="1"
+                      />
+                    </h:outputText>
+                    <h:outputText id="entry-discount-sign" value=" %" />
+                  </p:column>
+                  <p:column
+                    id="entry-net-price-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/PriceList/Field/NetPrice')}"
+                    styleClass="text-right font-semibold"
+                    width="17%"
+                  >
+                    <h:outputText
+                      id="entry-net-price"
+                      value="#{entry.netPrice}"
+                    >
+                      <f:convertNumber
+                        type="currency"
+                        currencyCode="#{data.dealer.currency}"
+                        minFractionDigits="2"
+                        maxFractionDigits="2"
+                      />
+                    </h:outputText>
+                  </p:column>
+                </p:dataTable>
+
+                <h:outputText
+                  id="prices-hint"
+                  value="#{ivy.cms.co('/DealerPortal/PriceList/Prices/Hint')}"
+                  styleClass="block mt-2 text-sm text-color-secondary"
+                />
+              </p:panel>
+            </div>
+          </div>
+        </h:form>
+      </ui:define>
+    </ui:composition>
+  </h:body>
+</html>

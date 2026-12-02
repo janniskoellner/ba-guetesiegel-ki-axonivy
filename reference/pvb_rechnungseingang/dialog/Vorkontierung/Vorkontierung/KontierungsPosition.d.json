@@ -1,0 +1,21 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "KontierungsPosition",
+  "namespace" : "Vorkontierung.Vorkontierung",
+  "comment" : "Eine Rechnungsposition mit Kontierungsvorschlag (Kostentraeger, Kostenstelle, Sachkonto, Steuersatz) und Zuordnung zu einer Buchung.",
+  "fields" : [
+    { "name" : "auswahl", "type" : "Boolean", "comment" : "Zeile fuer Zusammenfassen/Aufloesen markiert" },
+    { "name" : "manuell", "type" : "Boolean", "comment" : "Manuell hinzugefuegte Zeile (Beschreibung, Menge, Einheit, Betrag editierbar)" },
+    { "name" : "position", "comment" : "Positionsnummer laut Rechnung" },
+    { "name" : "beschreibung", "comment" : "Artikel-/Leistungsbeschreibung" },
+    { "name" : "menge", "type" : "java.lang.Double", "comment" : "Menge" },
+    { "name" : "einheit", "comment" : "Einheit" },
+    { "name" : "betrag", "type" : "java.lang.Double", "comment" : "Nettobetrag der Position" },
+    { "name" : "kostentraeger", "comment" : "Kostentraeger (Projektnummer, z. B. 3969)" },
+    { "name" : "kostenstelle", "comment" : "Kostenstelle fuer die FibuBelege-Kostenrechnung (z. B. 200)" },
+    { "name" : "sachkonto", "comment" : "Sachkonto" },
+    { "name" : "steuersatz", "type" : "java.lang.Double", "comment" : "Umsatzsteuersatz in Prozent (0 = Reverse Charge)" },
+    { "name" : "buchung", "comment" : "Kennung der Buchung, zu der die Position gehoert (z. B. B1)" },
+    { "name" : "gruppe", "comment" : "CSS-Klasse zur farbigen Markierung zusammengefasster Buchungen (leer bei Einzelbuchung)" }
+  ]
+}

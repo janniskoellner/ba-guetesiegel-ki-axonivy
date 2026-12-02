@@ -1,0 +1,62 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "IncomingInvoice",
+  "namespace" : "kitamura",
+  "fields" : [ {
+    "name" : "invoiceNumber",
+    "comment" : "Invoice number given by the supplier"
+  }, {
+    "name" : "invoiceDate",
+    "type" : "java.util.Date",
+    "comment" : "Date of the invoice (ISO format yyyy-MM-dd)"
+  }, {
+    "name" : "deliveryDate",
+    "type" : "java.util.Date",
+    "comment" : "Date of delivery or service (ISO format yyyy-MM-dd)"
+  }, {
+    "name" : "dueDate",
+    "type" : "java.util.Date",
+    "comment" : "Payment due date (ISO format yyyy-MM-dd)"
+  }, {
+    "name" : "orderNumber",
+    "comment" : "Reference to the purchase order"
+  }, {
+    "name" : "supplier",
+    "type" : "kitamura.Supplier"
+  }, {
+    "name" : "recipient",
+    "type" : "kitamura.Recipient"
+  }, {
+    "name" : "items",
+    "type" : "List<kitamura.InvoiceItem>"
+  }, {
+    "name" : "currency",
+    "comment" : "ISO currency code, e.g. EUR"
+  }, {
+    "name" : "netAmount",
+    "type" : "java.lang.Double"
+  }, {
+    "name" : "taxAmount",
+    "type" : "java.lang.Double"
+  }, {
+    "name" : "grossAmount",
+    "type" : "java.lang.Double",
+    "comment" : "Total amount to be paid"
+  }, {
+    "name" : "paymentTerms",
+    "comment" : "Payment conditions, e.g. 30 days net"
+  }, {
+    "name" : "note"
+  }, {
+    "name" : "document",
+    "type" : "java.io.File",
+    "comment" : "The uploaded invoice document"
+  }, {
+    "name" : "docuWareDocumentId",
+    "type" : "java.lang.Long",
+    "comment" : "Id of the document in the DocuWare file cabinet"
+  }, {
+    "name" : "docuWareFileCabinetId",
+    "comment" : "GUID of the DocuWare file cabinet the document is stored in"
+  } ]
+}

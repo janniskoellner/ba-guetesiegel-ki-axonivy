@@ -1,0 +1,82 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ServiceTicket",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "ticketNumber",
+    "comment" : "Ticket number given when the dealer starts the report"
+  }, {
+    "name" : "reportedDate",
+    "comment" : "Date the fault was reported (ISO format yyyy-MM-dd)"
+  }, {
+    "name" : "dealerNumber",
+    "comment" : "Number of the reporting dealer, taken from the dealer directory"
+  }, {
+    "name" : "dealerName",
+    "comment" : "Name of that dealer"
+  }, {
+    "name" : "dealerUser",
+    "comment" : "The user who reported the fault, so a request for more information goes back to them and not to the whole dealer role"
+  }, {
+    "name" : "customerNumber",
+    "comment" : "Number of the customer the machine stands at"
+  }, {
+    "name" : "customerName",
+    "comment" : "Name of that customer, taken over from the directory when the fault is reported"
+  }, {
+    "name" : "machineSerialNumber",
+    "comment" : "Serial number the dealer picked, the key into the machine file"
+  }, {
+    "name" : "machine",
+    "type" : "kitamura.dealer.Machine",
+    "comment" : "The machine file behind that serial number, so the ticket carries model and warranty on its own"
+  }, {
+    "name" : "underWarranty",
+    "type" : "Boolean",
+    "comment" : "Whether the machine was still under warranty on the day of the report, worked out from the machine file"
+  }, {
+    "name" : "category",
+    "comment" : "What kind of fault it is: mechanical, electrical, control, software or other"
+  }, {
+    "name" : "priority",
+    "comment" : "How urgent the dealer considers the fault: low, normal, high or critical"
+  }, {
+    "name" : "machineDown",
+    "type" : "Boolean",
+    "comment" : "The machine stands still and cannot produce - the first thing service looks at"
+  }, {
+    "name" : "errorCode",
+    "comment" : "The alarm or error code shown on the control, empty if there is none"
+  }, {
+    "name" : "subject",
+    "comment" : "One line that says what is wrong, shown in the task list of service"
+  }, {
+    "name" : "description",
+    "comment" : "The fault as the dealer describes it"
+  }, {
+    "name" : "stepsTaken",
+    "comment" : "What the dealer already tried on site, so service does not ask for it twice"
+  }, {
+    "name" : "contactName",
+    "comment" : "Who service talks to about this ticket, prefilled from the signed in user"
+  }, {
+    "name" : "contactPhone",
+    "comment" : "Phone number that contact is reachable on"
+  }, {
+    "name" : "contactEmail",
+    "comment" : "E-mail address of that contact"
+  }, {
+    "name" : "preferredVisitDate",
+    "type" : "Date",
+    "comment" : "The day the dealer would like a technician on site, empty for as soon as possible"
+  }, {
+    "name" : "serviceNote",
+    "comment" : "What service writes back to the dealer when the ticket cannot be taken on as it is"
+  }, {
+    "name" : "assignedTo",
+    "comment" : "The technician or coordinator service puts on the ticket when it is accepted"
+  }, {
+    "name" : "status",
+    "comment" : "draft while the dealer writes, submitted once it is reported, moreInfo while it is back with the dealer, accepted once service takes it on, cancelled if it is withdrawn"
+  } ]
+}

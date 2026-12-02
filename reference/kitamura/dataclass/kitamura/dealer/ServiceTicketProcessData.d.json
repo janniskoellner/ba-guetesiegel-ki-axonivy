@@ -1,0 +1,10 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ServiceTicketProcessData",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "ticket",
+    "type" : "kitamura.dealer.ServiceTicket",
+    "comment" : "The service ticket, from the first draft of the dealer to the decision of service"
+  } ]
+}

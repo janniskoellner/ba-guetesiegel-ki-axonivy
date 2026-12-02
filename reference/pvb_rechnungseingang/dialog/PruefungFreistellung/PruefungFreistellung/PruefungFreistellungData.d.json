@@ -1,0 +1,26 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "PruefungFreistellungData",
+  "namespace" : "PruefungFreistellung.PruefungFreistellung",
+  "comment" : "Dialogdaten der GF-Pruefung zur Freistellungsbescheinigung (Mock-Daten werden im Dialogstart gesetzt).",
+  "fields" : [
+    { "name" : "rechnungssteller", "comment" : "Name des Rechnungsstellers" },
+    { "name" : "rechnungsnummer", "comment" : "Rechnungsnummer" },
+    { "name" : "rechnungsdatum", "type" : "Date", "comment" : "Rechnungsdatum" },
+    { "name" : "rechnungsbetrag", "type" : "java.lang.Double", "comment" : "Bruttobetrag der Rechnung" },
+    { "name" : "projekt", "comment" : "Projekt / Baustelle" },
+    { "name" : "rechnungsart", "comment" : "SUBUNTERNEHMER oder MATERIAL" },
+    { "name" : "freistellungLiegtVor", "type" : "Boolean", "comment" : "Liegt eine gueltige Freistellungsbescheinigung vor?" },
+    { "name" : "bescheinigungGueltigBis", "type" : "Date", "comment" : "Gueltigkeitsdatum der Bescheinigung" },
+    { "name" : "freistellungAbgelaufenSeit", "type" : "Date", "comment" : "Ablaufdatum der Bescheinigung" },
+    { "name" : "bauabzugsteuerProzent", "type" : "java.lang.Double", "comment" : "Bauabzugsteuer in Prozent (Standard 15 %)" },
+    { "name" : "letzteErinnerung", "type" : "Date", "comment" : "Datum der letzten automatischen Erinnerung an den Subunternehmer (JourFixe 27.11.2026, Nr. 32)" },
+    { "name" : "anzahlErinnerungen", "type" : "java.lang.Integer", "comment" : "Anzahl bereits gesendeter Erinnerungen" },
+    { "name" : "kuerzungVornehmen", "type" : "Boolean", "comment" : "Weiterleitung mit Kürzung" },
+    { "name" : "kuerzungProzent", "type" : "java.lang.Double", "comment" : "Kuerzung in Prozent" },
+    { "name" : "emailAnLieferant", "type" : "Boolean", "comment" : "E-Mail an Lieferant senden (nur nach aktiver Bestaetigung, bei Ablehnung)" },
+    { "name" : "begruendung", "comment" : "Begruendung der Entscheidung" },
+    { "name" : "entscheidung", "comment" : "WEITERGELEITET, WEITERGELEITET_MIT_KUERZUNG, ZURUECKGESTELLT oder ABGELEHNT" },
+    { "name" : "dokumente", "type" : "pvb_rechnungseingang.DokumentAnsicht", "comment" : "Dokumentvorschau: Rechnung und Anhaenge (Mock, JourFixe 27.11.2026)" }
+  ]
+}

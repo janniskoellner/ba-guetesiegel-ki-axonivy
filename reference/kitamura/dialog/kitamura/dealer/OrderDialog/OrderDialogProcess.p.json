@@ -1,0 +1,533 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FC0A1D2E3F4B60",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "kitamura.dealer.OrderDialog.OrderDialogData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(Order)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            { "name" : "order", "type" : "kitamura.dealer.Order", "desc" : "The order prepared by the process" }
+          ],
+          "map" : {
+            "out.order" : "param.order"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "order", "type" : "kitamura.dealer.Order", "desc" : "The order as the dealer left it" }
+          ],
+          "map" : {
+            "result.order" : "in.order"
+          }
+        },
+        "guid" : "19FC0A1D2E3F4B61"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f40", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "Script",
+      "name" : "Prepare order",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.ArticleCatalog;",
+            "import kitamura.dealer.CustomerDirectory;",
+            "import kitamura.dealer.OrderItem;",
+            "import kitamura.dealer.OrderTotals;",
+            "",
+            "// The dealer starts without a position and fills the order from the article search.",
+            "if (in.order.items == null) {",
+            "  in.order.items = new List<OrderItem>();",
+            "}",
+            "in.selectedQuantity = 1;",
+            "// Who the dealer may order for, and from when on a delivery can be asked for.",
+            "in.customers = CustomerDirectory.all();",
+            "in.selectedCustomer = CustomerDirectory.find(in.order.customerNumber);",
+            "in.earliestDeliveryDate = java.time.LocalDate.now();",
+            "// The filter of the article search is built once: the page renders it before the search",
+            "// dialog is ever opened, and the catalogue does not change while the dealer orders.",
+            "in.articleCategories = ArticleCatalog.categories();",
+            "in.articleCategory = \"\";",
+            "OrderTotals.recalculate(in.order);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f41", "to" : "f2" }
+      ]
+    }, {
+      "id" : "f2",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 64 }
+      }
+    }, {
+      "id" : "f29",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "customerChanged()",
+      "config" : {
+        "signature" : "customerChanged",
+        "guid" : "19FC0A1D2E3F4B6A"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 1184 }
+      },
+      "connect" : [
+        { "id" : "f60", "to" : "f30" }
+      ]
+    }, {
+      "id" : "f30",
+      "type" : "Script",
+      "name" : "Read customer",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.CustomerDirectory;",
+            "",
+            "// The field holds the number; the name and the address come from the directory.",
+            "in.selectedCustomer = CustomerDirectory.find(in.order.customerNumber);",
+            "in.order.customerName = in.selectedCustomer != null ? in.selectedCustomer.name : null;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 1184 }
+      },
+      "connect" : [
+        { "id" : "f61", "to" : "f31" }
+      ]
+    }, {
+      "id" : "f31",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 1184 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "openArticleSearch",
+      "config" : {
+        "guid" : "19FC0A1D2E3F4B62"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 176 }
+      },
+      "connect" : [
+        { "id" : "f42", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "Script",
+      "name" : "Open article search",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.ArticleCatalog;",
+            "import kitamura.dealer.DealerDirectory;",
+            "import kitamura.dealer.DealerPricing;",
+            "",
+            "// The search starts over every time the dialog opens, showing the whole catalogue.",
+            "in.articleQuery = null;",
+            "// Empty, not null: that is the value of the \"all categories\" entry of the filter.",
+            "in.articleCategory = \"\";",
+            "// Priced for the signed in dealer, so the order is placed at the prices of the price list.",
+            "in.articleResults = DealerPricing.discounted(",
+            "    ArticleCatalog.search(in.articleQuery, in.articleCategory), DealerDirectory.current());",
+            "in.selectedArticle = null;",
+            "in.selectedQuantity = 1;",
+            "in.message = null;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 176 }
+      },
+      "connect" : [
+        { "id" : "f43", "to" : "f5" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 176 }
+      }
+    }, {
+      "id" : "f6",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "searchArticles()",
+      "config" : {
+        "signature" : "searchArticles",
+        "guid" : "19FC0A1D2E3F4B63"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 288 }
+      },
+      "connect" : [
+        { "id" : "f44", "to" : "f7" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "Script",
+      "name" : "Search articles",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.ArticleCatalog;",
+            "import kitamura.dealer.DealerDirectory;",
+            "import kitamura.dealer.DealerPricing;",
+            "",
+            "// Priced for the signed in dealer, so the order is placed at the prices of the price list.",
+            "in.articleResults = DealerPricing.discounted(",
+            "    ArticleCatalog.search(in.articleQuery, in.articleCategory), DealerDirectory.current());",
+            "// What was picked may not be in the new result any more, so the pick starts over as well.",
+            "in.selectedArticle = null;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 288 }
+      },
+      "connect" : [
+        { "id" : "f45", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 288 }
+      }
+    }, {
+      "id" : "f9",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "selectArticle()",
+      "config" : {
+        "signature" : "selectArticle",
+        "guid" : "19FC0A1D2E3F4B64"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 400 }
+      },
+      "connect" : [
+        { "id" : "f46", "to" : "f10" }
+      ]
+    }, {
+      "id" : "f10",
+      "type" : "Script",
+      "name" : "Prefill quantity",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// The table wrote the picked article into the data; only the amount still needs a start value.",
+            "if (in.selectedQuantity == null || in.selectedQuantity < 1) {",
+            "  in.selectedQuantity = 1;",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 400 }
+      },
+      "connect" : [
+        { "id" : "f47", "to" : "f11" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 400 }
+      }
+    }, {
+      "id" : "f12",
+      "type" : "HtmlDialogEventStart",
+      "name" : "addPosition",
+      "config" : {
+        "guid" : "19FC0A1D2E3F4B65"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 512 }
+      },
+      "connect" : [
+        { "id" : "f48", "to" : "f13" }
+      ]
+    }, {
+      "id" : "f13",
+      "type" : "Script",
+      "name" : "Add position",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.OrderItem;",
+            "import kitamura.dealer.OrderTotals;",
+            "",
+            "// Price and article text are taken over from the catalogue, the dealer only chose the amount.",
+            "// The article number tells a real pick from the empty article an unset field holds.",
+            "if (in.selectedArticle != null && in.selectedArticle.articleNumber != null) {",
+            "  OrderItem item = new OrderItem();",
+            "  item.articleNumber = in.selectedArticle.articleNumber;",
+            "  item.articleName = in.selectedArticle.name;",
+            "  item.unitPrice = in.selectedArticle.unitPrice;",
+            "  item.quantity = in.selectedQuantity != null && in.selectedQuantity > 0 ? in.selectedQuantity : 1;",
+            "  in.order.items.add(item);",
+            "  OrderTotals.recalculate(in.order);",
+            "  in.selectedArticle = null;",
+            "  in.selectedQuantity = 1;",
+            "  in.message = null;",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 512 }
+      },
+      "connect" : [
+        { "id" : "f49", "to" : "f14" }
+      ]
+    }, {
+      "id" : "f14",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 512 }
+      }
+    }, {
+      "id" : "f15",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "removeItem(OrderItem)",
+      "config" : {
+        "signature" : "removeItem",
+        "input" : {
+          "params" : [
+            { "name" : "item", "type" : "kitamura.dealer.OrderItem", "desc" : "The position the dealer removes" }
+          ],
+          "map" : { },
+          "code" : [
+            "import kitamura.dealer.OrderTotals;",
+            "",
+            "out.order.items.remove(param.item);",
+            "OrderTotals.recalculate(out.order);",
+            "out.message = null;"
+          ]
+        },
+        "guid" : "19FC0A1D2E3F4B66"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 624 }
+      },
+      "connect" : [
+        { "id" : "f50", "to" : "f16" }
+      ]
+    }, {
+      "id" : "f16",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 288, "y" : 624 }
+      }
+    }, {
+      "id" : "f17",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "recalculate()",
+      "config" : {
+        "signature" : "recalculate",
+        "guid" : "19FC0A1D2E3F4B67"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 736 }
+      },
+      "connect" : [
+        { "id" : "f51", "to" : "f18" }
+      ]
+    }, {
+      "id" : "f18",
+      "type" : "Script",
+      "name" : "Recalculate order",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.OrderTotals;",
+            "",
+            "// Runs after the dealer changed an amount in the position table.",
+            "OrderTotals.recalculate(in.order);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 736 }
+      },
+      "connect" : [
+        { "id" : "f52", "to" : "f19" }
+      ]
+    }, {
+      "id" : "f19",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 736 }
+      }
+    }, {
+      "id" : "f20",
+      "type" : "HtmlDialogEventStart",
+      "name" : "placeOrder",
+      "config" : {
+        "guid" : "19FC0A1D2E3F4B68"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 848 }
+      },
+      "connect" : [
+        { "id" : "f53", "to" : "f21" }
+      ]
+    }, {
+      "id" : "f21",
+      "type" : "Script",
+      "name" : "Check order",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// Everything the order needs before the back office can take it on. Checked here and",
+            "// not on the fields, because the button submits itself only and a JSF validation on a",
+            "// field would never run.",
+            "in.message = \"\";",
+            "if (in.order.items == null || in.order.items.isEmpty()) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/Order/Message/NoItems\");",
+            "}",
+            "// Who the order is for. Without it the back office does not know where it goes.",
+            "else if (in.order.customerNumber == null || in.order.customerNumber.trim().isEmpty()) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/Order/Message/CustomerRequired\");",
+            "}",
+            "// A delivery cannot be asked for in the past. Checked here and not with mindate on the",
+            "// field, because that attribute cannot carry a LocalDate while the field is empty.",
+            "else if (in.order.requestedDeliveryDate == null) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/Order/Message/DeliveryDatePast\");",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 848 }
+      },
+      "connect" : [
+        { "id" : "f54", "to" : "f22" }
+      ]
+    }, {
+      "id" : "f22",
+      "type" : "Alternative",
+      "name" : "order complete?",
+      "config" : {
+        "conditions" : {
+          "f56" : "in.message != \"\"",
+          "f62" : "in.message == \"\""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 848 }
+      },
+      "connect" : [
+        { "id" : "f56", "to" : "f25", "via" : [ { "x" : 480, "y" : 960 } ], "label" : {
+            "name" : "no",
+            "segment" : 1.5,
+            "offset" : { "x" : -20 }
+          }, "color" : "red" },
+        { "id" : "f62", "to" : "f23", "label" : {
+            "name" : "yes"
+          } }
+      ]
+    }, {
+      "id" : "f23",
+      "type" : "Script",
+      "name" : "Place order",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.Customer;",
+            "import kitamura.dealer.CustomerDirectory;",
+            "import kitamura.dealer.OrderTotals;",
+            "",
+            "OrderTotals.recalculate(in.order);",
+            "// The customer name travels with the order, so it stays readable if the directory changes.",
+            "Customer customer = CustomerDirectory.find(in.order.customerNumber);",
+            "if (customer != null) {",
+            "  in.order.customerName = customer.name;",
+            "}",
+            "in.order.status = \"submitted\";",
+            "ivy.log.info(\"Dealer order \" + in.order.orderNumber + \" placed by \" + in.order.dealerName",
+            "    + \" for \" + in.order.customerName + \" with \" + in.order.items.size()",
+            "    + \" positions over \" + in.order.totalAmount + \" EUR\");"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 672, "y" : 848 }
+      },
+      "connect" : [
+        { "id" : "f57", "to" : "f24" }
+      ]
+    }, {
+      "id" : "f24",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 864, "y" : 848 }
+      }
+    }, {
+      "id" : "f25",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 672, "y" : 960 }
+      }
+    }, {
+      "id" : "f26",
+      "type" : "HtmlDialogEventStart",
+      "name" : "cancel",
+      "config" : {
+        "guid" : "19FC0A1D2E3F4B69"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 1072 }
+      },
+      "connect" : [
+        { "id" : "f58", "to" : "f27" }
+      ]
+    }, {
+      "id" : "f27",
+      "type" : "Script",
+      "name" : "Drop order",
+      "config" : {
+        "output" : {
+          "code" : [
+            "in.order.status = \"cancelled\";",
+            "ivy.log.info(\"Dealer order \" + in.order.orderNumber + \" was cancelled before it was placed\");"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 1072 }
+      },
+      "connect" : [
+        { "id" : "f59", "to" : "f28" }
+      ]
+    }, {
+      "id" : "f28",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 1072 }
+      }
+    } ],
+  "layout" : {
+    "colors" : {
+      "red" : "#dd6e6e",
+      "green" : "#afff7a"
+    }
+  }
+}

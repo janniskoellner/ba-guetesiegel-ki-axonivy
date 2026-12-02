@@ -1,0 +1,11 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "PriceListProcessData",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "dealer",
+    "type" : "kitamura.dealer.Dealer",
+    "modifiers" : [ ],
+    "comment" : "The dealer behind the signed in user, whose price list is shown"
+  } ]
+}

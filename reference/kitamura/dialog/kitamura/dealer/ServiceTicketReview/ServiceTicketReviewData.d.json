@@ -1,0 +1,15 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ServiceTicketReviewData",
+  "namespace" : "kitamura.dealer.ServiceTicketReview",
+  "fields" : [ {
+    "name" : "ticket",
+    "type" : "kitamura.dealer.ServiceTicket",
+    "comment" : "The service ticket the dealer reported",
+    "modifiers" : [ ]
+  }, {
+    "name" : "message",
+    "comment" : "Shown when the triage cannot be closed, e.g. because nobody was put on the ticket",
+    "modifiers" : [ ]
+  } ]
+}

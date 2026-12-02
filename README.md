@@ -5,7 +5,7 @@ Studienmaterial zur Bachelorarbeit „Konzeption eines Gütesiegels für KI-gene
 ## Aufbau
 
 ```
-cases/       Unterlagen je Prüffall (P00 Pretest, P01–P06)
+cases/       Unterlagen je Prüffall (P00 Pretest, P01–P08)
                fall.md        Steckbrief: Quelle, Commit, Lizenz, Abgrenzung, Voraussetzungen
                aufgabe.md     Aufgabenbeschreibung für das Vibecoding
                protokoll.md   Prompts, Modell, Datum, manuelle Eingriffe
@@ -13,6 +13,7 @@ cases/       Unterlagen je Prüffall (P00 Pretest, P01–P06)
 reference/   Originale (Referenzlösungen) als Ivy-Projekte, je Projekt genau einmal, unverändert
 generated/   KI-Varianten, ein Ivy-Projekt je Prüffall
 results/     screening/ (Projektsichtung) · measurements/ · ratings/ (Blindbewertung) · analysis/
+mocks/       Attrappen externer Dienste (DocuWare, natif.ai) mit Testdaten und Test-PDFs
 scripts/     deploy.sh (Bauen + Deployen), sichtung_messung.sh
 ```
 
@@ -27,8 +28,10 @@ scripts/     deploy.sh (Bauen + Deployen), sichtung_messung.sh
 | P04 | Bestellabwicklung mit Lager | `error-handling-demos` | `p04-bestellabwicklung` |
 | P05 | Urlaubsantrag mit Nebenschritten | `portal-developer-examples` (+ Portal) | `p05-urlaubsantrag` |
 | P06 | Lieferanten-Onboarding mit KI-Agenten | `smart-workflow-supplier-demo` (+ Smart Workflow) | `p06-lieferanten-onboarding` |
+| P07 | Eingangsrechnung bis zur fachlichen Freigabe (intern, Kunde A) | `kitamura` (+ IDP, DocuWare) | `p07-eingangsrechnung` |
+| P08 | Rechnungsprüfung Bau, Klick-Prototyp (intern, Kunde B) | `pvb_rechnungseingang` | `p08-rechnungspruefung` |
 
-P01–P03 teilen sich ein Referenzprojekt. Was genau zum Prüfobjekt gehört, steht in `cases/Pxx/fall.md`.
+P00–P06 sind öffentliche Projekte der Axon Ivy AG. P07 und P08 sind interne Projekte der Wertschöpfer IT GmbH (vertraulich, Sperrvermerk); P08 ist ein Klick-Prototyp ohne durchgängige Prozesslogik. P01–P03 teilen sich ein Referenzprojekt. Bei P07 wird nur ein Teilprozess bewertet, weil der PoC danach unvollständig ist. Was genau zum Prüfobjekt gehört, steht in `cases/Pxx/fall.md`.
 
 ## Ausführen
 
@@ -41,6 +44,7 @@ scripts/deploy.sh P01 generated      # → Applikation p01-generated
 - **Eine Applikation je Fall und Variante:** z. B. `p01-reference` und `p01-generated`. Dadurch gibt es keine Konflikte bei Projekt-IDs, Rollen oder Abhängigkeiten, und beide Varianten laufen unter gleichen Bedingungen.
 - **Was das Skript macht:** Es baut das Projekt mit Maven, packt abhängige Projekte (Portal, Smart Workflow) mit dazu und legt alles ins Deploy-Verzeichnis der Engine. Ein erneuter Aufruf erzeugt eine neue Version.
 - **Wo die Anwendungen laufen:** Prozesse unter `http://localhost:8080/<application>/`, Verwaltung im Engine Cockpit unter `http://localhost:8080/system/engine-cockpit`.
+- **Externe Dienste:** werden in Tests durch die Attrappen in `mocks/` ersetzt (`http://localhost:8090`). Die Umleitung steht in `cases/Pxx_*/app.yaml` und gilt für beide Varianten.
 - **Demo-Modus:** Die Engine läuft im Demo-Modus. Nach einem Neustart sind alle Applikationen und Daten weg; dann neu deployen.
 
 ## Entwickeln (VS Code)

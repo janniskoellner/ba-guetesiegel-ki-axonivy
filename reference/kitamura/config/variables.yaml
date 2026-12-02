@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/variables.json
+Variables:
+  DocuWare:
+    # Base URL of the DocuWare server, e.g. https://myorg.docuware.cloud
+    ServerUrl: https://ws-dev.docuware.cloud
+    # Path of the platform service relative to the server URL.
+    # Same on cloud and on premises installations - only change it for a custom deployment.
+    PlatformPath: DocuWare/Platform
+    # DocuWare user the documents are stored as
+    Username: ivy
+    #[password]
+    Password: ''  # entfernt (Geheimnis), in der Engine setzen
+    # OAuth client id reserved by DocuWare for platform clients
+    ClientId: docuware.platform.net.client
+    # OAuth scope granting access to the platform service
+    Scope: docuware.platform
+    # GUID of the file cabinet the documents are stored in
+    FileCabinetId: ca670eac-c9e4-4f57-b4c1-af40e9723005
+    # Optional GUID of a store dialog that indexes the uploaded document.
+    # Leave empty to store without a dialog.
+    StoreDialogId: 00628df5-804f-4e55-9a8c-5abfb93836a1
+    ConnectTimeoutSeconds: "10"
+    RequestTimeoutSeconds: "60"
+  IDP:
+    # API Key to talk to IDP platform
+    #[password]
+    APIKey: ''  # entfernt (Geheimnis), in der Engine setzen
+    # Base URL of the natif.ai client API
+    BaseUrl: https://api.natif.ai
+    # Id of the capturing workflow documents are sent to.
+    # 2efbce04-... is 'WS Presentation Rechnungsextraktion'.
+    WorkflowId: 2efbce04-c069-471c-be1c-8a99a286be91
+    # Language of the documents - de or en
+    Language: de
+    # Seconds a single call waits for the processing to finish before natif.ai answers with a
+    # processing id only. The API caps this at 180. Set to 0 to never wait for result and instead get a processing_id.
+    WaitForSeconds: "0"
+    # Pause between two result polls of IdpClient.awaitResults
+    PollIntervalSeconds: "5"
+    # Overall time IdpClient.awaitResults keeps polling before it raises idp:processing:timeout
+    PollTimeoutSeconds: "600"
+    ConnectTimeoutSeconds: "10"
+    # Timeout of a single call, on top of WaitForSeconds
+    RequestTimeoutSeconds: "120"
+  Mailbox:
+    # Mailbox the MailPoller process reads the incoming invoices from.
+    # Store protocol - one of imap, imaps, pop3, pop3s. The trailing 's' means implicit SSL.
+    Protocol: imaps
+    Host: imap.gmail.com
+    # Leave empty to use the default port of the protocol (imap 143, imaps 993, pop3 110, pop3s 995)
+    Port: "993"
+    Username: ws.demo.dw@gmail.com
+    #[password]
+    Password: ''  # entfernt (Geheimnis), in der Engine setzen
+    # Folder that is polled. POP3 only knows INBOX.
+    Folder: INBOX
+    # Optional folder a mail is moved to once it was read, e.g. INBOX/Ivy Invoice/Processed.
+    # It is created when it does not exist yet. Leave empty to keep the mail where it is.
+    # IMAP only, and not combinable with DeleteAfterRead.
+    ProcessedFolder: Ivy Invoice Processed
+    # Upgrade a plain imap / pop3 connection with STARTTLS. Ignored for imaps / pop3s.
+    StartTls: "false"
+    # Highest number of mails read per poll, so one poll cannot block the engine for minutes
+    MaxMessages: "20"
+    # Delete a mail after its PDFs were read instead of only flagging it as seen.
+    # POP3 has no seen flag, so it requires 'true'. Leave off when ProcessedFolder is set.
+    DeleteAfterRead: "false"
+    ConnectTimeoutSeconds: "10"
+    ReadTimeoutSeconds: "60"
+  Accounting:
+    InvoiceManagementApprovalLimit: "1000"

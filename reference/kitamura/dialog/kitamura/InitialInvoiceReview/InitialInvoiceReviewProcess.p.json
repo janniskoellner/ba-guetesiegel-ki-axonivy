@@ -1,0 +1,374 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FB782BC52FF358",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "kitamura.InitialInvoiceReview.InitialInvoiceReviewData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(IncomingInvoiceProcessData)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            { "name" : "incomingInvoiceProcess", "type" : "kitamura.IncomingInvoiceProcessData", "desc" : "" }
+          ],
+          "map" : {
+            "out.incomingInvoiceProcess" : "param.incomingInvoiceProcess"
+          },
+          "code" : [
+            "import kitamura.review.InvoiceValidator;",
+            "",
+            "out.validation = InvoiceValidator.validate(out.incomingInvoiceProcess.incomingInvoice);",
+            "// Every section starts open: the reviewer should see at a glance what was extracted.",
+            "out.activeSections = \"0,1,2,3,4\";",
+            "// The mail the invoice arrived with is the default address to send it back to; for an",
+            "// uploaded invoice only the supplier is known. The reviewer can correct it in the dialog.",
+            "String sender = out.incomingInvoiceProcess.sourceMailFrom;",
+            "out.sendBackRecipient = sender != null && !sender.trim().isEmpty()",
+            "    ? sender.trim()",
+            "    : out.incomingInvoiceProcess.incomingInvoice.supplier.email;"
+          ]
+        },
+        "result" : {
+          "params" : [
+            { "name" : "incomingInvoiceProcess", "type" : "kitamura.IncomingInvoiceProcessData", "desc" : "" }
+          ],
+          "map" : {
+            "result.incomingInvoiceProcess" : "in.incomingInvoiceProcess"
+          }
+        },
+        "guid" : "19FB782BC53AF2B3"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "S1" }
+      ]
+    }, {
+      "id" : "S1",
+      "type" : "EmbeddedProcess",
+      "name" : "Resolve document viewer",
+      "elements" : [ {
+          "id" : "S1-g0",
+          "type" : "EmbeddedStart",
+          "visual" : {
+            "at" : { "x" : 96, "y" : 64 }
+          },
+          "parentConnector" : "f2",
+          "connect" : [
+            { "id" : "S1-f0", "to" : "S1-f1" }
+          ]
+        }, {
+          "id" : "S1-f1",
+          "type" : "Script",
+          "name" : "Build viewer URL",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import kitamura.docuware.DocuWareClient;",
+                "",
+                "Long documentId = in.incomingInvoiceProcess.incomingInvoice.docuWareDocumentId;",
+                "if (documentId != null) {",
+                "  // The frame authenticates with the DocuWare session of the browser - the same link",
+                "  // the upload dialog shows the freshly stored document with.",
+                "  in.documentViewerUrl = DocuWareClient.shared().viewer().viewerUrl(",
+                "      in.incomingInvoiceProcess.incomingInvoice.docuWareFileCabinetId, documentId.longValue());",
+                "}"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 288, "y" : 64 }
+          },
+          "connect" : [
+            { "id" : "S1-f2", "to" : "S1-g1" }
+          ]
+        }, {
+          "id" : "S1-g1",
+          "type" : "EmbeddedEnd",
+          "visual" : {
+            "at" : { "x" : 480, "y" : 64 }
+          },
+          "parentConnector" : "f4"
+        } ],
+      "visual" : {
+        "at" : { "x" : 288, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "Et0",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "docuware",
+          "config" : {
+            "errorCode" : "docuware",
+            "output" : {
+              "map" : {
+                "out" : "in",
+                "out.documentViewerUrl" : "null"
+              },
+              "code" : "ivy.log.error(\"No DocuWare viewer for the invoice document, the dialog shows its placeholder\", error);"
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 344, "y" : 96 },
+            "labelOffset" : { "x" : 17, "y" : 6 }
+          },
+          "connect" : [
+            { "id" : "f5", "to" : "f1" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f4", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 64 }
+      }
+    }, {
+      "id" : "f10",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "validate()",
+      "config" : {
+        "signature" : "validate",
+        "guid" : "19FB782BC5733484"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 176 }
+      },
+      "connect" : [
+        { "id" : "f13", "to" : "f11" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "Script",
+      "name" : "Check invoice",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.review.InvoiceValidator;",
+            "",
+            "in.validation = InvoiceValidator.validate(in.incomingInvoiceProcess.incomingInvoice);",
+            "in.reviewMessage = null;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 176 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f12" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 176 }
+      }
+    }, {
+      "id" : "f20",
+      "type" : "HtmlDialogEventStart",
+      "name" : "proceed",
+      "config" : {
+        "guid" : "19FB782BC5733485"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 288 }
+      },
+      "connect" : [
+        { "id" : "f29", "to" : "f21" }
+      ]
+    }, {
+      "id" : "f21",
+      "type" : "Script",
+      "name" : "Check invoice",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.review.InvoiceValidator;",
+            "",
+            "// The reviewer may have changed anything, so the findings are built once more before",
+            "// the invoice leaves the dialog.",
+            "in.validation = InvoiceValidator.validate(in.incomingInvoiceProcess.incomingInvoice);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 288 }
+      },
+      "connect" : [
+        { "id" : "f30", "to" : "f22" }
+      ]
+    }, {
+      "id" : "f22",
+      "type" : "Alternative",
+      "name" : "errors left?",
+      "config" : {
+        "conditions" : {
+          "f23" : "in.validation.getErrorCount() == 0",
+          "f26" : "in.validation.getErrorCount() > 0"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 288 }
+      },
+      "connect" : [
+        { "id" : "f23", "to" : "f24", "label" : {
+            "name" : "no",
+            "offset" : { "x" : -3, "y" : -10 }
+          }, "color" : "green" },
+        { "id" : "f26", "to" : "f27", "via" : [ { "x" : 480, "y" : 400 } ], "label" : {
+            "name" : "yes",
+            "segment" : 1.5,
+            "offset" : { "x" : -20, "y" : 0 }
+          }, "color" : "red" }
+      ]
+    }, {
+      "id" : "f24",
+      "type" : "Script",
+      "name" : "Approve invoice",
+      "config" : {
+        "output" : {
+          "code" : [
+            "in.incomingInvoiceProcess.substantiveApprovalDecision = \"approve\";",
+            "in.incomingInvoiceProcess.status = \"reviewed\";",
+            "in.reviewMessage = null;",
+            "ivy.log.info(\"Invoice \" + in.incomingInvoiceProcess.incomingInvoice.invoiceNumber",
+            "    + \" passed the initial review\");"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 640, "y" : 288 }
+      },
+      "connect" : [
+        { "id" : "f31", "to" : "f25" }
+      ]
+    }, {
+      "id" : "f25",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 832, "y" : 288 }
+      }
+    }, {
+      "id" : "f27",
+      "type" : "Script",
+      "name" : "Report open errors",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// The dialog stays open: the reviewer first has to correct what does not add up.",
+            "List<Object> params = new List<Object>();",
+            "params.add(in.validation.getErrorCount());",
+            "in.reviewMessage = ivy.cms.co(\"/IncomingInvoiceProcess/Review/Dialog/OpenErrors\", params);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 640, "y" : 400 }
+      },
+      "connect" : [
+        { "id" : "f32", "to" : "f28" }
+      ]
+    }, {
+      "id" : "f28",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 832, "y" : 400 }
+      }
+    }, {
+      "id" : "f40",
+      "type" : "HtmlDialogEventStart",
+      "name" : "cancel",
+      "config" : {
+        "guid" : "19FB782BC5733486"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 512 }
+      },
+      "connect" : [
+        { "id" : "f43", "to" : "f41" }
+      ]
+    }, {
+      "id" : "f41",
+      "type" : "Script",
+      "name" : "Cancel invoice",
+      "config" : {
+        "output" : {
+          "code" : [
+            "in.incomingInvoiceProcess.substantiveApprovalDecision = \"decline\";",
+            "in.incomingInvoiceProcess.status = \"cancelled\";",
+            "in.incomingInvoiceProcess.reviewCancelReason = in.cancelReason;",
+            "in.incomingInvoiceProcess.reviewComment = in.cancelComment;",
+            "ivy.log.info(\"Invoice \" + in.incomingInvoiceProcess.incomingInvoice.invoiceNumber",
+            "    + \" was cancelled in the initial review, reason: \" + in.cancelReason);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 512 }
+      },
+      "connect" : [
+        { "id" : "f44", "to" : "f42" }
+      ]
+    }, {
+      "id" : "f42",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 512 }
+      }
+    }, {
+      "id" : "f50",
+      "type" : "HtmlDialogEventStart",
+      "name" : "sendBack",
+      "config" : {
+        "guid" : "19FB782BC5733487"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 624 }
+      },
+      "connect" : [
+        { "id" : "f53", "to" : "f51" }
+      ]
+    }, {
+      "id" : "f51",
+      "type" : "Script",
+      "name" : "Send invoice back",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// Proof of concept: nothing is mailed to the sender. The message is only recorded so the",
+            "// case shows what would have gone out, and the invoice leaves the flow like a cancellation.",
+            "in.incomingInvoiceProcess.substantiveApprovalDecision = \"decline\";",
+            "in.incomingInvoiceProcess.status = \"sentBackToSender\";",
+            "in.incomingInvoiceProcess.reviewCancelReason = \"sentBack\";",
+            "in.incomingInvoiceProcess.reviewComment = \"To \" + in.sendBackRecipient + \": \" + in.sendBackMessage;",
+            "ivy.log.info(\"Invoice \" + in.incomingInvoiceProcess.incomingInvoice.invoiceNumber",
+            "    + \" would be sent back to \" + in.sendBackRecipient);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 624 }
+      },
+      "connect" : [
+        { "id" : "f54", "to" : "f52" }
+      ]
+    }, {
+      "id" : "f52",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 624 }
+      }
+    } ],
+  "layout" : {
+    "colors" : {
+      "red" : "#dd6e6e",
+      "green" : "#afff7a"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ServiceTicketRow",
+  "namespace" : "kitamura.dealer",
+  "comment" : "One line of the service ticket list: the ticket itself, plus what the table needs to draw it - the dates in words and the status as a label with a colour. Nothing here is a second copy of the ticket; it is the ticket read for a table.",
+  "fields" : [ {
+    "name" : "ticket",
+    "type" : "kitamura.dealer.ServiceTicket",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "The ticket the line stands for, with the machine file hanging off it - the row expansion reads its fault, contact and machine straight from here"
+  }, {
+    "name" : "reportedOn",
+    "type" : "java.time.LocalDate",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "The day the fault was reported, as a date so the column sorts by day and not by the letters of a string"
+  }, {
+    "name" : "reportedOnText",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "That day as dd.MM.yyyy - the Ivy date converter does not know java.time, so every date the table shows is put into words here"
+  }, {
+    "name" : "ageDays",
+    "type" : "java.lang.Integer",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "Days since the fault was reported, so a ticket nobody answers stands out"
+  }, {
+    "name" : "open",
+    "type" : "Boolean",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "True while the ticket is neither resolved, closed nor withdrawn"
+  }, {
+    "name" : "statusLabel",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "The status in words, already taken from the CMS"
+  }, {
+    "name" : "statusSeverity",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "Severity the status tag is drawn in: danger, warning, info, success or secondary"
+  }, {
+    "name" : "categoryLabel",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "The kind of fault in words, taken from the same CMS node the report dialog offers"
+  }, {
+    "name" : "priorityLabel",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "The urgency in words, taken from the same CMS node the report dialog offers"
+  }, {
+    "name" : "installedOnText",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "The day the machine was handed over, as dd.MM.yyyy"
+  }, {
+    "name" : "warrantyUntilText",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "The last day of the warranty, as dd.MM.yyyy"
+  }, {
+    "name" : "preferredVisitDateText",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "The day the dealer would like a technician on site, as dd.MM.yyyy, empty for as soon as possible"
+  } ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Machine",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "serialNumber",
+    "modifiers" : [ ],
+    "comment" : "Serial number of the machine, what the machine file is found by"
+  }, {
+    "name" : "model",
+    "modifiers" : [ ],
+    "comment" : "Model name, e.g. Mycenter-HX400iG"
+  }, {
+    "name" : "machineType",
+    "modifiers" : [ ],
+    "comment" : "What kind of machine it is, e.g. horizontal machining centre"
+  }, {
+    "name" : "controlSystem",
+    "modifiers" : [ ],
+    "comment" : "The control the machine runs on, asked for on nearly every service call"
+  }, {
+    "name" : "customerNumber",
+    "modifiers" : [ ],
+    "comment" : "The customer the machine stands at"
+  }, {
+    "name" : "location",
+    "modifiers" : [ ],
+    "comment" : "Where the machine stands, e.g. site and hall"
+  }, {
+    "name" : "installedOn",
+    "type" : "java.time.LocalDate",
+    "modifiers" : [ ],
+    "comment" : "The day the machine was handed over to the customer"
+  }, {
+    "name" : "warrantyUntil",
+    "type" : "java.time.LocalDate",
+    "modifiers" : [ ],
+    "comment" : "Last day of the warranty; decides whether a service call is charged"
+  } ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Recipient",
+  "namespace" : "kitamura",
+  "fields" : [ {
+    "name" : "name",
+    "comment" : "Company name of the invoice recipient"
+  }, {
+    "name" : "street"
+  }, {
+    "name" : "zipCode"
+  }, {
+    "name" : "city"
+  }, {
+    "name" : "country"
+  }, {
+    "name" : "vatId",
+    "comment" : "VAT identification number"
+  }, {
+    "name" : "department",
+    "comment" : "Receiving department or cost center"
+  }, {
+    "name" : "email"
+  } ]
+}

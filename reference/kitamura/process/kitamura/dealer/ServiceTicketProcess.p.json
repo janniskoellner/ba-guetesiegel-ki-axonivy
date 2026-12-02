@@ -1,0 +1,268 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FD1C3B5E2A8D10",
+  "config" : {
+    "data" : "kitamura.dealer.ServiceTicketProcessData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "map" : { },
+          "code" : [
+            "import kitamura.dealer.Dealer;",
+            "import kitamura.dealer.DealerDirectory;",
+            "import kitamura.dealer.ServiceTicket;",
+            "",
+            "Dealer dealer = DealerDirectory.current();",
+            "out.ticket = new ServiceTicket();",
+            "out.ticket.ticketNumber = \"SRV-\" + ivy.case.getId();",
+            "out.ticket.reportedDate = java.time.LocalDate.now().toString();",
+            "out.ticket.dealerNumber = dealer.dealerNumber;",
+            "out.ticket.dealerName = dealer.name;",
+            "// A request for more information goes back to whoever reported the fault and not to the",
+            "// whole dealer role, so the user name is kept with the ticket.",
+            "out.ticket.dealerUser = ivy.session.getSessionUserName();",
+            "// Who service talks to is the dealer who reports, until they name someone else.",
+            "out.ticket.contactName = ivy.session.getSessionUser().getFullName();",
+            "out.ticket.contactEmail = ivy.session.getSessionUser().getEMailAddress();",
+            "out.ticket.priority = \"normal\";",
+            "out.ticket.machineDown = false;",
+            "out.ticket.status = \"draft\";"
+          ]
+        },
+        "request" : {
+          "name" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTicket/TaskName\")%>",
+          "description" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTicket/TaskDescription\")%>",
+          "category" : "DealerPortal",
+          "customFields" : [
+            { "name" : "processImage", "value" : "<%=ivy.cms.cr(\"/system\")%>" }
+          ]
+        },
+        "permission" : {
+          "roles" : [
+            "Dealer"
+          ]
+        },
+        "case" : {
+          "name" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTicket/CaseName\")%>",
+          "category" : "DealerPortal"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "DialogCall",
+      "name" : "Report a fault",
+      "config" : {
+        "dialog" : "kitamura.dealer.ServiceTicketDialog:start(kitamura.dealer.ServiceTicket)",
+        "call" : {
+          "map" : {
+            "param.ticket" : "in.ticket"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.ticket" : "result.ticket"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f2" }
+      ]
+    }, {
+      "id" : "f2",
+      "type" : "Alternative",
+      "name" : "fault reported?",
+      "config" : {
+        "conditions" : {
+          "f12" : "in.ticket.status == \"submitted\""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f12", "to" : "f3", "label" : {
+            "name" : "reported",
+            "offset" : { "x" : -3, "y" : -10 }
+          }, "color" : "green" },
+        { "id" : "f13", "to" : "f9", "via" : [ { "x" : 480, "y" : 192 } ], "label" : {
+            "name" : "withdrawn",
+            "segment" : 1.5,
+            "offset" : { "x" : -24 }
+          }, "color" : "red" }
+      ]
+    }, {
+      "id" : "f3",
+      "type" : "Script",
+      "name" : "Hand over to service",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// The ticket number goes into the case name, so the case is recognisable in the process",
+            "// monitor and in the task list of service - \"Service ticket\" alone tells them nothing.",
+            "ivy.case.name = ivy.cms.co(\"/DealerPortal/ServiceTicket/CaseName\") + \" \" + in.ticket.ticketNumber;",
+            "ivy.log.info(\"Service ticket \" + in.ticket.ticketNumber + \" on machine \"",
+            "    + in.ticket.machineSerialNumber + \" handed over to service by \" + in.ticket.dealerName);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 672, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "UserTask",
+      "name" : "Triage ticket",
+      "config" : {
+        "dialog" : "kitamura.dealer.ServiceTicketReview:start(kitamura.dealer.ServiceTicket)",
+        "call" : {
+          "map" : {
+            "param.ticket" : "in.ticket"
+          }
+        },
+        "task" : {
+          "name" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTicket/Review/TaskName\")%> <%=in.ticket.ticketNumber%>",
+          "description" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTicket/Review/TaskDescription\")%>",
+          "category" : "DealerPortal",
+          "responsible" : {
+            "roles" : [
+              "Service"
+            ]
+          },
+          "priority" : {
+            "level" : "HIGH"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.ticket" : "result.ticket"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 864, "y" : 64 },
+        "size" : { "width" : 128 }
+      },
+      "connect" : [
+        { "id" : "f15", "to" : "f5" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "Alternative",
+      "name" : "ticket accepted?",
+      "config" : {
+        "conditions" : {
+          "f16" : "in.ticket.status == \"accepted\""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1088, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f6", "label" : {
+            "name" : "accepted",
+            "offset" : { "x" : -3, "y" : -10 }
+          }, "color" : "green" },
+        { "id" : "f17", "to" : "f7", "label" : {
+            "name" : "information missing",
+            "offset" : { "x" : 8 }
+          }, "color" : "red" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "Script",
+      "name" : "Record acceptance",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// PoC: no mail leaves the system. That service took the ticket on is written to the case",
+            "// name and to the log, which is where the demo shows it.",
+            "ivy.case.name = ivy.cms.co(\"/DealerPortal/ServiceTicket/CaseName\") + \" \" + in.ticket.ticketNumber",
+            "    + \" - \" + ivy.cms.co(\"/DealerPortal/ServiceTicket/Status/Accepted\");",
+            "ivy.log.info(\"Service ticket \" + in.ticket.ticketNumber + \" accepted by service, assigned to \"",
+            "    + in.ticket.assignedTo);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1280, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f18", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "UserTask",
+      "name" : "Add information",
+      "config" : {
+        "dialog" : "kitamura.dealer.ServiceTicketDialog:start(kitamura.dealer.ServiceTicket)",
+        "call" : {
+          "map" : {
+            "param.ticket" : "in.ticket"
+          }
+        },
+        "task" : {
+          "name" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTicket/Rework/TaskName\")%> <%=in.ticket.ticketNumber%>",
+          "description" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTicket/Rework/TaskDescription\")%>",
+          "category" : "DealerPortal",
+          "responsible" : {
+            "type" : "USER_FROM_ATTRIBUTE",
+            "script" : "in.ticket.dealerUser"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.ticket" : "result.ticket"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1088, "y" : 320 },
+        "size" : { "width" : 128 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f2", "via" : [ { "x" : 1088, "y" : 448 }, { "x" : 480, "y" : 448 } ] }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "TaskEnd",
+      "name" : "ticket accepted",
+      "visual" : {
+        "at" : { "x" : 1472, "y" : 64 },
+        "color" : "green"
+      }
+    }, {
+      "id" : "f9",
+      "type" : "TaskEnd",
+      "name" : "ticket withdrawn",
+      "visual" : {
+        "at" : { "x" : 672, "y" : 192 },
+        "color" : "red"
+      }
+    } ],
+  "layout" : {
+    "colors" : {
+      "red" : "#dd6e6e",
+      "green" : "#afff7a"
+    }
+  }
+}

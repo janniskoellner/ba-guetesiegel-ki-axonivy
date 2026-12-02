@@ -1,0 +1,31 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Article",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "articleNumber",
+    "modifiers" : [ ],
+    "comment" : "Article number, unique in the catalogue"
+  }, {
+    "name" : "name",
+    "modifiers" : [ ],
+    "comment" : "Short name of the article"
+  }, {
+    "name" : "description",
+    "modifiers" : [ ],
+    "comment" : "What the article is, shown in the article search"
+  }, {
+    "name" : "category",
+    "modifiers" : [ ],
+    "comment" : "The part of the machine the article belongs to, used to filter the article search"
+  }, {
+    "name" : "unit",
+    "modifiers" : [ ],
+    "comment" : "What one price refers to, e.g. piece, set or canister"
+  }, {
+    "name" : "unitPrice",
+    "type" : "java.lang.Double",
+    "modifiers" : [ ],
+    "comment" : "Price of one unit. The catalogue answers the list price, DealerPricing turns it into the price of the signed in dealer."
+  } ]
+}

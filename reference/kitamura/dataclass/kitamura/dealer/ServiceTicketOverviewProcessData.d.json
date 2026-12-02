@@ -1,0 +1,16 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ServiceTicketOverviewProcessData",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "internalView",
+    "type" : "Boolean",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "Which side of the portal opened the list: false for the dealer process, true for the internal one. The two processes differ in this flag and in nothing else, and they hand it to the dialog - so which list a user gets is decided where the roles are, not in the dialog"
+  }, {
+    "name" : "dealer",
+    "type" : "kitamura.dealer.Dealer",
+    "modifiers" : [ "PERSISTENT" ],
+    "comment" : "The dealer behind the signed in user, whose tickets the list shows; empty on the internal view, where the list is the whole network"
+  } ]
+}

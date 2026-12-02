@@ -1,0 +1,24 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "OrderItem",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "articleNumber",
+    "comment" : "Article number, taken over from the article the dealer picked"
+  }, {
+    "name" : "articleName",
+    "comment" : "Article name, taken over from the article the dealer picked"
+  }, {
+    "name" : "unitPrice",
+    "type" : "java.lang.Double",
+    "comment" : "Price of one piece as it stood in the catalogue when the position was added"
+  }, {
+    "name" : "quantity",
+    "type" : "java.lang.Integer",
+    "comment" : "Number of pieces, the only value the dealer still changes in the position table"
+  }, {
+    "name" : "totalPrice",
+    "type" : "java.lang.Double",
+    "comment" : "quantity * unitPrice, worked out by OrderTotals"
+  } ]
+}

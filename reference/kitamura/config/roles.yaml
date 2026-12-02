@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/roles.json
+Roles:
+  - Id: Internal
+  - Id: External
+  - # Dealers reach the portal from outside the company, so they sit below External.
+    Id: Dealer
+    Name: Dealer
+    Parent: External
+  - # The Kitamura side of the portal. Dealer orders land in this role's task list, which is what
+    # keeps an order a dealer places from being invisible to the company.
+    Id: BackOffice
+    Name: Back Office
+    Parent: Internal
+  - # Service coordination. A fault a dealer reports on a machine lands in this role's task list -
+    # a separate role from the back office, because an order and a machine standing still are not
+    # decided by the same people.
+    Id: Service
+    Name: Service
+    Parent: Internal

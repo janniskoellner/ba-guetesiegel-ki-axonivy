@@ -1,0 +1,13 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Steuerposition",
+  "namespace" : "Vorkontierung.Vorkontierung",
+  "comment" : "Steuer je Steuerschluessel = FibuBelege-Steuerposition (FibuSteuerposition). Einmal je Schluessel ermittelt, nicht je Buchung gerundet.",
+  "fields" : [
+    { "name" : "steuerschluessel", "comment" : "eGecko-Steuerschluessel (stposSchluessel); leer, wenn noch nicht bekannt" },
+    { "name" : "prozent", "type" : "java.lang.Double", "comment" : "Steuersatz (stposProzent)" },
+    { "name" : "netto", "type" : "java.lang.Double", "comment" : "Summe netto aller Buchungen mit diesem Steuersatz" },
+    { "name" : "steuer", "type" : "java.lang.Double", "comment" : "Steuerbetrag (stposBetrag)" },
+    { "name" : "vonRechnung", "type" : "Boolean", "comment" : "true, wenn der Steuerbetrag von der Rechnung uebernommen wurde (sonst einmal je Schluessel berechnet)" }
+  ]
+}

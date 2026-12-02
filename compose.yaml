@@ -7,6 +7,7 @@ services:
         ports:
             - 127.0.0.1:5432:5432
             - 127.0.0.1:8080:8080 # Axon Ivy engine (shares this network, see service ivy)
+            - 127.0.0.1:8090:8090 # Attrappen externer Dienste (service mocks)
         environment:
             POSTGRES_USER: admin
             POSTGRES_PASSWORD: '1234'
@@ -36,5 +37,13 @@ services:
             # Same path as on the host: the extension sends absolute project paths to the engine
             - ${PWD}:${PWD}
             - ./ivy.yaml:/ivy/configuration/ivy.yaml
+    # Attrappen von DocuWare und natif.ai (mocks/server.py). Gleiches Netz wie die Engine:
+    # Engine und Browser erreichen sie unter http://localhost:8090. Aufrufe: docker compose logs mocks
+    mocks:
+        image: python:3.13-alpine
+        network_mode: service:postgres
+        command: ['python3', '-u', '-I', '/mocks/server.py', '8090']
+        volumes:
+            - ./mocks:/mocks:ro
 volumes:
     business-data-pg18:

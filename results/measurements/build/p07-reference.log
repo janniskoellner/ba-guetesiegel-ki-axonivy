@@ -1,0 +1,122 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< kitamura:kitamura >--------------------------
+[INFO] Building kitamura 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ iar ]---------------------------------
+[INFO] 
+[INFO] --- ivy:14.0.2:validate (default-validate) @ kitamura ---
+[INFO] 
+[INFO] --- ivy:14.0.2:ivy-add-generated-source-roots (default-ivy-add-generated-source-roots) @ kitamura ---
+[INFO] 
+[INFO] --- ivy:14.0.2:generate-data-class-sources (default-generate-data-class-sources) @ kitamura ---
+[INFO] Generating Ivy data class sources...
+[INFO] 
+[INFO] --- ivy:14.0.2:generate-dialog-form-sources (default-generate-dialog-form-sources) @ kitamura ---
+[INFO] Generating Ivy dialog form sources...
+[INFO] 
+[INFO] --- ivy:14.0.2:generate-web-service-sources (default-generate-web-service-sources) @ kitamura ---
+[INFO] Generating Ivy web service process sources...
+[INFO] 
+[INFO] --- build-helper:3.8.0:add-source (add-source) @ kitamura ---
+[INFO] Source directory: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.Ctl2ucrQea/build/src added.
+[INFO] Source directory: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.Ctl2ucrQea/build/target/generated-sources/ivy-dataclass added.
+[INFO] Source directory: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.Ctl2ucrQea/build/target/generated-sources/ivy-wsprocess added.
+[INFO] 
+[INFO] --- ivy:14.0.2:ivy-add-generated-resource-roots (default-ivy-add-generated-resource-roots) @ kitamura ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ kitamura ---
+[INFO] Copying 0 resource from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ kitamura ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling with eclipse [debug deprecation release 25] to target/classes
+[WARNING] /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.Ctl2ucrQea/build/src/kitamura/review/InvoiceValidator.java:[276,26] The method isIsoDate(java.lang.String) from the type kitamura.review.InvoiceValidator is never used locally
+[INFO] 
+[INFO] --- jandex:3.6.1:jandex (make-index) @ kitamura ---
+[INFO] Saving Jandex index: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.Ctl2ucrQea/build/target/classes/META-INF/jandex.idx
+[INFO] 
+[INFO] --- build-helper:3.8.0:add-test-source (add-test-source) @ kitamura ---
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ kitamura ---
+[INFO] skip non existing resourceDirectory /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.Ctl2ucrQea/build/src_test
+[INFO] 
+[INFO] --- ivy:14.0.2:report-components (default-report-components) @ kitamura ---
+[INFO] Skipping components report generation
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ kitamura ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- ivy:14.0.2:validateProject (default-validateProject) @ kitamura ---
+[WARNING] process/kitamura/IncomingInvoiceProcess.p.json:[f7.dialog] No User Dialog is specified; an automatic dialog will be shown [ivy.process.user-dialog-not-selected]
+[WARNING] process/kitamura/IncomingInvoiceProcess.p.json:[f28.dialog] No User Dialog is specified; an automatic dialog will be shown [ivy.process.user-dialog-not-selected]
+[WARNING] webContent/layouts/includes/invoice-findings.xhtml:[19,24] Managed bean or local variable 'findings' was not found [ivy.xhtml.el.missing-bean-variable]
+[WARNING] webContent/layouts/includes/invoice-findings.xhtml:[20,60] Attribute or method 'severity' not found [ivy.xhtml.el.missing-property]
+[WARNING] webContent/layouts/includes/invoice-findings.xhtml:[21,28] Attribute or method 'severity' not found [ivy.xhtml.el.missing-property]
+[WARNING] webContent/layouts/includes/invoice-findings.xhtml:[22,39] Attribute or method 'message' not found [ivy.xhtml.el.missing-property]
+[WARNING] dialog/kitamura/UploadIncomingInvoiceDialog/UploadIncomingInvoiceDialog.xhtml:[50,34] Attribute 'dragDropSupport' is not allowed in element 'p:fileUpload' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/UploadIncomingInvoiceDialog/UploadIncomingInvoiceDialog.xhtml:[53,29] Attribute 'allowTypes' is not allowed in element 'p:fileUpload' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/UploadIncomingInvoiceDialog/UploadIncomingInvoiceDialog.xhtml:[55,28] Attribute 'sizeLimit' is not allowed in element 'p:fileUpload' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/UploadIncomingInvoiceDialog/UploadIncomingInvoiceDialog.xhtml:[56,37] Attribute 'invalidFileMessage' is not allowed in element 'p:fileUpload' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/UploadIncomingInvoiceDialog/UploadIncomingInvoiceDialog.xhtml:[57,37] Attribute 'invalidSizeMessage' is not allowed in element 'p:fileUpload' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/InitialInvoiceReview/InitialInvoiceReview.xhtml:[689,41] Attribute 'responsiveLayout' is not allowed in element 'p:dataTable' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/InitialInvoiceReview/InitialInvoiceReview.xhtml:[133,33] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.util.Date' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/PriceListDialog/PriceListDialog.xhtml:[149,37] Attribute 'responsiveLayout' is not allowed in element 'p:dataTable' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/dealer/PriceListDialog/PriceListDialog.xhtml:[304,37] Attribute 'responsiveLayout' is not allowed in element 'p:dataTable' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/dealer/ServiceTicketDialog/ServiceTicketDialog.xhtml:[332,41] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.time.LocalDate' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/ServiceTicketDialog/ServiceTicketDialog.xhtml:[360,43] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.lang.Boolean' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/ServiceTicketDialog/ServiceTicketDialog.xhtml:[366,43] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.time.LocalDate' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/ServiceTicketReview/ServiceTicketReview.xhtml:[110,33] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.lang.Boolean' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/ServiceTicketReview/ServiceTicketReview.xhtml:[204,37] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.time.LocalDate' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/ServiceTicketReview/ServiceTicketReview.xhtml:[214,37] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.time.LocalDate' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/ServiceTicketReview/ServiceTicketReview.xhtml:[363,35] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'ch.ivyteam.ivy.scripting.objects.Date' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/ServiceTicketReview/ServiceTicketReview.xhtml:[365,75] Attribute or method 'dayOfMonth' not found [ivy.xhtml.el.missing-property]
+[WARNING] dialog/kitamura/dealer/ServiceTicketReview/ServiceTicketReview.xhtml:[366,75] Attribute or method 'monthValue' not found [ivy.xhtml.el.missing-property]
+[WARNING] dialog/kitamura/dealer/ServiceTicketReview/ServiceTicketReview.xhtml:[372,35] Argument of operator 'empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'ch.ivyteam.ivy.scripting.objects.Date' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/ServiceTicketOverviewDialog/ServiceTicketOverviewDialog.xhtml:[323,33] Attribute 'responsiveLayout' is not allowed in element 'p:dataTable' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/dealer/ServiceTicketOverviewDialog/ServiceTicketOverviewDialog.xhtml:[558,39] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.lang.Boolean' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/OrderReview/OrderReview.xhtml:[200,37] Attribute 'responsiveLayout' is not allowed in element 'p:dataTable' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/dealer/OrderReview/OrderReview.xhtml:[175,35] Argument of operator 'not empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.util.Date' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/OrderReview/OrderReview.xhtml:[182,35] Argument of operator 'empty' must have type 'String', 'Collection', 'Map', or an array, but has type 'java.util.Date' [ivy.xhtml.el.invalid-empty-operator-argument]
+[WARNING] dialog/kitamura/dealer/DashboardDialog/DashboardDialog.xhtml:[349,39] Attribute 'responsiveLayout' is not allowed in element 'p:dataTable' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/dealer/DashboardDialog/DashboardDialog.xhtml:[547,39] Attribute 'responsiveLayout' is not allowed in element 'p:dataTable' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/dealer/DashboardDialog/DashboardDialog.xhtml:[692,39] Attribute 'responsiveLayout' is not allowed in element 'p:dataTable' [ivy.xhtml.unknown-attribute]
+[WARNING] dialog/kitamura/dealer/OrderDialog/OrderDialog.xhtml:[314,37] Attribute 'responsiveLayout' is not allowed in element 'p:dataTable' [ivy.xhtml.unknown-attribute]
+[WARNING] dataclass/kitamura/IncomingInvoiceProcessData.d.json:[invoiceExtraction] The stability of the type 'kitamura.idp.dto.ProcessingResult' of the Attribute 'invoiceExtraction' for persistence is not guaranteed [ivy.dataclass.persistent-type-not-whitelisted]
+[WARNING] dataclass/kitamura/IncomingInvoice.d.json:[document] The stability of the type 'java.io.File' of the Attribute 'document' for persistence is not guaranteed [ivy.dataclass.persistent-type-not-whitelisted]
+[WARNING] dataclass/kitamura/IncomingInvoiceExtractData.d.json:[document] The stability of the type 'java.io.File' of the Attribute 'document' for persistence is not guaranteed [ivy.dataclass.persistent-type-not-whitelisted]
+[WARNING] dataclass/kitamura/IncomingInvoiceExtractData.d.json:[postedAt] The stability of the type 'java.time.Instant' of the Attribute 'postedAt' for persistence is not guaranteed [ivy.dataclass.persistent-type-not-whitelisted]
+[WARNING] dataclass/kitamura/IncomingInvoiceExtractData.d.json:[processingResult] The stability of the type 'kitamura.idp.dto.ProcessingResult' of the Attribute 'processingResult' for persistence is not guaranteed [ivy.dataclass.persistent-type-not-whitelisted]
+[WARNING] dataclass/kitamura/dealer/ServiceTicketRow.d.json:[reportedOn] The stability of the type 'java.time.LocalDate' of the Attribute 'reportedOn' for persistence is not guaranteed [ivy.dataclass.persistent-type-not-whitelisted]
+[INFO] Project validation finished with 15 files with findings
+[WARNING] ------------------------------------------------------------------------
+[WARNING] Project validation summary: kitamura
+[WARNING] ------------------------------------------------------------------------
+[WARNING]   Errors:    0
+[WARNING]   Warnings:  40
+[WARNING]   Info:      0
+[WARNING]   Total:     40
+[WARNING]   Duration:  1563 ms
+[WARNING]   Validation Codes: https://developer.axonivy.com/doc/14.0/en/reference/validation/index.html
+[WARNING] ------------------------------------------------------------------------
+[INFO] 
+[INFO] --- ivy:14.0.2:ivy-test-vm-runtime (default-ivy-test-vm-runtime) @ kitamura ---
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ kitamura ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- ivy:14.0.2:maven-dependency (default-maven-dependency) @ kitamura ---
+[INFO] Copy maven dependencies...
+[INFO] Maven dependecies: 63 copied.
+[INFO] 
+[INFO] --- ivy:14.0.2:pack-iar (default-pack-iar) @ kitamura ---
+[INFO] Building zip: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.Ctl2ucrQea/build/target/kitamura-1.0.0-SNAPSHOT.iar
+[INFO] Attached kitamura:kitamura:iar:1.0.0-SNAPSHOT.
+[INFO] 
+[INFO] --- ivy:14.0.2:pack-app (default-pack-app) @ kitamura ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.550 s
+[INFO] Finished at: 2026-12-02T11:45:17+01:00
+[INFO] ------------------------------------------------------------------------

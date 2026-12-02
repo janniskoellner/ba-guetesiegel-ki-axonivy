@@ -1,0 +1,85 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FD1C3B5E2A9220",
+  "config" : {
+    "data" : "kitamura.dealer.ServiceTicketOverviewProcessData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "map" : { },
+          "code" : [
+            "// The Kitamura side of the same list. It is the same dialog as ServiceTicketOverviewProcess",
+            "// opens for a dealer - only this flag differs, and with it the list stops being one",
+            "// dealer's and becomes the whole network's.",
+            "out.internalView = true;",
+            "// No dealer is read here on purpose: service coordinates across dealers, and taking one",
+            "// from the session would silently narrow the network list down to whoever is signed in.",
+            "out.dealer = null;"
+          ]
+        },
+        "request" : {
+          "name" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTickets/Internal/TaskName\")%>",
+          "description" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTickets/Internal/TaskDescription\")%>",
+          "category" : "DealerPortal",
+          "customFields" : [
+            { "name" : "isDashboardProcess", "value" : "true" }
+          ]
+        },
+        "permission" : {
+          "anonymous" : false,
+          "roles" : [
+            "Service",
+            "BackOffice"
+          ]
+        },
+        "case" : {
+          "name" : "<%=ivy.cms.co(\"/DealerPortal/ServiceTickets/Internal/CaseName\")%>",
+          "category" : "DealerPortal"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f3", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "DialogCall",
+      "name" : "Show service tickets",
+      "config" : {
+        "dialog" : "kitamura.dealer.ServiceTicketOverviewDialog:start(kitamura.dealer.Dealer,Boolean)",
+        "call" : {
+          "map" : {
+            "param.dealer" : "in.dealer",
+            "param.internalView" : "in.internalView"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f2" }
+      ]
+    }, {
+      "id" : "f2",
+      "type" : "TaskEnd",
+      "name" : "closed",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 64 },
+        "color" : "green"
+      }
+    } ],
+  "layout" : {
+    "colors" : {
+      "red" : "#dd6e6e",
+      "green" : "#afff7a"
+    }
+  }
+}

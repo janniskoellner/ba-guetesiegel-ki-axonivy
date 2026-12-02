@@ -1,0 +1,35 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ServiceTicketDialogData",
+  "namespace" : "kitamura.dealer.ServiceTicketDialog",
+  "fields" : [ {
+    "name" : "ticket",
+    "type" : "kitamura.dealer.ServiceTicket",
+    "comment" : "The service ticket the dealer is writing",
+    "modifiers" : [ ]
+  }, {
+    "name" : "message",
+    "comment" : "Shown when the ticket cannot be reported, e.g. because no machine was picked",
+    "modifiers" : [ ]
+  }, {
+    "name" : "customers",
+    "type" : "java.util.List<kitamura.dealer.Customer>",
+    "comment" : "The customers the dealer may report a fault for, offered in the customer field",
+    "modifiers" : [ ]
+  }, {
+    "name" : "selectedCustomer",
+    "type" : "kitamura.dealer.Customer",
+    "comment" : "The customer behind the picked customer number, shown with its address",
+    "modifiers" : [ ]
+  }, {
+    "name" : "machines",
+    "type" : "java.util.List<kitamura.dealer.Machine>",
+    "comment" : "The machines standing at that customer, offered in the machine field",
+    "modifiers" : [ ]
+  }, {
+    "name" : "earliestVisitDate",
+    "type" : "java.time.LocalDate",
+    "comment" : "Today, the first day a technician can be asked for",
+    "modifiers" : [ ]
+  } ]
+}

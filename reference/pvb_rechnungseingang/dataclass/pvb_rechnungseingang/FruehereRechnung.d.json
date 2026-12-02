@@ -1,0 +1,14 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "FruehereRechnung",
+  "namespace" : "pvb_rechnungseingang",
+  "comment" : "Fruehere Rechnung bzw. Abschlag desselben Rechnungsstellers fuer dasselbe Projekt.",
+  "fields" : [
+    { "name" : "rechnungsnummer", "comment" : "Rechnungsnummer" },
+    { "name" : "bezeichnung", "comment" : "z. B. 1. Abschlagsrechnung" },
+    { "name" : "datum", "type" : "Date", "comment" : "Rechnungsdatum" },
+    { "name" : "betrag", "type" : "java.lang.Double", "comment" : "Rechnungsbetrag brutto" },
+    { "name" : "gezahlt", "type" : "java.lang.Double", "comment" : "Gezahlt laut Finanzbuchhaltung" },
+    { "name" : "datei", "comment" : "Pfad der alten Rechnung unter webContent (Mock)" }
+  ]
+}

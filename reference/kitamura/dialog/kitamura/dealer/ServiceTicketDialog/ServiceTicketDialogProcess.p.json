@@ -1,0 +1,387 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FD1C3B5E2A8E20",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "kitamura.dealer.ServiceTicketDialog.ServiceTicketDialogData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(ServiceTicket)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            { "name" : "ticket", "type" : "kitamura.dealer.ServiceTicket", "desc" : "The ticket prepared by the process" }
+          ],
+          "map" : {
+            "out.ticket" : "param.ticket"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "ticket", "type" : "kitamura.dealer.ServiceTicket", "desc" : "The ticket as the dealer left it" }
+          ],
+          "map" : {
+            "result.ticket" : "in.ticket"
+          }
+        },
+        "guid" : "19FD1C3B5E2A8E21"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f21", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "Script",
+      "name" : "Prepare ticket",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.CustomerDirectory;",
+            "import kitamura.dealer.MachineRegistry;",
+            "",
+            "// Who the dealer may report a fault for, and the machines standing at the customer they",
+            "// already picked - on the way back from a request for more information that is set.",
+            "in.customers = CustomerDirectory.all();",
+            "in.selectedCustomer = CustomerDirectory.find(in.ticket.customerNumber);",
+            "in.machines = MachineRegistry.forCustomer(in.ticket.customerNumber);",
+            "// A technician cannot be asked for before today.",
+            "in.earliestVisitDate = java.time.LocalDate.now();",
+            "if (in.ticket.priority == null) {",
+            "  in.ticket.priority = \"normal\";",
+            "}",
+            "if (in.ticket.machineDown == null) {",
+            "  in.ticket.machineDown = false;",
+            "}",
+            "in.message = null;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f22", "to" : "f2" }
+      ]
+    }, {
+      "id" : "f2",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "customerChanged()",
+      "config" : {
+        "signature" : "customerChanged",
+        "guid" : "19FD1C3B5E2A8E22"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 176 }
+      },
+      "connect" : [
+        { "id" : "f23", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "Script",
+      "name" : "Read customer",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.CustomerDirectory;",
+            "import kitamura.dealer.MachineRegistry;",
+            "",
+            "// The field holds the number; the name and the address come from the directory.",
+            "in.selectedCustomer = CustomerDirectory.find(in.ticket.customerNumber);",
+            "in.ticket.customerName = in.selectedCustomer != null ? in.selectedCustomer.name : null;",
+            "// The machines offered are the ones of that customer. A machine picked before belongs to",
+            "// the customer picked before, so it is dropped together with the warranty read off it.",
+            "in.machines = MachineRegistry.forCustomer(in.ticket.customerNumber);",
+            "in.ticket.machineSerialNumber = null;",
+            "in.ticket.machine = null;",
+            "in.ticket.underWarranty = null;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 176 }
+      },
+      "connect" : [
+        { "id" : "f24", "to" : "f5" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 176 }
+      }
+    }, {
+      "id" : "f6",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "machineChanged()",
+      "config" : {
+        "signature" : "machineChanged",
+        "guid" : "19FD1C3B5E2A8E23"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 288 }
+      },
+      "connect" : [
+        { "id" : "f25", "to" : "f7" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "Script",
+      "name" : "Read machine file",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.Machine;",
+            "import kitamura.dealer.MachineRegistry;",
+            "",
+            "// The field holds the serial number; model, control and warranty come from the machine",
+            "// file, so the dealer types none of it and the ticket carries what service asks for.",
+            "Machine machine = MachineRegistry.find(in.ticket.machineSerialNumber);",
+            "in.ticket.machine = machine;",
+            "in.ticket.underWarranty = machine != null ? MachineRegistry.underWarranty(machine) : null;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 288 }
+      },
+      "connect" : [
+        { "id" : "f26", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 288 }
+      }
+    }, {
+      "id" : "f9",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "machineDownChanged()",
+      "config" : {
+        "signature" : "machineDownChanged",
+        "guid" : "19FD1C3B5E2A8E24"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 400 }
+      },
+      "connect" : [
+        { "id" : "f27", "to" : "f10" }
+      ]
+    }, {
+      "id" : "f10",
+      "type" : "Script",
+      "name" : "Raise priority",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// A machine that stands still is the most urgent thing service can get, so ticking the box",
+            "// pulls the priority up. It is only a proposal - the field stays open and the dealer can",
+            "// set it back, e.g. for a machine that is out of production anyway.",
+            "if (in.ticket.machineDown != null && in.ticket.machineDown) {",
+            "  in.ticket.priority = \"critical\";",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 400 }
+      },
+      "connect" : [
+        { "id" : "f28", "to" : "f11" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 400 }
+      }
+    }, {
+      "id" : "f12",
+      "type" : "HtmlDialogEventStart",
+      "name" : "reportFault",
+      "config" : {
+        "guid" : "19FD1C3B5E2A8E25"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 512 }
+      },
+      "connect" : [
+        { "id" : "f29", "to" : "f13" }
+      ]
+    }, {
+      "id" : "f13",
+      "type" : "Script",
+      "name" : "Check ticket",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// Everything service needs before a technician can be planned. Checked here and not on the",
+            "// fields, because the button submits itself only and a JSF validation on a field would",
+            "// never run.",
+            "in.message = \"\";",
+            "if (in.ticket.customerNumber == null || in.ticket.customerNumber.trim().isEmpty()) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/ServiceTicket/Message/CustomerRequired\");",
+            "}",
+            "// Without the machine there is no machine file, no warranty and no spare part list.",
+            "else if (in.ticket.machineSerialNumber == null || in.ticket.machineSerialNumber.trim().isEmpty()) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/ServiceTicket/Message/MachineRequired\");",
+            "}",
+            "else if (in.ticket.category == null || in.ticket.category.trim().isEmpty()) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/ServiceTicket/Message/CategoryRequired\");",
+            "}",
+            "else if (in.ticket.subject == null || in.ticket.subject.trim().isEmpty()) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/ServiceTicket/Message/SubjectRequired\");",
+            "}",
+            "else if (in.ticket.description == null || in.ticket.description.trim().isEmpty()) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/ServiceTicket/Message/DescriptionRequired\");",
+            "}",
+            "// Somebody service can call back. A ticket nobody can be asked about stalls on the first",
+            "// question a technician has.",
+            "else if (in.ticket.contactName == null || in.ticket.contactName.trim().isEmpty()) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/ServiceTicket/Message/ContactRequired\");",
+            "}",
+            "else if (in.ticket.contactPhone == null || in.ticket.contactPhone.trim().isEmpty()) {",
+            "  in.message = ivy.cms.co(\"/DealerPortal/ServiceTicket/Message/PhoneRequired\");",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 512 }
+      },
+      "connect" : [
+        { "id" : "f30", "to" : "f14" }
+      ]
+    }, {
+      "id" : "f14",
+      "type" : "Alternative",
+      "name" : "ticket complete?",
+      "config" : {
+        "conditions" : {
+          "f31" : "in.message == \"\""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 512 }
+      },
+      "connect" : [
+        { "id" : "f31", "to" : "f15", "label" : {
+            "name" : "yes"
+          } },
+        { "id" : "f32", "to" : "f17", "via" : [ { "x" : 480, "y" : 624 } ], "label" : {
+            "name" : "no",
+            "segment" : 1.5,
+            "offset" : { "x" : -20 }
+          }, "color" : "red" }
+      ]
+    }, {
+      "id" : "f15",
+      "type" : "Script",
+      "name" : "Report fault",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import kitamura.dealer.Customer;",
+            "import kitamura.dealer.CustomerDirectory;",
+            "import kitamura.dealer.Machine;",
+            "import kitamura.dealer.MachineRegistry;",
+            "",
+            "// Customer and machine file travel with the ticket, so it stays readable if the master",
+            "// data changes - and so service sees the warranty as it stood on the day of the report.",
+            "Customer customer = CustomerDirectory.find(in.ticket.customerNumber);",
+            "if (customer != null) {",
+            "  in.ticket.customerName = customer.name;",
+            "}",
+            "Machine machine = MachineRegistry.find(in.ticket.machineSerialNumber);",
+            "if (machine != null) {",
+            "  in.ticket.machine = machine;",
+            "  in.ticket.underWarranty = MachineRegistry.underWarranty(machine);",
+            "}",
+            "// What service asked for has been answered; the next triage starts without the old note.",
+            "in.ticket.serviceNote = null;",
+            "in.ticket.status = \"submitted\";",
+            "ivy.log.info(\"Service ticket \" + in.ticket.ticketNumber + \" reported by \" + in.ticket.dealerName",
+            "    + \" on machine \" + in.ticket.machineSerialNumber + \" at \" + in.ticket.customerName",
+            "    + \", priority \" + in.ticket.priority + \", under warranty: \" + in.ticket.underWarranty);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 672, "y" : 512 }
+      },
+      "connect" : [
+        { "id" : "f33", "to" : "f16" }
+      ]
+    }, {
+      "id" : "f16",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 864, "y" : 512 }
+      }
+    }, {
+      "id" : "f17",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 672, "y" : 624 }
+      }
+    }, {
+      "id" : "f18",
+      "type" : "HtmlDialogEventStart",
+      "name" : "cancel",
+      "config" : {
+        "guid" : "19FD1C3B5E2A8E26"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 736 }
+      },
+      "connect" : [
+        { "id" : "f34", "to" : "f19" }
+      ]
+    }, {
+      "id" : "f19",
+      "type" : "Script",
+      "name" : "Withdraw ticket",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// Withdrawing ends the case, on the first report as well as on the way back from a request",
+            "// for more information: a fault the dealer no longer wants to report is none.",
+            "in.ticket.status = \"cancelled\";",
+            "ivy.log.info(\"Service ticket \" + in.ticket.ticketNumber + \" was withdrawn by \"",
+            "    + in.ticket.dealerName);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 736 }
+      },
+      "connect" : [
+        { "id" : "f35", "to" : "f20" }
+      ]
+    }, {
+      "id" : "f20",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 520, "y" : 736 }
+      }
+    } ],
+  "layout" : {
+    "colors" : {
+      "red" : "#dd6e6e",
+      "green" : "#afff7a"
+    }
+  }
+}

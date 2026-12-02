@@ -1,0 +1,7 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "StepProgressData",
+  "namespace" : "ui.StepProgress",
+  "fields" : [
+  ]
+}

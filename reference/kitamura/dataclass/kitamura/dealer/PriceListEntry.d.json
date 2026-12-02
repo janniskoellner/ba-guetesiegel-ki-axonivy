@@ -1,0 +1,41 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "PriceListEntry",
+  "namespace" : "kitamura.dealer",
+  "fields" : [ {
+    "name" : "articleNumber",
+    "modifiers" : [ ],
+    "comment" : "Article number, taken over from the catalogue"
+  }, {
+    "name" : "name",
+    "modifiers" : [ ],
+    "comment" : "Short name of the article"
+  }, {
+    "name" : "description",
+    "modifiers" : [ ],
+    "comment" : "What the article is"
+  }, {
+    "name" : "category",
+    "modifiers" : [ ],
+    "comment" : "The part of the machine the article belongs to"
+  }, {
+    "name" : "unit",
+    "modifiers" : [ ],
+    "comment" : "What one price refers to, e.g. piece, set or canister"
+  }, {
+    "name" : "listPrice",
+    "type" : "java.lang.Double",
+    "modifiers" : [ ],
+    "comment" : "Price of one unit before the dealer discount"
+  }, {
+    "name" : "discountPercent",
+    "type" : "java.lang.Double",
+    "modifiers" : [ ],
+    "comment" : "Discount of the signed in dealer, in percent"
+  }, {
+    "name" : "netPrice",
+    "type" : "java.lang.Double",
+    "modifiers" : [ ],
+    "comment" : "What the dealer pays for one unit, worked out by DealerPricing"
+  } ]
+}

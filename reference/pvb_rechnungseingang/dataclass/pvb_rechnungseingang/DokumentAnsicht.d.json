@@ -1,0 +1,11 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "DokumentAnsicht",
+  "namespace" : "pvb_rechnungseingang",
+  "comment" : "Dokumentvorschau rechts im Dialog: alle Dokumente der Rechnung und das gerade angezeigte.",
+  "fields" : [
+    { "name" : "dokumente", "type" : "List<pvb_rechnungseingang.Anhang>", "comment" : "Rechnung und Anhaenge, Rechnung zuerst" },
+    { "name" : "aktuell", "comment" : "Pfad des angezeigten Dokuments" },
+    { "name" : "aktuellDateiname", "comment" : "Dateiname des angezeigten Dokuments" }
+  ]
+}

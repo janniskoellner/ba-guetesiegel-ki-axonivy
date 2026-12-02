@@ -1,0 +1,735 @@
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:ic="http://ivyteam.ch/jsf/component"
+  xmlns:p="primefaces"
+  xmlns:pe="primefaces.extensions"
+>
+  <h:body>
+    <ui:composition template="/layouts/frame-10-full-width.xhtml">
+      <ui:define name="title"
+        >#{ivy.cms.co('/DealerPortal/Order/Dialog/Title')}</ui:define
+      >
+      <ui:define name="content">
+        <h:outputStylesheet library="css" name="order-dialog.css" />
+
+        <h:form id="form">
+          <!-- skipDetailIfEqualsSummary: a validation message carries the same text as summary and
+               as detail, and would otherwise be printed twice. -->
+          <p:messages
+            id="messages"
+            closable="true"
+            showDetail="true"
+            skipDetailIfEqualsSummary="true"
+          />
+
+          <div class="grid">
+            <div class="col-12 lg:col-10 lg:col-offset-1">
+              <!-- Blocks the order as long as it has no position, set by the place order event.
+                   The panel itself is always in the page: a component that is not rendered cannot be
+                   updated over ajax, and the message would never reach the dealer. -->
+              <p:outputPanel id="order-message">
+                <h:panelGroup
+                  id="order-message-box"
+                  layout="block"
+                  rendered="#{not empty data.message}"
+                  styleClass="flex align-items-center gap-2 p-3 mb-3 border-round ui-state-error"
+                >
+                  <i class="si si-alert-circle" />
+                  <h:outputText
+                    id="order-message-text"
+                    value="#{data.message}"
+                  />
+                </h:panelGroup>
+              </p:outputPanel>
+
+              <!-- What the process knows about the order before the dealer types anything. -->
+              <p:outputPanel
+                id="order-summary"
+                styleClass="order-summary flex flex-wrap align-items-start justify-content-between gap-3 p-3 mb-3 border-round"
+              >
+                <h:panelGroup
+                  id="summary-order"
+                  layout="block"
+                  styleClass="flex flex-column gap-1"
+                >
+                  <h:outputText
+                    id="summary-order-label"
+                    value="#{ivy.cms.co('/DealerPortal/Order/Field/OrderNumber')}"
+                    styleClass="text-sm text-color-secondary"
+                  />
+                  <h:outputText
+                    id="summary-order-number"
+                    value="#{data.order.orderNumber}"
+                    styleClass="text-2xl font-semibold"
+                  />
+                  <h:panelGroup
+                    id="summary-order-date"
+                    styleClass="text-sm text-color-secondary"
+                  >
+                    <h:outputText
+                      id="summary-order-date-label"
+                      value="#{ivy.cms.co('/DealerPortal/Order/Field/OrderDate')}: "
+                    />
+                    <h:outputText
+                      id="summary-order-date-value"
+                      value="#{data.order.orderDate}"
+                    >
+                      <f:convertDateTime pattern="dd.MM.yyyy" />
+                    </h:outputText>
+                  </h:panelGroup>
+                </h:panelGroup>
+
+                <h:panelGroup
+                  id="summary-positions"
+                  layout="block"
+                  styleClass="flex flex-column align-items-end gap-1"
+                >
+                  <h:outputText
+                    id="summary-positions-label"
+                    value="#{ivy.cms.co('/DealerPortal/Order/Summary/Positions')}"
+                    styleClass="text-sm text-color-secondary"
+                  />
+                  <h:outputText
+                    id="summary-positions-count"
+                    value="#{data.order.items.size()}"
+                    styleClass="text-3xl font-bold"
+                  />
+                  <h:panelGroup
+                    id="summary-total"
+                    styleClass="text-sm text-color-secondary"
+                  >
+                    <h:outputText
+                      id="summary-total-label"
+                      value="#{ivy.cms.co('/DealerPortal/Order/Summary/Total')}: "
+                    />
+                    <h:outputText
+                      id="summary-total-value"
+                      value="#{data.order.totalAmount}"
+                    >
+                      <f:convertNumber
+                        type="currency"
+                        currencyCode="EUR"
+                        minFractionDigits="2"
+                        maxFractionDigits="2"
+                      />
+                    </h:outputText>
+                  </h:panelGroup>
+                </h:panelGroup>
+              </p:outputPanel>
+
+              <p:panel id="dealer-panel" styleClass="mb-3">
+                <f:facet name="header">
+                  <h:panelGroup
+                    id="dealer-header"
+                    styleClass="flex align-items-center gap-2"
+                  >
+                    <i class="si si-single-neutral-actions" />
+                    <h:outputText
+                      id="dealer-header-text"
+                      value="#{ivy.cms.co('/DealerPortal/Order/Section/Dealer')}"
+                    />
+                  </h:panelGroup>
+                </f:facet>
+
+                <div class="grid">
+                  <div class="col-12 md:col-4">
+                    <h:panelGroup
+                      id="dealer-name-group"
+                      layout="block"
+                      styleClass="order-field flex flex-column gap-1"
+                    >
+                      <p:outputLabel
+                        id="dealer-name-label"
+                        for="dealer-name"
+                        value="#{ivy.cms.co('/DealerPortal/Order/Field/DealerName')}"
+                        styleClass="font-semibold"
+                      />
+                      <!-- Who is ordering comes from the signed in user, it is not the dealer's to change. -->
+                      <p:inputText
+                        id="dealer-name"
+                        value="#{data.order.dealerName}"
+                        disabled="true"
+                      />
+                    </h:panelGroup>
+                  </div>
+
+                  <div class="col-12 md:col-8">
+                    <h:panelGroup
+                      id="customer-group"
+                      layout="block"
+                      styleClass="order-field flex flex-column gap-1"
+                    >
+                      <p:outputLabel
+                        id="customer-label"
+                        for="customer"
+                        value="#{ivy.cms.co('/DealerPortal/Order/Field/Customer')}"
+                        styleClass="font-semibold"
+                      />
+                      <!-- That a customer has to be picked is checked when the order is placed, not
+                           by the field: the button submits itself only, so a JSF validation on the
+                           field would never run. -->
+                      <p:selectOneMenu
+                        id="customer"
+                        value="#{data.order.customerNumber}"
+                        required="true"
+                      >
+                        <f:selectItem
+                          itemLabel="#{ivy.cms.co('/DealerPortal/Order/Field/CustomerPlaceholder')}"
+                          itemValue=""
+                          noSelectionOption="true"
+                        />
+                        <f:selectItems
+                          value="#{data.customers}"
+                          var="customer"
+                          itemLabel="#{customer.customerNumber} - #{customer.name}"
+                          itemValue="#{customer.customerNumber}"
+                        />
+                        <p:ajax
+                          listener="#{logic.customerChanged}"
+                          update=":form:customer-address"
+                        />
+                      </p:selectOneMenu>
+                      <!-- Where the order would go, so the dealer sees they picked the right customer. -->
+                      <h:panelGroup
+                        id="customer-address"
+                        layout="block"
+                        styleClass="text-sm text-color-secondary"
+                      >
+                        <h:outputText
+                          id="customer-address-text"
+                          value="#{data.selectedCustomer.street}, #{data.selectedCustomer.city}"
+                          rendered="#{not empty data.selectedCustomer.customerNumber}"
+                        />
+                      </h:panelGroup>
+                    </h:panelGroup>
+                  </div>
+
+                  <div class="col-12 md:col-4">
+                    <h:panelGroup
+                      id="dealer-reference-group"
+                      layout="block"
+                      styleClass="order-field flex flex-column gap-1"
+                    >
+                      <p:outputLabel
+                        id="dealer-reference-label"
+                        for="dealer-reference"
+                        value="#{ivy.cms.co('/DealerPortal/Order/Field/DealerReference')}"
+                        styleClass="font-semibold"
+                      />
+                      <!-- Saves itself when the dealer leaves the field, like every other field of
+                           this dialog. Nothing is submitted at the end, so nothing of the order can
+                           be lost on a field the dealer never touched. -->
+                      <p:inputText
+                        id="dealer-reference"
+                        value="#{data.order.dealerReference}"
+                        placeholder="#{ivy.cms.co('/DealerPortal/Order/Field/DealerReferencePlaceholder')}"
+                      >
+                        <p:ajax event="blur" process="@this" />
+                      </p:inputText>
+                    </h:panelGroup>
+                  </div>
+
+                  <div class="col-12 md:col-4">
+                    <h:panelGroup
+                      id="delivery-date-group"
+                      layout="block"
+                      styleClass="order-field flex flex-column gap-1"
+                    >
+                      <p:outputLabel
+                        id="delivery-date-label"
+                        for="delivery-date"
+                        value="#{ivy.cms.co('/DealerPortal/Order/Field/RequestedDeliveryDate')}"
+                        styleClass="font-semibold"
+                      />
+                      <!-- Optional: empty means as soon as you can. Yesterday is no answer either
+                           way, but the earliest date is checked when the order is placed and not
+                           with mindate: the field is a java.time.LocalDate and it is empty most of
+                           the time, and a mindate of that type on an empty field breaks the whole
+                           submit of the form - silently, because it happens inside an ajax call. -->
+                      <p:datePicker
+                        id="delivery-date"
+                        value="#{data.order.requestedDeliveryDate}"
+                        pattern="yyyy-MM-dd"
+                        showTime="false"
+                        placeholder="#{ivy.cms.co('/DealerPortal/Order/Field/RequestedDeliveryDatePlaceholder')}"
+                        showIcon="true"
+                        converterMessage="#{ivy.cms.co('/DealerPortal/Order/Message/DeliveryDateInvalid')}"
+                      >
+                        <p:ajax
+                          event="dateSelect"
+                          process="@this"
+                          update=":form:messages"
+                        />
+                        <p:ajax
+                          event="blur"
+                          process="@this"
+                          update=":form:messages"
+                        />
+                      </p:datePicker>
+                    </h:panelGroup>
+                  </div>
+                </div>
+              </p:panel>
+
+              <p:panel id="positions-panel" styleClass="mb-3">
+                <f:facet name="header">
+                  <h:panelGroup
+                    id="positions-header"
+                    layout="block"
+                    styleClass="flex align-items-center justify-content-between gap-2 w-full"
+                  >
+                    <h:panelGroup
+                      id="positions-title"
+                      styleClass="flex align-items-center gap-2"
+                    >
+                      <i class="si si-list-bullets" />
+                      <h:outputText
+                        id="positions-title-text"
+                        value="#{ivy.cms.co('/DealerPortal/Order/Section/Positions')}"
+                      />
+                    </h:panelGroup>
+                    <!-- Only fills the article search and opens it; nothing of the order is submitted,
+                         the quantities are already saved by their own change event. -->
+                    <p:commandButton
+                      id="add-item"
+                      value="#{ivy.cms.co('/DealerPortal/Order/Button/AddItem')}"
+                      icon="si si-add-circle"
+                      actionListener="#{logic.openArticleSearch}"
+                      process="@this"
+                      update=":article-form:article-query :article-form:article-category :article-form:article-results :article-form:article-selection :article-form:add-position"
+                      oncomplete="PF('articleDialog').show()"
+                      styleClass="ui-button-secondary ui-button-sm"
+                    />
+                  </h:panelGroup>
+                </f:facet>
+
+                <p:dataTable
+                  id="items-table"
+                  value="#{data.order.items}"
+                  var="item"
+                  styleClass="order-items"
+                  responsiveLayout="scroll"
+                  emptyMessage="#{ivy.cms.co('/DealerPortal/Order/Items/Empty')}"
+                >
+                  <p:column
+                    id="item-article-number-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/Order/Field/ArticleNumber')}"
+                    width="14%"
+                  >
+                    <h:outputText
+                      id="item-article-number"
+                      value="#{item.articleNumber}"
+                    />
+                  </p:column>
+                  <p:column
+                    id="item-article-name-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/Order/Field/ArticleName')}"
+                    width="34%"
+                  >
+                    <h:outputText
+                      id="item-article-name"
+                      value="#{item.articleName}"
+                    />
+                  </p:column>
+                  <p:column
+                    id="item-unit-price-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/Order/Field/UnitPrice')}"
+                    styleClass="text-right"
+                    width="14%"
+                  >
+                    <h:outputText
+                      id="item-unit-price"
+                      value="#{item.unitPrice}"
+                    >
+                      <f:convertNumber
+                        type="currency"
+                        currencyCode="EUR"
+                        minFractionDigits="2"
+                        maxFractionDigits="2"
+                      />
+                    </h:outputText>
+                  </p:column>
+                  <p:column
+                    id="item-quantity-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/Order/Field/Quantity')}"
+                    width="16%"
+                  >
+                    <!-- No grouping separator: the value is bound to an Integer and "1,000" would not convert.
+                         The change recalculates the sum of the position and the total of the order. -->
+                    <p:spinner
+                      id="item-quantity"
+                      value="#{item.quantity}"
+                      min="1"
+                      stepFactor="1"
+                      decimalPlaces="0"
+                      thousandSeparator=""
+                      buttons="horizontal"
+                    >
+                      <p:ajax
+                        event="change"
+                        listener="#{logic.recalculate}"
+                        update=":form:positions-panel :form:order-summary"
+                      />
+                    </p:spinner>
+                  </p:column>
+                  <p:column
+                    id="item-total-price-column"
+                    headerText="#{ivy.cms.co('/DealerPortal/Order/Field/TotalPrice')}"
+                    styleClass="text-right font-semibold"
+                    width="14%"
+                  >
+                    <h:outputText
+                      id="item-total-price"
+                      value="#{item.totalPrice}"
+                    >
+                      <f:convertNumber
+                        type="currency"
+                        currencyCode="EUR"
+                        minFractionDigits="2"
+                        maxFractionDigits="2"
+                      />
+                    </h:outputText>
+                  </p:column>
+                  <p:column
+                    id="item-remove-column"
+                    styleClass="order-items-actions text-center"
+                    width="8%"
+                  >
+                    <p:commandButton
+                      id="item-remove"
+                      icon="si si-bin-1"
+                      title="#{ivy.cms.co('/DealerPortal/Order/Button/RemoveItem')}"
+                      actionListener="#{logic.removeItem(item)}"
+                      process="@this"
+                      update=":form:positions-panel :form:order-summary :form:messages"
+                      styleClass="ui-button-danger ui-button-text ui-button-sm"
+                    />
+                  </p:column>
+                </p:dataTable>
+              </p:panel>
+
+              <p:panel
+                id="note-panel"
+                header="#{ivy.cms.co('/DealerPortal/Order/Section/Note')}"
+              >
+                <div class="grid">
+                  <div class="col-12">
+                    <h:panelGroup
+                      id="note-group"
+                      layout="block"
+                      styleClass="order-field flex flex-column gap-1"
+                    >
+                      <p:outputLabel
+                        id="note-label"
+                        for="note"
+                        value="#{ivy.cms.co('/DealerPortal/Order/Field/Note')}"
+                        styleClass="font-semibold"
+                      />
+                      <p:inputTextarea
+                        id="note"
+                        value="#{data.order.note}"
+                        rows="3"
+                        autoResize="false"
+                        placeholder="#{ivy.cms.co('/DealerPortal/Order/Field/NotePlaceholder')}"
+                      >
+                        <p:ajax event="blur" process="@this" />
+                      </p:inputTextarea>
+                    </h:panelGroup>
+                  </div>
+                </div>
+              </p:panel>
+            </div>
+          </div>
+
+          <div class="command-btns gap-2">
+            <p:commandButton
+              id="cancel"
+              value="#{ivy.cms.co('/DealerPortal/Order/Button/Cancel')}"
+              icon="si si-remove-circle"
+              actionListener="#{logic.cancel}"
+              process="@this"
+              immediate="true"
+              styleClass="ui-button-secondary"
+            />
+            <!-- Submits itself and nothing else, like every other button of this dialog. Every field
+                 has already written its value into the order when the dealer left it, so there is
+                 nothing left to collect here - and no field of the form can block the button. -->
+            <p:commandButton
+              id="place-order"
+              value="#{ivy.cms.co('/DealerPortal/Order/Button/Submit')}"
+              icon="si si-check-circle-1"
+              actionListener="#{logic.placeOrder}"
+              process="@this"
+              update=":form:messages :form:order-message :form:order-summary"
+              oncomplete="PrimeFaces.scrollTo('form:order-message')"
+            />
+          </div>
+        </h:form>
+
+        <!-- Where a position comes from: pick an article, say how many, and it lands in the table.
+             The dialog is a modal overlay: PrimeFaces moves it to the end of the body so that it can
+             lie over the page. Nested in the order form it would take that form along, and every
+             button of the order - Place order among them - would leave the form it belongs to and
+             stop submitting. So the dialog stands outside the order form and brings its own. -->
+        <p:dialog
+          id="article-dialog"
+          widgetVar="articleDialog"
+          header="#{ivy.cms.co('/DealerPortal/Order/Dialog/ArticleSearch')}"
+          modal="true"
+          resizable="false"
+          appendTo="@(body)"
+          styleClass="article-dialog"
+        >
+          <h:form id="article-form">
+            <!-- Its own messages: the messages of the order form are behind the overlay, so a
+                 complaint about the amount would be written where nobody can read it. -->
+            <p:messages
+              id="article-messages"
+              closable="true"
+              showDetail="true"
+              skipDetailIfEqualsSummary="true"
+            />
+
+            <!-- Text and category narrow the list down together, so both are submitted whichever
+                 of the two the dealer just changed. -->
+            <div class="grid mb-2">
+              <div class="col-12 md:col-8">
+                <h:panelGroup
+                  id="article-query-group"
+                  layout="block"
+                  styleClass="order-field flex flex-column gap-1"
+                >
+                  <p:outputLabel
+                    id="article-query-label"
+                    for="article-query"
+                    value="#{ivy.cms.co('/DealerPortal/Order/Field/ArticleQuery')}"
+                    styleClass="font-semibold"
+                  />
+                  <!-- Searches while the dealer types; the delay keeps it to one request per pause. -->
+                  <p:inputText
+                    id="article-query"
+                    value="#{data.articleQuery}"
+                    placeholder="#{ivy.cms.co('/DealerPortal/Order/Field/ArticleQueryPlaceholder')}"
+                  >
+                    <p:ajax
+                      event="keyup"
+                      delay="400"
+                      listener="#{logic.searchArticles}"
+                      process="@this article-category"
+                      update=":article-form:article-results :article-form:article-selection :article-form:add-position"
+                    />
+                  </p:inputText>
+                </h:panelGroup>
+              </div>
+              <div class="col-12 md:col-4">
+                <h:panelGroup
+                  id="article-category-group"
+                  layout="block"
+                  styleClass="order-field flex flex-column gap-1"
+                >
+                  <p:outputLabel
+                    id="article-category-label"
+                    for="article-category"
+                    value="#{ivy.cms.co('/DealerPortal/Order/Field/ArticleCategory')}"
+                    styleClass="font-semibold"
+                  />
+                  <p:selectOneMenu
+                    id="article-category"
+                    value="#{data.articleCategory}"
+                  >
+                    <f:selectItem
+                      itemLabel="#{ivy.cms.co('/DealerPortal/Order/Articles/AllCategories')}"
+                      itemValue=""
+                    />
+                    <f:selectItems value="#{data.articleCategories}" />
+                    <p:ajax
+                      listener="#{logic.searchArticles}"
+                      process="@this article-query"
+                      update=":article-form:article-results :article-form:article-selection :article-form:add-position"
+                    />
+                  </p:selectOneMenu>
+                </h:panelGroup>
+              </div>
+            </div>
+
+            <p:dataTable
+              id="article-results"
+              value="#{data.articleResults}"
+              var="article"
+              selection="#{data.selectedArticle}"
+              selectionMode="single"
+              rowKey="#{article.articleNumber}"
+              scrollable="true"
+              scrollHeight="260"
+              styleClass="article-results"
+              emptyMessage="#{ivy.cms.co('/DealerPortal/Order/Articles/Empty')}"
+            >
+              <p:ajax
+                event="rowSelect"
+                listener="#{logic.selectArticle}"
+                update=":article-form:article-selection :article-form:add-position"
+              />
+              <p:column
+                id="article-number-column"
+                headerText="#{ivy.cms.co('/DealerPortal/Order/Field/ArticleNumber')}"
+                width="15%"
+              >
+                <h:outputText
+                  id="article-number"
+                  value="#{article.articleNumber}"
+                />
+              </p:column>
+              <p:column
+                id="article-name-column"
+                headerText="#{ivy.cms.co('/DealerPortal/Order/Field/ArticleName')}"
+                width="22%"
+              >
+                <h:outputText id="article-name" value="#{article.name}" />
+              </p:column>
+              <p:column
+                id="article-description-column"
+                headerText="#{ivy.cms.co('/DealerPortal/Order/Field/ArticleDescription')}"
+                width="30%"
+              >
+                <h:outputText
+                  id="article-description"
+                  value="#{article.description}"
+                />
+              </p:column>
+              <p:column
+                id="article-category-column"
+                headerText="#{ivy.cms.co('/DealerPortal/Order/Field/ArticleCategory')}"
+                width="15%"
+              >
+                <h:outputText
+                  id="article-category-value"
+                  value="#{article.category}"
+                />
+              </p:column>
+              <p:column
+                id="article-price-column"
+                headerText="#{ivy.cms.co('/DealerPortal/Order/Field/UnitPrice')}"
+                styleClass="text-right"
+                width="15%"
+              >
+                <h:outputText id="article-price" value="#{article.unitPrice}">
+                  <f:convertNumber
+                    type="currency"
+                    currencyCode="EUR"
+                    minFractionDigits="2"
+                    maxFractionDigits="2"
+                  />
+                </h:outputText>
+              </p:column>
+            </p:dataTable>
+
+            <!-- Stays in the tree whether or not something is picked, so that the amount field is
+                 always there to be submitted with the add button. What tells the two states apart is
+                 the article number, not the article itself: an unset data class field of a class type
+                 is an empty object in Ivy, never null, so "empty selectedArticle" is never true. -->
+            <h:panelGroup
+              id="article-selection"
+              layout="block"
+              styleClass="article-selection flex flex-wrap align-items-end justify-content-between gap-3 p-3 mt-3 border-round"
+            >
+              <h:outputText
+                id="article-selection-empty"
+                value="#{ivy.cms.co('/DealerPortal/Order/Articles/NoSelection')}"
+                styleClass="text-color-secondary"
+                rendered="#{empty data.selectedArticle.articleNumber}"
+              />
+              <h:panelGroup
+                id="article-selection-details"
+                layout="block"
+                styleClass="flex flex-column gap-1"
+                rendered="#{not empty data.selectedArticle.articleNumber}"
+              >
+                <h:outputText
+                  id="article-selection-name"
+                  value="#{data.selectedArticle.name}"
+                  styleClass="font-semibold"
+                />
+                <h:panelGroup
+                  id="article-selection-meta"
+                  styleClass="text-sm text-color-secondary"
+                >
+                  <h:outputText
+                    id="article-selection-number"
+                    value="#{data.selectedArticle.articleNumber} - #{data.selectedArticle.category} - "
+                  />
+                  <h:outputText
+                    id="article-selection-price-label"
+                    value="#{ivy.cms.co('/DealerPortal/Order/Field/UnitPrice')}: "
+                  />
+                  <h:outputText
+                    id="article-selection-price"
+                    value="#{data.selectedArticle.unitPrice}"
+                  >
+                    <f:convertNumber
+                      type="currency"
+                      currencyCode="EUR"
+                      minFractionDigits="2"
+                      maxFractionDigits="2"
+                    />
+                  </h:outputText>
+                </h:panelGroup>
+              </h:panelGroup>
+
+              <h:panelGroup
+                id="article-quantity-group"
+                layout="block"
+                styleClass="flex flex-column gap-1"
+              >
+                <p:outputLabel
+                  id="selected-quantity-label"
+                  for="selected-quantity"
+                  value="#{ivy.cms.co('/DealerPortal/Order/Field/Quantity')}"
+                  styleClass="font-semibold"
+                />
+                <p:spinner
+                  id="selected-quantity"
+                  value="#{data.selectedQuantity}"
+                  min="1"
+                  stepFactor="1"
+                  decimalPlaces="0"
+                  thousandSeparator=""
+                  buttons="horizontal"
+                />
+              </h:panelGroup>
+            </h:panelGroup>
+
+            <!-- The buttons sit in the form, not in the footer facet: a facet is no child of the
+                 form and its buttons would submit nothing. -->
+            <h:panelGroup
+              id="article-dialog-buttons"
+              layout="block"
+              styleClass="flex justify-content-end gap-2 pt-3"
+            >
+              <p:commandButton
+                id="close-search"
+                value="#{ivy.cms.co('/DealerPortal/Order/Button/CloseSearch')}"
+                icon="si si-remove-circle"
+                type="button"
+                onclick="PF('articleDialog').hide()"
+                styleClass="ui-button-secondary"
+              />
+              <p:commandButton
+                id="add-position"
+                value="#{ivy.cms.co('/DealerPortal/Order/Button/AddToOrder')}"
+                icon="si si-check-circle-1"
+                actionListener="#{logic.addPosition}"
+                process="@this selected-quantity"
+                update=":form:positions-panel :form:order-summary :article-form:article-messages :article-form:article-selection @this"
+                oncomplete="PF('articleDialog').hide()"
+                disabled="#{empty data.selectedArticle.articleNumber}"
+              />
+            </h:panelGroup>
+          </h:form>
+        </p:dialog>
+      </ui:define>
+    </ui:composition>
+  </h:body>
+</html>

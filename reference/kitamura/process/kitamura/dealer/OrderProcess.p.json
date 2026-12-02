@@ -1,0 +1,179 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FC0A1D2E3F4A50",
+  "config" : {
+    "data" : "kitamura.dealer.OrderProcessData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "map" : { },
+          "code" : [
+            "import kitamura.dealer.Order;",
+            "import kitamura.dealer.OrderItem;",
+            "",
+            "out.order = new Order();",
+            "out.order.orderNumber = \"ORD-\" + ivy.case.getId();",
+            "// Fully qualified: the bare name Date is the IvyScript date, the field is a java.util.Date.",
+            "out.order.orderDate = new java.util.Date();",
+            "out.order.dealerName = ivy.session.getSessionUser().getFullName();",
+            "out.order.status = \"draft\";",
+            "// The order starts empty; the dealer picks every position from the article search.",
+            "out.order.items = new List<OrderItem>();",
+            "out.order.totalAmount = 0.0;"
+          ]
+        },
+        "request" : {
+          "name" : "<%=ivy.cms.co(\"/DealerPortal/Order/TaskName\")%>",
+          "description" : "<%=ivy.cms.co(\"/DealerPortal/Order/TaskDescription\")%>",
+          "category" : "DealerPortal",
+          "customFields" : [
+            { "name" : "processImage", "value" : "<%=ivy.cms.cr(\"/accounting\")%><%=ivy.cms.cr(\"/playmobil\")%>" }
+          ]
+        },
+        "permission" : {
+          "roles" : [
+            "Dealer"
+          ]
+        },
+        "case" : {
+          "name" : "<%=ivy.cms.co(\"/DealerPortal/Order/CaseName\")%>",
+          "category" : "DealerPortal"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f7", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "DialogCall",
+      "name" : "Place order",
+      "config" : {
+        "dialog" : "kitamura.dealer.OrderDialog:start(kitamura.dealer.Order)",
+        "call" : {
+          "map" : {
+            "param.order" : "in.order"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.order" : "result.order"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f8", "to" : "f2" }
+      ]
+    }, {
+      "id" : "f2",
+      "type" : "Alternative",
+      "name" : "order placed?",
+      "config" : {
+        "conditions" : {
+          "f9" : "in.order.status == \"submitted\""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f3", "label" : {
+            "name" : "placed",
+            "offset" : { "x" : -3, "y" : -10 }
+          }, "color" : "green" },
+        { "id" : "f10", "to" : "f6", "via" : [ { "x" : 480, "y" : 192 } ], "label" : {
+            "name" : "cancelled",
+            "segment" : 1.5,
+            "offset" : { "x" : -20 }
+          }, "color" : "red" }
+      ]
+    }, {
+      "id" : "f3",
+      "type" : "Script",
+      "name" : "Hand over to back office",
+      "config" : {
+        "output" : {
+          "code" : [
+            "// The order number goes into the case name, so the case is recognisable in the process monitor",
+            "// and in the task list of the back office - \"Dealer order\" alone tells them nothing.",
+            "ivy.case.name = ivy.cms.co(\"/DealerPortal/Order/CaseName\") + \" \" + in.order.orderNumber;",
+            "ivy.log.info(\"Dealer order \" + in.order.orderNumber + \" handed over to the back office\");"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 672, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "UserTask",
+      "name" : "Confirm order",
+      "config" : {
+        "dialog" : "kitamura.dealer.OrderReview:start(kitamura.dealer.Order)",
+        "call" : {
+          "map" : {
+            "param.order" : "in.order"
+          }
+        },
+        "task" : {
+          "name" : "<%=ivy.cms.co(\"/DealerPortal/Order/Review/TaskName\")%> <%=in.order.orderNumber%>",
+          "description" : "<%=ivy.cms.co(\"/DealerPortal/Order/Review/TaskDescription\")%>",
+          "category" : "DealerPortal",
+          "responsible" : {
+            "roles" : [
+              "BackOffice"
+            ]
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.order" : "result.order"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 864, "y" : 64 },
+        "size" : { "width" : 128 }
+      },
+      "connect" : [
+        { "id" : "f12", "to" : "f5" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "TaskEnd",
+      "name" : "order confirmed",
+      "visual" : {
+        "at" : { "x" : 1088, "y" : 64 },
+        "color" : "green"
+      }
+    }, {
+      "id" : "f6",
+      "type" : "TaskEnd",
+      "name" : "order cancelled",
+      "visual" : {
+        "at" : { "x" : 672, "y" : 192 },
+        "color" : "red"
+      }
+    } ],
+  "layout" : {
+    "colors" : {
+      "red" : "#dd6e6e",
+      "green" : "#afff7a"
+    }
+  }
+}
