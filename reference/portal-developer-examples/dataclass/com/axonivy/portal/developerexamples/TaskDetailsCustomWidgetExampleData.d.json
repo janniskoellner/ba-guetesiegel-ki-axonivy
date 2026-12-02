@@ -1,0 +1,22 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "TaskDetailsCustomWidgetExampleData",
+  "namespace" : "com.axonivy.portal.developerexamples",
+  "fields" : [ {
+    "name" : "invoice",
+    "type" : "com.axonivy.portal.developerexamples.Invoice",
+    "modifiers" : [ ]
+  }, {
+    "name" : "invoiceId",
+    "modifiers" : [ ]
+  }, {
+    "name" : "invoiceDescription",
+    "modifiers" : [ ]
+  }, {
+    "name" : "taskId",
+    "modifiers" : [ ]
+  }, {
+    "name" : "taskCategory",
+    "modifiers" : [ ]
+  } ]
+}

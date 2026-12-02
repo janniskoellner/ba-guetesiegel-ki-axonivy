@@ -1,0 +1,16 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Interview",
+  "namespace" : "workflow.businesscasedata",
+  "isBusinessCaseData" : true,
+  "fields" : [ {
+    "name" : "firstName"
+  }, {
+    "name" : "lastName"
+  }, {
+    "name" : "date",
+    "type" : "Date"
+  }, {
+    "name" : "conversation"
+  } ]
+}

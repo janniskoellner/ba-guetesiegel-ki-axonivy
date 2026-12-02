@@ -1,0 +1,51 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "define_WFData",
+  "namespace" : "workflow.agileBPM.define_WF",
+  "fields" : [ {
+    "name" : "definedTasks",
+    "type" : "List<workflow.agileBPM.TaskDef>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "caseInfo",
+    "type" : "workflow.agileBPM.CaseDef",
+    "modifiers" : [ ]
+  }, {
+    "name" : "newTask",
+    "type" : "workflow.agileBPM.TaskDef",
+    "modifiers" : [ ]
+  }, {
+    "name" : "wfusers",
+    "type" : "List<String>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "started",
+    "type" : "DateTime",
+    "modifiers" : [ ]
+  }, {
+    "name" : "additionalTasks",
+    "type" : "List<workflow.agileBPM.TaskDef>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "errormsg",
+    "modifiers" : [ ]
+  }, {
+    "name" : "user",
+    "modifiers" : [ ]
+  }, {
+    "name" : "editTask",
+    "type" : "workflow.agileBPM.TaskDef",
+    "modifiers" : [ ]
+  }, {
+    "name" : "userList",
+    "type" : "List<ch.ivyteam.ivy.security.IUser>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "userSelection",
+    "type" : "List<ch.ivyteam.ivy.security.IUser>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "taskDescription",
+    "modifiers" : [ ]
+  } ]
+}

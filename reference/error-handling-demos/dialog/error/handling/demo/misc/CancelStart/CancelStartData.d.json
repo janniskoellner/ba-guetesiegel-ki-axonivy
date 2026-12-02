@@ -1,0 +1,9 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "CancelStartData",
+  "namespace" : "error.handling.demo.misc.CancelStart",
+  "fields" : [ {
+    "name" : "email",
+    "modifiers" : [ ]
+  } ]
+}

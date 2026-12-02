@@ -1,0 +1,10 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "CreateNewEmployeeData",
+  "namespace" : "workflow.trigger.CreateNewEmployee",
+  "fields" : [ {
+    "name" : "newEmployeeData",
+    "type" : "workflow.trigger.NewEmployeeData",
+    "modifiers" : [ ]
+  } ]
+}

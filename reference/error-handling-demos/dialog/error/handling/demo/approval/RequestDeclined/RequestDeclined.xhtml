@@ -1,0 +1,39 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:ic="http://ivyteam.ch/jsf/component"
+  xmlns:p="primefaces"
+  xmlns:pe="primefaces.extensions">
+<h:body>
+  <ui:composition template="/layouts/frame.xhtml">
+    <ui:define name="title">RequestDeclined</ui:define>
+    <ui:define name="content">
+      <h3>Your request was declined!&#160;</h3>
+
+      <h:form id="form">
+
+        <h:panelGrid columns="2">
+          <p:outputLabel value="Description" />
+          <h:outputText id="requestDescription"
+            value="#{data.approval.description}" />
+
+          <p:outputLabel value="Cost in CHF" />
+          <h:outputText id="cost" value="#{data.approval.cost} CHF" />
+
+          <p:outputLabel value="Reason for decline&#160;" />
+          <h:outputText id="declineReason"
+            value="#{data.approval.declineReason}" />
+
+          <br />
+          <p:commandButton actionListener="#{logic.close}"
+            value="Proceed" update="form" icon="ti ti-check" />
+
+        </h:panelGrid>
+      </h:form>
+
+    </ui:define>
+  </ui:composition>
+</h:body>
+
+</html>

@@ -1,0 +1,22 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Investment",
+  "namespace" : "com.axonivy.portal.developerexamples",
+  "fields" : [ {
+    "name" : "id"
+  }, {
+    "name" : "company",
+    "type" : "com.axonivy.portal.developerexamples.Company"
+  }, {
+    "name" : "investedMoney"
+  }, {
+    "name" : "note"
+  }, {
+    "name" : "startDate",
+    "type" : "java.util.Date"
+  }, {
+    "name" : "profit"
+  }, {
+    "name" : "profitPercentage"
+  } ]
+}

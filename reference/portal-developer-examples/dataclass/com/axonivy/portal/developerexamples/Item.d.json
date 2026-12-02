@@ -1,0 +1,13 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Item",
+  "namespace" : "com.axonivy.portal.developerexamples",
+  "fields" : [ {
+    "name" : "id"
+  }, {
+    "name" : "name"
+  }, {
+    "name" : "quantity",
+    "type" : "Integer"
+  } ]
+}

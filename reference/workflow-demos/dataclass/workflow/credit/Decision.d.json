@@ -1,0 +1,23 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Decision",
+  "namespace" : "workflow.credit",
+  "fields" : [ {
+    "name" : "granted",
+    "type" : "Boolean"
+  }, {
+    "name" : "rejectReason"
+  }, {
+    "name" : "needsLevel1Approval",
+    "type" : "Boolean"
+  }, {
+    "name" : "needsLevel2Approval",
+    "type" : "Boolean"
+  }, {
+    "name" : "level1Approved",
+    "type" : "Boolean"
+  }, {
+    "name" : "level2Approved",
+    "type" : "Boolean"
+  } ]
+}

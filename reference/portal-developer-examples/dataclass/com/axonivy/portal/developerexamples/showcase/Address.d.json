@@ -1,0 +1,10 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Address",
+  "namespace" : "com.axonivy.portal.developerexamples.showcase",
+  "fields" : [ {
+    "name" : "street"
+  }, {
+    "name" : "country"
+  } ]
+}

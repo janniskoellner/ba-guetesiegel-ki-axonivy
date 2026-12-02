@@ -1,0 +1,10 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "HouseKeeperData",
+  "namespace" : "Maintenance",
+  "fields" : [ {
+    "name" : "count",
+    "type" : "Long",
+    "modifiers" : [ ]
+  } ]
+}

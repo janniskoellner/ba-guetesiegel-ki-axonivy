@@ -1,0 +1,14 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "BookPaymentData",
+  "namespace" : "workflow.order.BookPayment",
+  "fields" : [ {
+    "name" : "customer",
+    "type" : "workflow.order.Person",
+    "modifiers" : [ ]
+  }, {
+    "name" : "order",
+    "type" : "workflow.order.Order",
+    "modifiers" : [ ]
+  } ]
+}

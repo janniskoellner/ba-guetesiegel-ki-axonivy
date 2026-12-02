@@ -1,0 +1,39 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Data",
+  "namespace" : "com.axonivy.portal.developerexamples",
+  "fields" : [ {
+    "name" : "employeeInfo",
+    "type" : "com.axonivy.portal.developerexamples.Employee"
+  }, {
+    "name" : "caseNumber",
+    "type" : "Integer",
+    "modifiers" : [ ]
+  }, {
+    "name" : "count",
+    "type" : "Integer",
+    "modifiers" : [ ]
+  }, {
+    "name" : "category",
+    "modifiers" : [ ]
+  }, {
+    "name" : "eventId",
+    "modifiers" : [ ]
+  }, {
+    "name" : "exampleIFrameData",
+    "type" : "com.axonivy.portal.developerexamples.ExampleIFrameData",
+    "modifiers" : [ ]
+  }, {
+    "name" : "startFrom",
+    "modifiers" : [ ]
+  }, {
+    "name" : "startTo",
+    "modifiers" : [ ]
+  }, {
+    "name" : "caseId",
+    "modifiers" : [ ]
+  }, {
+    "name" : "taskId",
+    "modifiers" : [ ]
+  } ]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "OrderShippedData",
+  "namespace" : "error.handling.demo.OrderShipped",
+  "fields" : [ {
+    "name" : "order",
+    "type" : "error.handling.demo.Order",
+    "modifiers" : [ ]
+  } ]
+}

@@ -1,0 +1,256 @@
+Categories:
+  agile:
+    cssIcon: ti ti-list-check
+    name: 1. Agile BPM
+    tooltip: Agile Business Process Management
+  business:
+    data:
+      case:
+        cssIcon: ti ti-device-desktop-search
+        name: 6 Business Case Data
+        tooltip: Stores business data associated with case
+      cssIcon: ti ti-device-desktop-search
+      name: 5. Business Data
+      tooltip: Store business data and query them
+  expiry:
+    cssIcon: ti ti-bell-plus
+    name: 7. Expiry
+    tooltip: How to handle deadllines
+  human:
+    cssIcon: ti ti-users
+    name: 2. Human Tasks
+    tooltip: How to integrate humans into workflows
+  notification:
+    cssIcon: ti ti-message-circle-2
+    name: 8. Notification
+  signal:
+    cssIcon: ti ti-building-broadcast-tower
+    name: 3. Signals
+    tooltip: Sends and receives signals to control the process
+  trigger:
+    cssIcon: ti ti-player-play
+    name: 4. Triggers
+    tooltip: |
+      Trigger other processes
+Dialogs:
+  agileBPM:
+    define_WF:
+      AddTask: Add a task to the sequence
+      AdhocWorkflowTasks: Workflow Tasks
+      Case: Case
+      CommaSeparatedListOfUsers: 'Comma separated list of users:'
+      Creator: CREATOR
+      DeleteStep: Delete this Step
+      Details: Details
+      ForwardTo: 'Forward to: '
+      Ok: OK
+      PatternAdHoc: Ad-hoc
+      PatternApproval: Approval
+      PatternQA: Question-Answer
+      PatternTodo: ToDo
+      ResponsableUsers: Responsable Users
+      SequenceOfTasks: Following Tasks
+      ShowDetails: Show details to the patterns
+      StartWF: Start Workflow
+      TaskActor: TaskActor
+      TaskDescription: Task Description
+      TaskSubject: Task Name
+      WFAttachment: Attachment
+      WFCategory: Category
+      WFDescription: Description
+      WFPattern: Pattern
+      WFSubject: Subject
+      WFUser: WF User
+      Workflow: Workflow
+      YourComment: Your comment
+    task_Form:
+      AddAdHocTask: Add ad-hoc task
+      Append: Append
+      AppendATaskAfter: Add a task into the sequence following my task.
+      AssignTo: Assign to
+      Attachment: Attachment
+      Case: Case
+      ConfirmTodo: Confirm the Todo
+      Deadline: Deadline
+      Decision: Decision
+      Decline: Decline
+      DeclineTodo: Decline the task
+      Description: Description
+      Done: Done
+      Finish: Finish
+      FollowUpQuestion: Follow-up question
+      InsertATaskBefore: Insert a task before my task.  My task will be postboned.
+      MyAnswer: My answer
+      MyTaskIsDoneAnd: My task is done and the new task is appended
+      NoNOK: No, not ok
+      Remarks: Remarks
+      Send: Send
+      Task: Task
+      Workflow: Workflow
+      YesOK: Yes, its ok
+      YourComment: Your comment
+      YourDecision: Your decision
+  general:
+    locale: de_CH
+    name: Name
+    proceed: Proceed
+  procurementRequest:
+    AcceptTitle: Accept Procurement Request
+    accept: Accept
+    acceptDescription: 'The following procurement request needs to be answered:'
+    acceptedBy: Accepted by
+    amount: Amount
+    currencySymbol: $
+    decline: Decline
+    declinedBy: Declined by
+    description: Description
+    enterDescription: Please enter your request data.
+    enterTitle: Enter Procurement Request
+    forTotal: for a total of
+    notes: Notes
+    piecesOf: pieces of
+    pricePerUnit: Price per Unit
+    requestedBy: Requested by
+    totalPrice: Total
+    verified: Verify
+    verifiedBy: Verified by
+    verify: Verify
+    verifyDescription: 'The following procurement request needs to be verified:'
+    verifyTitle: Verify Procurement Request
+  signal:
+    CreateUserDescription: Please insert the new employees data.
+    CreateUserTitle: New Employee
+    Finish: Finish
+    QuitSignalSent: Employee successfully quit.
+    QuitUserDescription: Please insert the User Key of the leaving employee.
+    QuitUserTitle: Quit Employee
+    city: City
+    createProcesses: Create Processes
+    name: Name
+    reason: Reason
+    street: Street
+    userKey: User Key
+  trigger:
+    dateOfBirth: Date Of Birth
+    email: E-Mail
+    employee: Employee
+    isNotAValidEmailAddress: 'E-mail: Not valid.'
+    newEmployeeTitle: New Employee
+    parkingLotNeeded: Parking Lot needed
+    parkingLotNr: Parking Lot Nr.
+    selectParkingLot: Select parking lot
+Emails:
+  accepted: accepted
+  confirmParkingLot: |
+    <H1>
+    Hello <%=in.name%>
+    </H1>
+    <P>
+    We reserved the parking lot nr. <%=in.selectedParkingLotNr%> for you.
+    </P>
+    <P>
+    Have a nice day.
+    </P>
+  declined: declined
+  parkingLotReservationHeader: Your parking lot has been reserved
+  procurementRequestNotification: |
+    <H1>
+    Hello <%=in.requester.fullName%>
+    </H1>
+    <P>
+    Your request has been <%=(in.accepted ? "accepted" : "declined")%>:
+    </P>
+    <P>
+    <%=in.amount%> pieces of '<%=in.description%>' for a total of <%=in.totalPrice%> <%=ivy.cms.co("/Dialogs/procurementRequest/currencySymbol")%>
+    </P>
+    <P>
+    Kind regards
+    </P>
+  senderMail: noreply@axonivy.com
+  welcomeHeader: Welcome
+  welcomeMail: |
+    <H1>
+    Hello <%=in.name%>
+    </H1>
+    <P>
+    Welcome at our company. It is a great pleasure to have you here!
+    </P>
+    <P>
+    If you have any question, please don't hesitate to contact your teamleader or your HR Manager.
+    </P>
+    <P>
+    Have a nice day!
+    </P>
+  yourRequestHasBeen: Your request has been
+Labels:
+  AdhocWorkflow: Describe your Workflow
+  AppendTask-Explain: The task is added to the sequence after my task.
+  AppendTheTask: Append the task
+  InsertTask-Explain: Insert the task.  My task will be postboned.
+  InsertTheTask: Insert the task
+  TaskUser-Explain: Comma separated list of users
+  title: Self Service Ad-hoc Workflow
+Notification:
+  business:
+    Messages:
+      InvoiceSent: The invoice for order {0} was sent
+      OrderDelivered: Order {0} delivered to customer {1} {2}
+      OrderFinished: The order {0} successfully finished
+    Templates:
+      Order:
+        Labels:
+          Customer: Customer
+          Greeting: Hello
+          Message: Message
+          Title: Order Information
+        web:
+          Subject: |-
+            <%= ivy.html.escape(message) %><br>
+            <%= ivy.cm.co("/Notification/business/Templates/Order/Labels/Customer") %> <i style="color:red;"><%= ivy.html.escape(payload.get("surname")) %> <%= ivy.html.escape(payload.get("name")) %> </i>
+ProcessDescriptions:
+  AdHocDescription: 'Self Service Process: Launch an ad-hoc Workflow based on a predefined flow pattern.'
+  AdHocName: Ad-hoc Process
+  SelfServiceBPM: Self Service BPM
+  SignalQuitUserDescription: This process is part of the signal demo process. It sends a quit signal for a particular user.
+  createUserProcess: Create User Process
+  newEmployee: New Employee
+  parallelTaskExample: Parallel Tasks
+  procurementRequest: Procurement Request
+  procurementRequestParallelDescription: This example shows the usage of a parallel task switch gateway.
+  procurementRequestUserTaskDescription: This example shows the usage of a User Task Activity.
+  quitUserProcess: Employee Quit
+  sequenceTaskExample: Sequence Task example
+  signalCreateUserDescription: This examples illustrates use cases for Signals.
+  signalExample: Signal
+  triggerDescription: This example shows the usage of a trigger step.
+  triggerExample: Trigger
+  userTaskExample: Sequential Tasks
+Stages:
+  approval:
+    name: Approval
+  credit_rating:
+    name: Credit rating
+  identification:
+    name: Identification
+  request_postponed:
+    name: Request postponend
+TaskDescriptions:
+  DeliverKeyCardDesc: Please deliver key card for
+  acceptRequest: Accept Request
+  currencySymbol: $
+  deliverKeyCardFor: Deliver keycard for
+  prepareOfficeKeyDesc: Please prepare the office key for
+  prepareOfficeKeyFor: Prepare Office Key for
+  reserveParkingLotFor: Reserve parking lot for
+  setupWorkstation: Setup Workstation for
+  setupWorkstationDesc: Please set up the workstation for
+  verifyRequest: Verify Request
+Texts:
+  Adhoc-Explain: <b>Enter your comment</b> and press <b>Send</b> to proceed the workflow.
+  AdhocWF-Explain: 'Define and launch a Workflow at your fingertip: Select a flow pattern, add some tasks and start the Workflow.'
+  Approval-Explain: |
+    <b>Enter your decision</b> and press <b>Send</b> to proceed the workflow.
+  QA-Explain: Answer the question and <b>Send</b> your answer back to the caller.
+  QAresponse-Explain: You can <b>Send</b> back a follow-up question or <b>Finish</b> the Workflow.
+  ToDo-Explain: |
+    Confirm that the <b>TODO</b> is <b>Done</b> or decline it.

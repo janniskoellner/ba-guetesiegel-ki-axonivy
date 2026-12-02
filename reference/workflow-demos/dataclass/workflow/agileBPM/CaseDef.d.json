@@ -1,0 +1,15 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "CaseDef",
+  "namespace" : "workflow.agileBPM",
+  "fields" : [ {
+    "name" : "subject"
+  }, {
+    "name" : "description"
+  }, {
+    "name" : "kind"
+  }, {
+    "name" : "attachment",
+    "type" : "File"
+  } ]
+}

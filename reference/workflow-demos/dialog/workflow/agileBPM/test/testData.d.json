@@ -1,0 +1,9 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "testData",
+  "namespace" : "workflow.agileBPM.test",
+  "fields" : [ {
+    "name" : "answer",
+    "modifiers" : [ ]
+  } ]
+}

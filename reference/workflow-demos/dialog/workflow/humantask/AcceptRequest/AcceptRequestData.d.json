@@ -1,0 +1,18 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "AcceptRequestData",
+  "namespace" : "workflow.humantask.AcceptRequest",
+  "fields" : [ {
+    "name" : "ok",
+    "type" : "Boolean",
+    "modifiers" : [ ]
+  }, {
+    "name" : "procurementRequest",
+    "type" : "workflow.humantask.ProcurementRequest",
+    "modifiers" : [ ]
+  }, {
+    "name" : "logEntry",
+    "type" : "workflow.humantask.LogEntry",
+    "modifiers" : [ ]
+  } ]
+}

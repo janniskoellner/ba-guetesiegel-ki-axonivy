@@ -1,0 +1,10 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "RequestApprovedData",
+  "namespace" : "error.handling.demo.approval.RequestApproved",
+  "fields" : [ {
+    "name" : "approval",
+    "type" : "error.handling.demo.Approval",
+    "modifiers" : [ ]
+  } ]
+}

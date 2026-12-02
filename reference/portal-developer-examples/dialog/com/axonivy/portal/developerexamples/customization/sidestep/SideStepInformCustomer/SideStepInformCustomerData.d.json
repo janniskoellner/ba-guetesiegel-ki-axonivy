@@ -1,0 +1,31 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "SideStepInformCustomerData",
+  "namespace" : "com.axonivy.portal.developerexamples.customization.sidestep.SideStepInformCustomer",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "originalTaskUuid",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "caseUuid",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "leaveRequestData",
+    "type" : "com.axonivy.portal.developerexamples.LeaveRequest",
+    "modifiers" : [ ]
+  }, {
+    "name" : "comment",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "informCustomer",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "isParallel",
+    "type" : "Boolean",
+    "modifiers" : [ ]
+  } ]
+}

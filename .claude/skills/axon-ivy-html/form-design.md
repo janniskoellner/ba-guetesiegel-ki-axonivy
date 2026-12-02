@@ -1,0 +1,106 @@
+# Form Design
+
+Design responsive input forms for Axon Ivy HTML Dialog using PrimeFaces and PrimeFlex.
+
+## General UX Principles
+
+- Labels and fields must align vertically across columns
+- Keep spacing consistent between rows
+- Prefer p-fluid for responsive behavior
+- Avoid custom CSS when PrimeFlex utility classes can be used
+
+## Mobile Responsive Rule
+
+On small screens:
+
+- Columns must stack vertically
+- Use PrimeFlex responsive classes
+
+These rules cover the fields **inside** a form. For the two dialog types and which of them owns the
+`<h:form>` / `<p:messages>` / action row, see `dialogs.md`.
+
+## Form Layout Rules
+
+### Grid System
+
+- Use PrimeFlex 3 grid system
+- Ensure labels and inputs are aligned consistently across all rows
+- Maintain a clean, uniform column structure
+
+### Default Layout (2 Columns)
+
+If no layout is specified, assume 2-column layout.
+
+```html
+<h:form id="form" styleClass="grid">
+  <!-- Error messages -->
+  <div class="col-12">
+    <p:messages id="form-messages" showDetail="true" />
+  </div>
+
+  <!-- Left Column -->
+  <div class="col-6 p-fluid grid pr-1">
+    <div class="grid p-fluid field col-12 align-content-center align-items-center">
+      <div class="col-5">Label 1</div>
+      <div class="col-7">Field 1</div>
+    </div>
+  </div>
+
+  <!-- Right Column -->
+  <div class="col-6 p-fluid grid pl-1">
+    <div class="grid p-fluid field col-12 align-content-center align-items-center">
+      <div class="col-5">Label 2</div>
+      <div class="col-7">Field 2</div>
+    </div>
+    <div class="grid p-fluid field col-12 align-content-center align-items-center">
+      <div class="col-5">Label 3</div>
+      <div class="col-7">Field 3</div>
+    </div>
+  </div>
+
+  <!-- Full width field -->
+  <div class="col-12 p-fluid grid">
+    <div class="grid p-fluid field col-12">
+      <div class="col-12 mb-3">Label 4</div>
+      <div class="col-12">Field 4</div>
+    </div>
+  </div>
+
+  <!-- Buttons — see "Standard Button Pattern" below -->
+</h:form>
+```
+
+## Styling Guidelines
+
+### Label
+
+- Add spacing between label and input using: pr-2
+- Make labels visually prominent using: font-semibold
+
+### Input
+
+- If no specific style is requested, inputs must be full width using class `w-full`
+
+### Standard Button Pattern
+
+The canonical action row for every dialog. `dialogs.md` points here, and
+`template/TemplateDialogName/TemplateDialogName.xhtml` uses this block verbatim — change one, change
+both. `close` and `submit` must each have a matching `HtmlDialogEventStart` in
+`<DialogName>Process.p.json` (see `logic-process.md` in the `axon-ivy-process` skill). Only `value` varies per dialog.
+
+```html
+<div class="col-12 mt-3 text-right">
+  <p:commandLink id="cancel"
+                 actionListener="#{logic.close}"
+                 process="@this"
+                 value="Cancel"
+                 styleClass="ui-button-secondary mr-2" />
+
+  <p:commandButton id="proceed"
+                   actionListener="#{logic.submit}"
+                   value="Submit"
+                   update="form"
+                   icon="ti ti-check"
+                   styleClass="ui-button-primary" />
+</div>
+```

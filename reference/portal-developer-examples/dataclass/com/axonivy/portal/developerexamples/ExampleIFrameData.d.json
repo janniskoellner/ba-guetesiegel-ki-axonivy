@@ -1,0 +1,15 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ExampleIFrameData",
+  "namespace" : "com.axonivy.portal.developerexamples",
+  "fields" : [ {
+    "name" : "investment",
+    "type" : "com.axonivy.portal.developerexamples.Investment"
+  }, {
+    "name" : "decision",
+    "type" : "com.axonivy.portal.developerexamples.Decision"
+  }, {
+    "name" : "isReadOnly",
+    "type" : "Boolean"
+  } ]
+}

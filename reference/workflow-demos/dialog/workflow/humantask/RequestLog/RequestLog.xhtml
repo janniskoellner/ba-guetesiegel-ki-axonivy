@@ -1,0 +1,27 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
+  xmlns:cc="jakarta.faces.composite" xmlns:ic="http://ivyteam.ch/jsf/component"
+  xmlns:p="primefaces" xmlns:pe="primefaces.extensions">
+
+<cc:interface componentType="IvyComponent" />
+
+<cc:implementation>
+  <p:dataTable value="#{data.procurementRequest.activityLog}" var="logEntry" sortBy="#{logEntry.timestamp}">
+    <p:column id="timestamp" headerText="Timestamp">
+      <h:outputText value="#{logEntry.timestamp}">
+        <f:convertDateTime pattern="dd.MM.yyyy hh:mm"></f:convertDateTime>
+      </h:outputText>
+    </p:column>
+    <p:column id="activity" headerText="Activity">
+      <h:outputText value="#{logEntry.activity}" />
+    </p:column>
+    <p:column id="user" headerText="User">
+      <h:outputText value="#{logEntry.user.fullName}" />
+    </p:column>
+    <p:column id="role" headerText="Role">
+      <h:outputText value="#{logEntry.user.role}" />
+    </p:column>
+  </p:dataTable>
+</cc:implementation>
+
+</html>

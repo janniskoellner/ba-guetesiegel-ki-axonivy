@@ -1,0 +1,14 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Customer",
+  "namespace" : "com.axonivy.portal.developerexamples",
+  "fields" : [ {
+    "name" : "name"
+  }, {
+    "name" : "id"
+  }, {
+    "name" : "address"
+  }, {
+    "name" : "type"
+  } ]
+}

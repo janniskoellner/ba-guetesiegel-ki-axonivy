@@ -1,0 +1,29 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Employee",
+  "namespace" : "com.axonivy.portal.developerexamples",
+  "entity" : {
+    "tableName" : "Employee"
+  },
+  "fields" : [ {
+    "name" : "id",
+    "type" : "Integer",
+    "comment" : "Identifier",
+    "modifiers" : [ "PERSISTENT", "ID", "GENERATED" ]
+  }, {
+    "name" : "firstName"
+  }, {
+    "name" : "lastName"
+  }, {
+    "name" : "birthDay",
+    "type" : "java.util.Date"
+  }, {
+    "name" : "city"
+  }, {
+    "name" : "country"
+  }, {
+    "name" : "email"
+  }, {
+    "name" : "title"
+  } ]
+}
