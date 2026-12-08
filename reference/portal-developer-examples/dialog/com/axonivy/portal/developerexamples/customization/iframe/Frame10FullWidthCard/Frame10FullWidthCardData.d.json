@@ -1,5 +1,0 @@
-{
-  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
-  "simpleName" : "Frame10FullWidthCardData",
-  "namespace" : "com.axonivy.portal.developerexamples.customization.iframe.Frame10FullWidthCard"
-}

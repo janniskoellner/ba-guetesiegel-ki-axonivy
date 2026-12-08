@@ -1,6 +1,0 @@
-{
-  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
-  "simpleName" : "ProblemExplanationData",
-  "namespace" : "com.axonivy.utils.ai.components.ProblemExplanation",
-  "fields" : [ ]
-}

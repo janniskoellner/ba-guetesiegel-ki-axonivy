@@ -1,9 +1,0 @@
-{
-  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
-  "simpleName" : "QuitUserProcess",
-  "namespace" : "workflow.signal",
-  "fields" : [ {
-    "name" : "quitUserEvent",
-    "type" : "workflow.signal.QuitUserEvent"
-  } ]
-}

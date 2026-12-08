@@ -1,9 +1,0 @@
-{
-  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
-  "simpleName" : "CustomLoadSubMenuItemsData",
-  "namespace" : "com.axonivy.portal.developerexamples",
-  "fields" : [ {
-    "name" : "subMenuItems",
-    "type" : "java.util.List<com.axonivy.portal.components.configuration.CustomSubMenuItem>"
-  } ]
-}
