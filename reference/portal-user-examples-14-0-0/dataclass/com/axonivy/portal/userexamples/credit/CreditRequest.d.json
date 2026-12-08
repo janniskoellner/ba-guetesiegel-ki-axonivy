@@ -1,0 +1,17 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "CreditRequest",
+  "namespace" : "com.axonivy.portal.userexamples.credit",
+  "fields" : [ {
+    "name" : "amount",
+    "type" : "Number"
+  }, {
+    "name" : "reason"
+  }, {
+    "name" : "salary",
+    "type" : "Number"
+  }, {
+    "name" : "amountOfOtherCredits",
+    "type" : "Number"
+  } ]
+}

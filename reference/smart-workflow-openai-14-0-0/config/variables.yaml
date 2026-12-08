@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/variables.json
+Variables:
+    AI:
+        Providers:
+            OpenAI:
+                #[password]
+                APIKey: ${decrypt:ftW+B7y8U/zIlUVzM9+GoSx1HrsIkKYptf59LIHMgClbzmf+4x1Yo+niA5KVjtDtwTe/K/O6pzplpNN2duD9wA==}
+                BaseUrl: https://generativelanguage.googleapis.com/v1beta/openai/
+                # The default model, if not explicitly specified on the calling Agent.
+                #
+                # See dev.langchain4j.model.openai.OpenAiChatModelName for the list of all supported models
+                # [enum: gpt-4o, gpt-4.1, gpt-4.1-mini, gpt-4.1-nano, gpt-5, gemini-2.5-flash]
+                DefaultModel: gemini-3.5-flash-lite
+                # The default embedding model, if not explicitly specified.
+                #
+                # [enum: text-embedding-3-small, text-embedding-3-large, text-embedding-ada-002]
+                DefaultEmbeddingModel: ''

@@ -1,0 +1,152 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FA389A98F38404",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "AcountsPayable.GetHRInfoData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "get UserDTO by username",
+      "config" : {
+        "signature" : "getByUsername",
+        "input" : {
+          "params" : [
+            { "name" : "userName", "type" : "String", "desc" : "Axon Ivy username" }
+          ],
+          "map" : {
+            "out.user.name" : "param.userName"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "userDTO", "type" : "com.axonivy.portal.components.dto.UserDTO", "desc" : "" }
+          ],
+          "map" : {
+            "result.userDTO" : "in.user"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 184, "y" : 104 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 536, "y" : 104 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "Script",
+      "name" : "Find user by username",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.axonivy.portal.components.dto.UserDTO;",
+            "",
+            "//E.g. search for Email address and assign Email to attribute",
+            "in.user.email=ivy.security.users().find(in.user.name).eMailAddress;",
+            "",
+            "//E.g. search for another property (LDAP, ENTRA ID - properties imported are configured on engine)",
+            "//in.user.email=ivy.security.users().find(in.user.name).getProperty(\"tel\");",
+            "",
+            "//Hint: Data type DTOuser is from the portal team - they also offer a method  to create such a user ",
+            "//based on an Axon Ivy Iuser object. Remember: Iuser objects can't be persisted - therefore UserDTO  was introduced",
+            " UserDTO founuser= new UserDTO(ivy.security.users().find(in.user.name));",
+            " in.user=founuser;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 360, "y" : 104 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "RequestStart",
+      "name" : "start",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 168, "y" : 312 }
+      },
+      "connect" : [
+        { "id" : "f7", "to" : "f6" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "SubProcessCall",
+      "name" : "Call GetHRInfo (Roger)",
+      "config" : {
+        "processCall" : "GetHRInfo:getByUsername(String)",
+        "call" : {
+          "map" : {
+            "param.userName" : "\"roger\""
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.user" : "result.userDTO"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 360, "y" : 312 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f10" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 696, "y" : 312 }
+      }
+    }, {
+      "id" : "f10",
+      "type" : "Script",
+      "name" : "Output to log",
+      "config" : {
+        "output" : {
+          "code" : "ivy.log.info(\"User found: name: {0}, displayName {1}, email {2}\",in.user.name,in.user.displayName,in.user.email);"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 528, "y" : 312 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f8", "color" : "default" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "ProcessAnnotation",
+      "name" : [
+        "Make sure that the user",
+        "exists!"
+      ],
+      "visual" : {
+        "at" : { "x" : 360, "y" : 464 }
+      },
+      "connect" : [
+        { "id" : "f13", "to" : "f6" }
+      ]
+    } ],
+  "layout" : {
+    "lanes" : [ {
+        "offset" : 24,
+        "size" : 192
+      }, {
+        "name" : "Internal testprocess",
+        "size" : 192
+      } ]
+  }
+}

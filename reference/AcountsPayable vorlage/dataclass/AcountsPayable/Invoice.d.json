@@ -1,0 +1,62 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Invoice",
+  "namespace" : "AcountsPayable",
+  "fields" : [ {
+    "name" : "invoiceDate",
+    "type" : "Date"
+  }, {
+    "name" : "receiptDate",
+    "type" : "Date"
+  }, {
+    "name" : "cashDiscountDays",
+    "type" : "Number",
+    "comment" : "Skonto Tage"
+  }, {
+    "name" : "dueDate",
+    "type" : "Date"
+  }, {
+    "name" : "paymentTermDays",
+    "type" : "Number",
+    "comment" : "Fällig Tage"
+  }, {
+    "name" : "netAmount",
+    "type" : "java.math.BigDecimal",
+    "comment" : "Before tax"
+  }, {
+    "name" : "grossAmount",
+    "type" : "java.math.BigDecimal",
+    "comment" : "Inclusing tax"
+  }, {
+    "name" : "cashDiscountPercent",
+    "type" : "java.math.BigDecimal"
+  }, {
+    "name" : "cashDiscountAmount",
+    "type" : "java.math.BigDecimal"
+  }, {
+    "name" : "currency"
+  }, {
+    "name" : "documentType"
+  }, {
+    "name" : "documentNumber"
+  }, {
+    "name" : "barcode"
+  }, {
+    "name" : "discountDueDate",
+    "type" : "Date"
+  }, {
+    "name" : "vatRate",
+    "type" : "java.math.BigDecimal",
+    "comment" : "MwST %"
+  }, {
+    "name" : "invoicePositions",
+    "type" : "List<AcountsPayable.InvoicePosition>"
+  }, {
+    "name" : "creditor",
+    "type" : "AcountsPayable.creditors"
+  }, {
+    "name" : "sumGrossInvoicePositions",
+    "type" : "java.math.BigDecimal",
+    "comment" : "To sum up the positions"
+  } ]
+}

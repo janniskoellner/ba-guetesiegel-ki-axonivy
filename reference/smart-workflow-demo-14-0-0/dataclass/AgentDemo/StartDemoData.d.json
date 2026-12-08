@@ -1,0 +1,9 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "StartDemoData",
+  "namespace" : "AgentDemo",
+  "fields" : [ {
+    "name" : "query",
+    "modifiers" : [ ]
+  } ]
+}

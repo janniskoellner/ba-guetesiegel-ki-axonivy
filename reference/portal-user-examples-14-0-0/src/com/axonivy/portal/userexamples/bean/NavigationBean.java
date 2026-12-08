@@ -1,0 +1,24 @@
+package com.axonivy.portal.userexamples.bean;
+
+import java.io.IOException;
+import java.io.Serializable;
+import java.util.Objects;
+
+import jakarta.inject.Named;
+import jakarta.faces.view.ViewScoped;
+import jakarta.faces.context.FacesContext;
+
+import com.axonivy.portal.userexamples.dto.UserProcess;
+
+@Named
+@ViewScoped
+public class NavigationBean implements Serializable {
+
+  private static final long serialVersionUID = -4420507462322859147L;
+
+  public void startProcess(UserProcess userProcess) throws IOException {
+    Objects.requireNonNull(userProcess, "User process must not be null");
+    String link = userProcess.getLink();
+    FacesContext.getCurrentInstance().getExternalContext().redirect(link);
+  }
+}

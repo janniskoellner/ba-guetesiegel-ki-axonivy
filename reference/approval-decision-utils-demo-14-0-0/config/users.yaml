@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/users.json
+Users:
+  - Name: user1
+    Password: '123456'
+    Roles:
+      - AlleProzesse

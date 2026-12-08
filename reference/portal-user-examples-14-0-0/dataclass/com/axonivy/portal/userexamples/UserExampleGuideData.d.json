@@ -1,0 +1,37 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "UserExampleGuideData",
+  "namespace" : "com.axonivy.portal.userexamples",
+  "fields" : [ {
+    "name" : "state",
+    "type" : "com.axonivy.portal.userexamples.enums.RequestState",
+    "modifiers" : [ ]
+  }, {
+    "name" : "process",
+    "type" : "com.axonivy.portal.userexamples.dto.UserProcess",
+    "modifiers" : [ ]
+  }, {
+    "name" : "caseMapDetail",
+    "type" : "com.axonivy.portal.userexamples.dto.CaseMapDetail",
+    "modifiers" : [ ]
+  }, {
+    "name" : "stageIndex",
+    "type" : "Integer",
+    "modifiers" : [ ]
+  }, {
+    "name" : "noteDE",
+    "modifiers" : [ ]
+  }, {
+    "name" : "noteEN",
+    "modifiers" : [ ]
+  }, {
+    "name" : "noteJP",
+    "modifiers" : [ ]
+  }, {
+    "name" : "noteFR",
+    "modifiers" : [ ]
+  }, {
+    "name" : "noteES",
+    "modifiers" : [ ]
+  } ]
+}

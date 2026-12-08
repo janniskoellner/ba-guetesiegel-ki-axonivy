@@ -1,0 +1,64 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FD298239472FCE",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "AcountsPayable.APCaseDetails.APCaseDetailsData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(CaseDetailData)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            { "name" : "caseDetail", "type" : "AcountsPayable.CaseDetailData", "desc" : "" }
+          ],
+          "map" : {
+            "out.caseDetail" : "param.caseDetail"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "caseDetail", "type" : "AcountsPayable.CaseDetailData", "desc" : "" }
+          ],
+          "map" : {
+            "result.caseDetail" : "in.caseDetail"
+          }
+        },
+        "guid" : "19FD298239E5F46A"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "19FD29823A763039"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f5", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 }
+      }
+    } ]
+}

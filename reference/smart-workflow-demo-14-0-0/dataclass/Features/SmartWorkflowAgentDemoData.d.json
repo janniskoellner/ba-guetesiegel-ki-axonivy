@@ -1,0 +1,14 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "SmartWorkflowAgentDemoData",
+  "namespace" : "Features",
+  "fields" : [ {
+    "name" : "invoice",
+    "type" : "com.axonivy.utils.ai.Invoice"
+  }, {
+    "name" : "query"
+  }, {
+    "name" : "resultObject",
+    "type" : "Object"
+  } ]
+}

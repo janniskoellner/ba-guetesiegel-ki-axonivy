@@ -1,0 +1,35 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "BusinessDataDossierBrowserData",
+  "namespace" : "workflow.businessdata.BusinessDataDossierBrowser",
+  "fields" : [ {
+    "name" : "dossiers",
+    "type" : "java.util.List<workflow.businessdata.Dossier>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "searchText",
+    "modifiers" : [ ]
+  }, {
+    "name" : "searchFromDate",
+    "type" : "Date",
+    "modifiers" : [ ]
+  }, {
+    "name" : "searchToDate",
+    "type" : "Date",
+    "modifiers" : [ ]
+  }, {
+    "name" : "searchType",
+    "modifiers" : [ ]
+  }, {
+    "name" : "lastEditedId",
+    "modifiers" : [ ]
+  }, {
+    "name" : "searchResult",
+    "type" : "ch.ivyteam.ivy.business.data.store.search.Result",
+    "modifiers" : [ ]
+  }, {
+    "name" : "limit",
+    "type" : "Number",
+    "modifiers" : [ ]
+  } ]
+}

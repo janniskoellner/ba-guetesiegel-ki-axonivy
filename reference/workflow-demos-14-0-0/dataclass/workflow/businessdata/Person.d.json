@@ -1,0 +1,16 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Person",
+  "namespace" : "workflow.businessdata",
+  "fields" : [ {
+    "name" : "address",
+    "type" : "workflow.businessdata.Address"
+  }, {
+    "name" : "lastName"
+  }, {
+    "name" : "firstName"
+  }, {
+    "name" : "birthDate",
+    "type" : "Date"
+  } ]
+}

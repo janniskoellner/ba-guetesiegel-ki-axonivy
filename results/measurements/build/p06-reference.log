@@ -1,0 +1,68 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------< com.axonivy.utils.ai:smart-workflow-supplier-demo >----------
+[INFO] Building smart-workflow-supplier-demo 14.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ iar ]---------------------------------
+[INFO] 
+[INFO] --- ivy:14.0.1:validate (default-validate) @ smart-workflow-supplier-demo ---
+[INFO] 
+[INFO] --- ivy:14.0.1:ivy-add-generated-source-roots (default-ivy-add-generated-source-roots) @ smart-workflow-supplier-demo ---
+[INFO] 
+[INFO] --- ivy:14.0.1:generate-data-class-sources (default-generate-data-class-sources) @ smart-workflow-supplier-demo ---
+[INFO] Generating Ivy data class sources...
+[INFO] 
+[INFO] --- ivy:14.0.1:generate-dialog-form-sources (default-generate-dialog-form-sources) @ smart-workflow-supplier-demo ---
+[INFO] Generating Ivy dialog form sources...
+[INFO] 
+[INFO] --- ivy:14.0.1:generate-web-service-sources (default-generate-web-service-sources) @ smart-workflow-supplier-demo ---
+[INFO] Generating Ivy web service process sources...
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-source (add-source) @ smart-workflow-supplier-demo ---
+[INFO] Source directory: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.4wmewuAZAs/build/src added.
+[INFO] Source directory: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.4wmewuAZAs/build/target/generated-sources/ivy-dataclass added.
+[INFO] Source directory: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.4wmewuAZAs/build/target/generated-sources/ivy-wsprocess added.
+[INFO] 
+[INFO] --- ivy:14.0.1:ivy-add-generated-resource-roots (default-ivy-add-generated-resource-roots) @ smart-workflow-supplier-demo ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ smart-workflow-supplier-demo ---
+[INFO] Copying 0 resource from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ smart-workflow-supplier-demo ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling with eclipse [debug deprecation release 25] to target/classes
+[INFO] 
+[INFO] --- jandex:3.6.0:jandex (make-index) @ smart-workflow-supplier-demo ---
+[INFO] Saving Jandex index: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.4wmewuAZAs/build/target/classes/META-INF/jandex.idx
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-test-source (add-test-source) @ smart-workflow-supplier-demo ---
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ smart-workflow-supplier-demo ---
+[INFO] skip non existing resourceDirectory /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.4wmewuAZAs/build/src_test
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ smart-workflow-supplier-demo ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- ivy:14.0.1:validateProject (default-validateProject) @ smart-workflow-supplier-demo ---
+[ERROR] Project is outdated (version: 140100). Convert it to the current version (140023).
+[INFO] 
+[INFO] --- ivy:14.0.1:ivy-test-vm-runtime (default-ivy-test-vm-runtime) @ smart-workflow-supplier-demo ---
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ smart-workflow-supplier-demo ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- ivy:14.0.1:maven-dependency (default-maven-dependency) @ smart-workflow-supplier-demo ---
+[INFO] Copy maven dependencies...
+[INFO] No maven dependencies were found.
+[INFO] 
+[INFO] --- ivy:14.0.1:pack-iar (default-pack-iar) @ smart-workflow-supplier-demo ---
+[INFO] Building zip: /private/var/folders/r1/cj3vyc352b19ps7k8rz624cw0000gn/T/tmp.4wmewuAZAs/build/target/smart-workflow-supplier-demo-14.0.0.iar
+[INFO] Attached com.axonivy.utils.ai:smart-workflow-supplier-demo:iar:14.0.0.
+[INFO] 
+[INFO] --- ivy:14.0.1:pack-app (default-pack-app) @ smart-workflow-supplier-demo ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.863 s
+[INFO] Finished at: 2026-12-02T14:17:30+01:00
+[INFO] ------------------------------------------------------------------------

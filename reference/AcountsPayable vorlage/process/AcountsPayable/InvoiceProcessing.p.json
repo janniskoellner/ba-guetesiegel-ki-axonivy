@@ -1,0 +1,671 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19F461848ADCAF77",
+  "config" : {
+    "data" : "AcountsPayable.InvoiceProcessingData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start",
+      "config" : {
+        "signature" : "start",
+        "request" : {
+          "name" : "Accounts payable",
+          "category" : "AP",
+          "customFields" : [
+            { "name" : "processImage", "value" : "<%=ivy.cms.cr(\"/images/APprocessstart\")%>" }
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f47" }
+      ]
+    }, {
+      "id" : "f3",
+      "type" : "UserTask",
+      "name" : "capture",
+      "config" : {
+        "dialog" : "AcountsPayable.APGui:start(AcountsPayable.InvoiceProcessingData)",
+        "call" : {
+          "map" : {
+            "param.invoiceProcessing" : "in",
+            "param.invoiceProcessing.currentStep" : "\"capture\""
+          }
+        },
+        "task" : {
+          "name" : "Capture document",
+          "description" : "Please capture document",
+          "category" : "AP",
+          "responsible" : {
+            "roles" : [
+              "CREATOR"
+            ]
+          },
+          "skipTasklist" : true
+        },
+        "output" : {
+          "map" : {
+            "out" : "result.invoiceProcessing"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 384, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f11", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "UserTask",
+      "name" : "verification",
+      "config" : {
+        "dialog" : "AcountsPayable.APGui:start(AcountsPayable.InvoiceProcessingData)",
+        "call" : {
+          "map" : {
+            "param.invoiceProcessing" : "in",
+            "param.invoiceProcessing.currentStep" : "\"verification\""
+          }
+        },
+        "task" : {
+          "name" : "Verify document",
+          "description" : "Creditor: <%=in.invoice.creditor.company%>",
+          "category" : "AP",
+          "responsible" : {
+            "type" : "USER_FROM_ATTRIBUTE",
+            "script" : "in.activity.nextUserDTO.name"
+          }
+        },
+        "case" : {
+          "customFields" : [
+            { "name" : "MyCreditorCompany", "type" : "STRING", "value" : "in.invoice.creditor.company" },
+            { "name" : "MyInvoiceDiscountDueDate", "type" : "TIMESTAMP", "value" : "in.invoice.discountDueDate.toDateTime()" },
+            { "name" : "MyInvoiceGrossAmount", "type" : "NUMBER", "value" : "in.invoice.grossAmount" }
+          ]
+        },
+        "output" : {
+          "map" : {
+            "out" : "result.invoiceProcessing"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 512, "y" : 264 }
+      },
+      "connect" : [
+        { "id" : "f6", "to" : "f19", "color" : "default" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "ProcessAnnotation",
+      "name" : "capture, verification, approval, approval_ceo, posting",
+      "visual" : {
+        "at" : { "x" : 1096, "y" : 648 }
+      }
+    }, {
+      "id" : "f10",
+      "type" : "UserTask",
+      "name" : "approval",
+      "config" : {
+        "dialog" : "AcountsPayable.APGui:start(AcountsPayable.InvoiceProcessingData)",
+        "call" : {
+          "map" : {
+            "param.invoiceProcessing" : "in",
+            "param.invoiceProcessing.currentStep" : "\"approve\""
+          }
+        },
+        "task" : {
+          "name" : "Approval",
+          "responsible" : {
+            "type" : "ROLE_FROM_ATTRIBUTE",
+            "script" : "in.approverRole"
+          },
+          "priority" : {
+            "level" : "HIGH"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "result.invoiceProcessing"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 640, "y" : 528 }
+      },
+      "connect" : [
+        { "id" : "f27", "to" : "f29" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "Alternative",
+      "name" : "Decision",
+      "config" : {
+        "conditions" : {
+          "f12" : "in.activity.decision == \"assign\"",
+          "f14" : "in.activity.decision == \"cancel\""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 512, "y" : 112 },
+        "labelOffset" : { "x" : -16, "y" : 32 }
+      },
+      "connect" : [
+        { "id" : "f12", "to" : "f5", "via" : [ { "x" : 512, "y" : 128 } ], "label" : {
+            "name" : "assign",
+            "segment" : 1.5,
+            "offset" : { "x" : 25, "y" : -7 }
+          }, "color" : "default" },
+        { "id" : "f14", "to" : "S1", "label" : {
+            "name" : "cancel",
+            "offset" : { "x" : 1, "y" : 6 }
+          } },
+        { "id" : "f18", "to" : "f17", "via" : [ { "x" : 512, "y" : 56 } ], "label" : {
+            "name" : "delete",
+            "segment" : 1.44,
+            "offset" : { "x" : -157, "y" : -18 }
+          } }
+      ]
+    }, {
+      "id" : "f13",
+      "type" : "EMail",
+      "name" : "Send rejection to vendor",
+      "config" : {
+        "headers" : {
+          "subject" : "We can't accept this invoice",
+          "to" : "<%=in.invoice.creditor.email%>"
+        },
+        "message" : {
+          "body" : [
+            "Dear <%=in.creditorSalutation%> <%=in.invoice.creditor.contactname%>,",
+            "",
+            "we can't accept this invoice.",
+            "",
+            "BR"
+          ]
+        },
+        "attachments" : [
+          "ivy.case.documents().getAll().getFirst()"
+        ]
+      },
+      "visual" : {
+        "at" : { "x" : 968, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f15" }
+      ]
+    }, {
+      "id" : "f15",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 1160, "y" : 112 }
+      }
+    }, {
+      "id" : "f17",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 1160, "y" : 56 }
+      }
+    }, {
+      "id" : "f19",
+      "type" : "Alternative",
+      "name" : "Decision",
+      "config" : {
+        "conditions" : {
+          "f21" : "in.activity.decision == \"back\"",
+          "f31" : "in.activity.decision == \"approve\""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 512, "y" : 352 },
+        "labelOffset" : { "x" : 72, "y" : 8 }
+      },
+      "connect" : [
+        { "id" : "f21", "to" : "f3", "via" : [ { "x" : 384, "y" : 352 } ], "label" : {
+            "name" : "send back",
+            "segment" : 1.5,
+            "offset" : { "x" : 41, "y" : 87 }
+          } },
+        { "id" : "f31", "to" : "f25" }
+      ]
+    }, {
+      "id" : "f25",
+      "type" : "Alternative",
+      "name" : "Gross amount > 10K?",
+      "config" : {
+        "conditions" : {
+          "f26" : "in.invoice.grossAmount> 10000"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 512, "y" : 440 },
+        "labelOffset" : { "x" : -64, "y" : 0 }
+      },
+      "connect" : [
+        { "id" : "f26", "to" : "f54", "label" : {
+            "name" : "yes",
+            "segment" : 1.5,
+            "offset" : { "x" : -33, "y" : -131 }
+          }, "color" : "default" },
+        { "id" : "f28", "to" : "S0", "label" : {
+            "name" : "no",
+            "offset" : { "x" : -15, "y" : -83 }
+          } }
+      ]
+    }, {
+      "id" : "S0",
+      "type" : "ScriptBpmnElement",
+      "name" : "Posting",
+      "elements" : [ {
+          "id" : "S0-g1",
+          "type" : "EmbeddedStart",
+          "name" : "in2",
+          "visual" : {
+            "at" : { "x" : 304, "y" : 64 }
+          },
+          "parentConnector" : "f28",
+          "connect" : [
+            { "id" : "S0-f4", "to" : "S0-f5" }
+          ]
+        }, {
+          "id" : "S0-g2",
+          "type" : "EmbeddedEnd",
+          "name" : "out",
+          "visual" : {
+            "at" : { "x" : 304, "y" : 328 }
+          },
+          "parentConnector" : "f34"
+        }, {
+          "id" : "S0-g3",
+          "type" : "EmbeddedStart",
+          "name" : "in3",
+          "visual" : {
+            "at" : { "x" : 448, "y" : 64 }
+          },
+          "parentConnector" : "f46",
+          "connect" : [
+            { "id" : "S0-f7", "to" : "S0-f5" }
+          ]
+        }, {
+          "id" : "S0-f5",
+          "type" : "Alternative",
+          "visual" : {
+            "at" : { "x" : 304, "y" : 176 }
+          },
+          "connect" : [
+            { "id" : "S0-f6", "to" : "S0-g2", "color" : "default" }
+          ]
+        } ],
+      "visual" : {
+        "at" : { "x" : 512, "y" : 720 }
+      },
+      "connect" : [
+        { "id" : "f34", "to" : "f33" }
+      ]
+    }, {
+      "id" : "f29",
+      "type" : "Alternative",
+      "name" : "Decision",
+      "config" : {
+        "conditions" : {
+          "f46" : "in.activity.decision == \"approve\"",
+          "f32" : ""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 640, "y" : 608 },
+        "labelOffset" : { "x" : -32, "y" : 8 }
+      },
+      "connect" : [
+        { "id" : "f32", "to" : "f5", "via" : [ { "x" : 792, "y" : 608 }, { "x" : 792, "y" : 264 } ], "label" : {
+            "name" : "back",
+            "segment" : 1.5,
+            "offset" : { "x" : -15, "y" : 6 }
+          } },
+        { "id" : "f46", "to" : "S0", "via" : [ { "x" : 640, "y" : 720 } ] }
+      ]
+    }, {
+      "id" : "f33",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 512, "y" : 832 }
+      }
+    }, {
+      "id" : "f35",
+      "type" : "RequestStart",
+      "name" : "start2",
+      "config" : {
+        "signature" : "start2",
+        "request" : {
+          "name" : "Example call up own java class",
+          "isVisibleOnStartList" : false
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 72, "y" : 1088 }
+      },
+      "connect" : [
+        { "id" : "f37", "to" : "f36" }
+      ]
+    }, {
+      "id" : "f36",
+      "type" : "Script",
+      "name" : "Call up  your own Java class",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import MyServiceClass;",
+            "MyServiceClass myService=new MyServiceClass();",
+            "",
+            "myService.addPostfix(\"Hello World\", \"Postfix\");"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 264, "y" : 1088 },
+        "size" : { "width" : 120, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f39", "to" : "f38" }
+      ]
+    }, {
+      "id" : "f38",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 456, "y" : 1088 }
+      }
+    }, {
+      "id" : "f40",
+      "type" : "RequestStart",
+      "name" : "start3",
+      "config" : {
+        "signature" : "start3",
+        "request" : {
+          "name" : "Save Entoty classes (Invoice with positions)",
+          "isVisibleOnStartList" : false
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 72, "y" : 1184 }
+      },
+      "connect" : [
+        { "id" : "f42", "to" : "f41" }
+      ]
+    }, {
+      "id" : "f41",
+      "type" : "Script",
+      "name" : [
+        "Example Entity classes ",
+        "(Create Schema first - Config - persistence)"
+      ],
+      "config" : {
+        "output" : {
+          "code" : [
+            "import EntityExample.PositionEntity;",
+            "import EntityExample.InvoiceEntity;",
+            "",
+            "InvoiceEntity myinvoice;",
+            "PositionEntity myposition;",
+            "",
+            "",
+            "myinvoice.positions.add(myposition);",
+            "myposition.invoice=myinvoice;",
+            "",
+            "myinvoice=ivy.persistence.EntityExample.merge(myinvoice) as InvoiceEntity;",
+            "",
+            "ivy.log.info(\"New ID of Invoice {0}\",myinvoice.id);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 264, "y" : 1184 },
+        "size" : { "width" : 120, "height" : 70 }
+      },
+      "connect" : [
+        { "id" : "f44", "to" : "f43" }
+      ]
+    }, {
+      "id" : "f43",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 456, "y" : 1184 }
+      }
+    }, {
+      "id" : "S1",
+      "type" : "ServiceBpmnElement",
+      "name" : "Get Salutation for creditor",
+      "elements" : [ {
+          "id" : "S1-g0",
+          "type" : "EmbeddedStart",
+          "name" : "in",
+          "visual" : {
+            "at" : { "x" : 64, "y" : 256 }
+          },
+          "parentConnector" : "f14",
+          "connect" : [
+            { "id" : "S1-f2", "to" : "S1-f3" }
+          ]
+        }, {
+          "id" : "S1-g1",
+          "type" : "EmbeddedEnd",
+          "name" : "out",
+          "visual" : {
+            "at" : { "x" : 608, "y" : 256 }
+          },
+          "parentConnector" : "f45"
+        }, {
+          "id" : "S1-f3",
+          "type" : "RestClientCall",
+          "name" : [
+            "Gender",
+            "NoOpenAI"
+          ],
+          "config" : {
+            "target" : {
+              "clientId" : "GenderNoOpenAI",
+              "queryParams" : {
+                "name" : "in.invoice.creditor.contactname"
+              }
+            },
+            "response" : {
+              "entity" : {
+                "type" : "tools.jackson.databind.JsonNode",
+                "code" : [
+                  "if (result.get(\"gender\").asText()== \"male\") {",
+                  "",
+                  "  in.creditorSalutation=\"Mr.\";",
+                  "",
+                  "} else {",
+                  " in.creditorSalutation=\"Mrs.\";",
+                  "}"
+                ]
+              }
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 288, "y" : 256 },
+            "size" : { "width" : 144, "height" : 54 }
+          },
+          "boundaries" : [ {
+              "id" : "S1-f9",
+              "type" : "ErrorBoundaryEvent",
+              "config" : {
+                "output" : {
+                  "code" : "ivy.log.error(\"Problem connecting to Gender Service\", error);"
+                }
+              },
+              "visual" : {
+                "at" : { "x" : 336, "y" : 293 }
+              },
+              "connect" : [
+                { "id" : "S1-f10", "to" : "S1-g1" }
+              ]
+            } ],
+          "connect" : [
+            { "id" : "S1-f4", "to" : "S1-g1", "color" : "default" }
+          ]
+        }, {
+          "id" : "S1-f7",
+          "type" : "RestClientCall",
+          "name" : "GenderOpenAPI",
+          "config" : {
+            "target" : {
+              "clientId" : "GenderOpenAPI",
+              "path" : "/",
+              "queryParams" : {
+                "name" : "in.invoice.creditor.contactname",
+                "country_id" : ""
+              }
+            },
+            "response" : {
+              "entity" : {
+                "type" : "io.genderize.api.client.Gender",
+                "map" : {
+                  "out.creditorSalutation" : "result.gender ==\"male\"? \"Mr\":\"Mrs\""
+                }
+              }
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 288, "y" : 360 }
+          },
+          "connect" : [
+            { "id" : "S1-f8", "to" : "S1-g1", "via" : [ { "x" : 608, "y" : 360 } ], "color" : "default" }
+          ]
+        } ],
+      "visual" : {
+        "at" : { "x" : 808, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f45", "to" : "f13", "color" : "default" }
+      ]
+    }, {
+      "id" : "f47",
+      "type" : "SubProcessCall",
+      "name" : "Set Cae Detail Page",
+      "config" : {
+        "processCall" : "Functional Processes/SetBusinessDetailsPage:call(String)",
+        "call" : {
+          "map" : {
+            "param.linkToBusinessDetailsPage" : "\"CaseDetail/caseDetails.ivp\""
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f48", "to" : "f3", "color" : "default" }
+      ]
+    }, {
+      "id" : "f49",
+      "type" : "RequestStart",
+      "name" : "start22",
+      "config" : {
+        "signature" : "start22",
+        "request" : {
+          "name" : "Example call up own java class",
+          "isVisibleOnStartList" : false
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 72, "y" : 1008 }
+      },
+      "connect" : [
+        { "id" : "f51", "to" : "f50" }
+      ]
+    }, {
+      "id" : "f50",
+      "type" : "Script",
+      "name" : "Script Examples",
+      "config" : {
+        "output" : {
+          "code" : [
+            "ivy.log.info(\"Hello World\");",
+            "ivy.log.error(\"Error Log Level\");",
+            "",
+            "ivy.case.getId();",
+            "ivy.log.info(ivy.case.getId());",
+            "",
+            "ivy.log.info(\"Session full name: \"+ivy.session.getSessionUser().fullName);",
+            "",
+            "in.invoice.documentNumber=\"1234#343\";",
+            "ivy.log.info(in.invoice.documentNumber);",
+            "",
+            "//Calc some percentage",
+            "in.invoice.netAmount=200;",
+            "in.invoice.vatRate=20;",
+            "in.invoice.grossAmount=in.invoice.netAmount*(1+in.invoice.grossAmount/100);",
+            "",
+            "",
+            "",
+            "//Calc dynamic role",
+            "if(in.invoice.grossAmount>15000) ",
+            "{in.approverRole=\"seniorCEO\";",
+            "}",
+            "else {",
+            "  in.approverRole=\"juniorCEO\";",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 264, "y" : 1008 }
+      },
+      "connect" : [
+        { "id" : "f53", "to" : "f52" }
+      ]
+    }, {
+      "id" : "f52",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 456, "y" : 1008 }
+      }
+    }, {
+      "id" : "f54",
+      "type" : "Script",
+      "name" : "calc Approver role",
+      "config" : {
+        "output" : {
+          "code" : [
+            "if(in.invoice.grossAmount>15000) ",
+            "{in.approverRole=\"seniorCEO\";",
+            "}",
+            "else {",
+            "  in.approverRole=\"juniorCEO\";",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 640, "y" : 440 }
+      },
+      "connect" : [
+        { "id" : "f55", "to" : "f10", "color" : "default" }
+      ]
+    } ],
+  "layout" : {
+    "lanes" : [ {
+        "name" : "InvoiceProcessing",
+        "offset" : 16,
+        "size" : 856,
+        "lanes" : [ {
+            "name" : "AP Clerk",
+            "size" : 192
+          }, {
+            "name" : "Requester",
+            "size" : 192
+          }, {
+            "name" : "CEO",
+            "size" : 248
+          }, {
+            "name" : "Automatic",
+            "size" : 224
+          } ]
+      } ]
+  }
+}

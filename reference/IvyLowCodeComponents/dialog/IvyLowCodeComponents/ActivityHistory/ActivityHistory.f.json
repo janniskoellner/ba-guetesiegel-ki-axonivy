@@ -1,0 +1,44 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/form.json",
+  "config" : {
+    "title" : "ActivityHistory",
+    "type" : "COMPONENT"
+  },
+  "components" : [ {
+    "cid" : "datatable1",
+    "type" : "DataTable",
+    "config" : {
+      "components" : [ {
+        "cid" : "datatablecolumn5",
+        "type" : "DataTableColumn",
+        "config" : {
+          "header" : "Comment",
+          "value" : "#{currentRow.comment}"
+        }
+      }, {
+        "cid" : "datatablecolumn6",
+        "type" : "DataTableColumn",
+        "config" : {
+          "header" : "Decision",
+          "value" : "#{currentRow.decision}"
+        }
+      }, {
+        "cid" : "datatablecolumn9",
+        "type" : "DataTableColumn",
+        "config" : {
+          "header" : "User",
+          "value" : "#{currentRow.userDTO.name} #{currentRow.roleDTO.name}"
+        }
+      }, {
+        "cid" : "datatablecolumn10",
+        "type" : "DataTableColumn",
+        "config" : {
+          "header" : "Timestamp",
+          "value" : "#{currentRow.timeStamp}"
+        }
+      } ],
+      "value" : "#{data.activities}",
+      "maxRows" : "10"
+    }
+  } ]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "TranslationAgentData",
+  "namespace" : "Business.ShoppingDemo.Agents",
+  "fields" : [ {
+    "name" : "message"
+  }, {
+    "name" : "result"
+  } ]
+}

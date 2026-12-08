@@ -12,6 +12,15 @@
 | KI-Variante im Repo | `generated/p03-bestellung` (wird beim Vibecoding angelegt) |
 | Engine-Applikationen | `p03-reference` und `p03-generated` (Deploy: `scripts/deploy.sh P03 reference` bzw. `generated`) |
 
+## Bereinigung der Referenz (02.12.2026)
+
+Auf Entscheidung des Verfassers wurden aus `reference/workflow-demos/process/` alle Prozesse gelöscht, die nicht zum Prüfobjekt eines Falls gehören. Sie waren Beispielprozesse des Herstellers und hätten im Portal neben den Prüfprozessen gestanden. Das Projekt wird von P01, P02 und P03 gemeinsam genutzt; behalten wurden die Prozesse aller drei Fälle.
+
+- **Gelöscht:** `AgileBPM/AgileBPM`, `AgileBPM/FlowPatterns`, `BusinessCaseData/Workflow`, `BusinessData/BusinessData`, `BusinessData/ConcurrentModification`, `BusinessData/MigrateData`, `BusinessData/VerificationProcess`, `CaseMap/AbortRequest`, `CaseMap/ApproveLevel1`, `CaseMap/ApproveLevel2`, `CaseMap/CheckCompanyRegister`, `CaseMap/CollectPersonalData`, `CaseMap/ContractCreation`, `CaseMap/ExternalSolvencyService`, `CaseMap/InternalSolvencyCheck`, `CaseMap/ResumeRequest`, `CaseMap/VerifyPersonalData`, `Expiry/Expiry`, `Humantask/ProcurementRequestDynamic`, `Humantask/ProcurementRequestUserTask`, `Maintenance/HouseKeeper`, `Signal/PatternMatching`, `Trigger/NewEmployee`, `Trigger/ParkingLotReservation`, `WorkflowSystemEvent/WorkflowSystemEventListeners`
+- **Nicht verändert:** die Prozesse des Prüfobjekts, alle Dialoge, Datenklassen und Java-Klassen
+- **Wiederherstellbar:** Originalstand im Git-Commit `478ef70`
+- **Folge für die Messung:** keine für das Prüfobjekt; projektweite Kennzahlen (z. B. Anzahl Prozesse) beziehen sich auf den bereinigten Stand
+
 ## Abgrenzung des Prüfobjekts
 
 Das Ivy-Projekt enthält weitere Demos. Bewertet und gemessen wird nur:

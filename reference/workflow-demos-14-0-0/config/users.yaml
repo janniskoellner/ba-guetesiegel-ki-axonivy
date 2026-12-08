@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/users.json
+Users:
+  - Name: ldv
+    Password: ldv
+    FullName: Leonardo Da Vinci
+    Mail: leonarda.davinci@axonivy.com
+    Roles:
+      - AlleProzesse
+      - Employee
+  - Name: hb
+    Password: hb
+    FullName: Hugo Boss
+    Mail: hugo.boss@axonivy.com
+    Roles:
+      - AlleProzesse
+      - Teamleader
+      - HR Manager
+      - Facility Manager
+      - IT Manager
+      - Office Manager
+      - Executive Manager
+      - Processor
+  - Name: wt
+    Password: wt
+    FullName: William Tell
+    Mail: william.tell@axonivy.com
+    Roles:
+      - AlleProzesse
+      - Teamleader
+  - Name: mc
+    Password: mc
+    FullName: Marie Curie
+    Mail: marie.curie@axonivy.com
+    Roles:
+      - AlleProzesse
+      - Facility Manager
+  - Name: md
+    Password: md
+    FullName: Marlene Dietrich
+    Mail: marlene.dietrich@axonivy.com
+    Roles:
+      - AlleProzesse
+      - HR Manager
+  - Name: jb
+    Password: jb
+    FullName: James Bond
+    Mail: james.bond@axonivy.com
+    Roles:
+      - AlleProzesse
+      - Office Manager
+      - Deliverer
+  - Name: hf
+    Password: hf
+    FullName: Henry Ford
+    Mail: henry.ford@axonivy.com
+    Roles:
+      - AlleProzesse
+      - IT Manager
+  - Name: bf
+    Password: bf
+    FullName: Benjamin Franklin
+    Mail: benjamin.franklin@axonivy.com
+    Roles:
+      - AlleProzesse
+      - Executive Manager
+      - Finance
+  - Name: tester
+    Password: tester
+    FullName: Test User
+    Mail: tester@example.com
+    Roles:
+      - AlleProzesse
+      - Employee
+      - Teamleader
+      - Manager
+      - HR Manager
+      - Facility Manager
+      - IT Manager
+      - Office Manager
+      - Executive Manager
+      - Processor
+      - Deliverer
+      - Finance
+      - SupportTeam
+      - TechnicalTeam
+      - PortalSupport
+      - CoreSupport
+      - MarketSupport
+  - Name: studie
+    Password: studie
+    FullName: Studie Teilnehmer
+    Mail: studie@example.com
+    Roles:
+      - Studie
+      # Aufgaben-Rollen fuer die Studien-Prozesse (machen keine weiteren Prozesse sichtbar)
+      - Teamleader
+      - Manager
+      - Executive Manager
+      - IT Manager
+      - Office Manager
+      - Facility Manager
+      - Processor
+      - Deliverer
+      - Finance
+      - PortalSupport
+      - CoreSupport
+      - MarketSupport

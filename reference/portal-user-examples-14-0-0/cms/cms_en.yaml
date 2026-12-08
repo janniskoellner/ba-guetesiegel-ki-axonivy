@@ -1,0 +1,226 @@
+Categories:
+  Procurement:
+    InternalOperation:
+      name: Internal Operation
+CustomFields:
+  Cases:
+    DaysToDecision:
+      Description: Days from request to final decision
+      Label: Days to Decision
+    Decision:
+      Description: Status of decision
+      Label: Decision
+      Values:
+        Approved: Approved
+        Pending: Pending
+        Rejected: Rejected
+    Department:
+      Description: Department
+      Label: Department
+      Values:
+        DepA: Dep A
+        DepB: Dep B
+        DepC: Dep C
+        DepD: Dep D
+    Item:
+      Description: Item
+      Label: Item
+      Values:
+        Keyboard: Keyboard
+        Laptop: Laptop
+        Mobile: Mobile
+        Tablet: Tablet
+    MonthYear:
+      Description: Month of year
+      Label: Month of Year
+    ReworkCauses:
+      Description: Causes for rework loops
+      Label: Rework causes
+      Values:
+        MissingInfo: Missing info
+        NotEligible: Not eligible
+        TooExpensive: Too expensive
+    ReworkNoLoops:
+      Description: Number of process loops
+      Label: Rework loops
+    ReworkOccurred:
+      Description: Indicates if a loop was necessary
+      Label: Rework necessary
+      Values:
+        'No': 'No'
+        'Yes': 'Yes'
+    SpendAmount:
+      Description: Spend amount
+      Label: Spend Amount
+Dialog:
+  Common:
+    approve: Approve
+    finish: Finish
+    reject: Reject
+    submit: Submit
+Enums:
+  LeaveType:
+    ANNUAL_LEAVE: Annual Leave
+    MATERNITY_LEAVE: Maternity Leave
+    SICK_LEAVE: Sick Leave
+Labels:
+  AxonIvyPortal: Axon Ivy Portal
+  BackToCaseMap: Back to case map
+  BackToHomePage: Back To Home Page
+  Cancel: Cancel
+  CaseDetails: Case Details
+  CaseMap:
+    Credit:
+      address: Address
+      amount: Amount (SFr.)
+      amountOfOtherCredits: Amount of other open credits (SFr.)
+      approvalAmount: Amount
+      approvalReason: Reason
+      birthDate: Birthdate
+      collectedReason: Why do you need this credit?
+      country: Country
+      credit: Credit
+      creditRequest: Credit Request
+      date: Date
+      decision: Decision
+      externalCreditComment: External Credit Comment
+      female: Female
+      firstName: First name
+      gender: Gender
+      internalCreditComment: Internal Credit Comment
+      lastName: Last Name
+      male: Male
+      otherCredits: Other Credits
+      person: Person
+      rejectedReason: Reject Reason
+      request: Request
+      salary: Yearly salary
+      submitRequest: Submit Request
+      verifierComment: Verifier Comment
+      verifierSubmit: Verifier Submit
+  Close: Close
+  ConfirmationHeader: Are you sure?
+  Copyright: Copyright Ⓒ Axon Ivy Portal
+  ErrorAjaxMessage: There is a general exception.
+  ErrorXhr: Failed to update website content
+  ForgotPassword: Forgot my password
+  GoToDetail: Go to detail
+  HasPrecondition: This process has precondition
+  LeaveRequest:
+    LeaveSteps:
+      approval: Approval
+      approvalResult: Approval Result
+      creation: Create leave request
+    approvalResultTaskIntro: Below is summary of your leave request and feedback from approver.
+    approvalTaskIntro: 'There is leave request need your approval, detail is below:'
+    approver: Approver
+    approverComment: Approver comment
+    from: From
+    leaveType: Leave type
+    requester: Requester
+    requesterComment: Requester comment
+    submitLeaveRequest: Submit leave request
+    to: To
+  Loading: Loading
+  Login: Login
+  LoginErrorMessage: You are not logged in or your username is not known by this application. Please consult your system administrator.
+  LoginFailed: Login failed
+  LoginLogo: Login logo
+  LoginWith: Log in with
+  More: More
+  MoreInformation: More information
+  NextStage: Next stage
+  Password: Password
+  PasswordRequiredMessage: The password is required
+  PreviousStage: Previous stage
+  RequiredFieldMessage: This field is required
+  Start: Start
+  TheCaseMap: The case map
+  TheProcess: The process
+  Username: Username
+  UsernameRequiredMessage: The username is required
+  Warning: Warning
+  WelcomeToPortal: Welcome, please login
+  dateFromBiggerThanTo: '''To'' must be later than ''From''.'
+Processes:
+  CaseMap:
+    ApprovalLevel12:
+      description1: 'Approve the lending request '
+      description2: "<P>\nTake a decision: \n</P>\n<P>\n- Approve it \n</P>\n<P>\n- Reject it\n</P>\n"
+      description3: In this example, 2 level approvals are needed
+    CheckCompanyRegisterDescription:
+      description1: The process simulates an external company register check
+      description2: Process continues with the next step
+    CollectPersonDataDescription:
+      description1: The process simulates a database connection and load data from “John Doe”
+      description2: You can check and edit this data
+      description3: Mandatory fields are validated
+    ContractCreation:
+      description1: Create the contract and attach it to the process
+      description2: 'Add a comment to document your work '
+    ExternalSolvencyServiceDescription:
+      description1: Simulates an external solvency service task
+    InternalSolvencyCheckDescription:
+      description1: Get the data from the process to realize a solvency check (outside the system)
+      description2: "<P>\nYou can start the side step “External solvency service” clicking on this icon: \r<i class=\"fa fa-align-justify\" ></i>\n</P>\n\n"
+    Stage:
+      approval: Approval
+      creditRating: Credit rating
+      identification: Identification
+    VerifyPersonalDataDescription:
+      description1: You can easily verify the data from step 1
+      description2: Add a comment as result of the verification
+    abortRequest: Abort Request
+    approveLevel1: Approve Level 1
+    approveLevel2: Approve Level 2
+    availableSideStep: "<P>\n<B>Side steps are: </B>\n</P>\n<P>\n- Optional steps \n</P>\n<P>\n- Only part of the main path if needed \n</P>\n"
+    checkCompanyRegister: Check Company Register
+    collectPersonalData: Collect Personal Data
+    createContract: Create Contract
+    description: This is a short description what you can expect behind this “Lending” example, implemented with a Case Map. Please click the button below for further information.
+    externalSolvencyCheck: External Solvency Check
+    internalSolvencyCheck: 'Internal Solvency Check '
+    name: Lending (Case Map)
+    resumeRequest: Resume Request
+    sideStep: Available side steps
+    verifyPersonalData: Verify Personal Data
+  ContractNegotiation:
+    name: Contract negotiation
+  DashboardCustomWidget:
+    category: Investment
+    name: Investment List (Example for Custom Widget on Dashboard)
+  LeaveRequest:
+    Approval:
+      description1: Add a comment to the request
+      description2: "<P>\nTake a decision:\n</P>\n<P>\n&nbsp;- Approve it \n</P>\n<P>\n- Reject it\n</P>\n"
+      name: Approval
+    Creation:
+      description1: Choose different leave types
+      description2: Use a date picker to select leave dates
+      description3: Select an approver for your leave request
+      name: Creation
+    Summary:
+      description1: Requester will get a summary of the request
+      description2: Acknoledge the result
+      name: Summary
+    approvalTask: Your leave request is approved
+    approvalTaskName: Approval for leave request of {0}
+    createLeaveRequest: 'Create leave request for: {0}'
+    createNewLeaveRequest: 'System task: Start create new leave request'
+    description: This process allow employee to submit their leave request, then the request will be sent to selected approver. After approver finish his task, the approval result will be sent back to requester.
+    leaveRequest: Leave Request
+    name: Leave Request
+    rejectedTask: Your leave request is rejected
+  MarketingCampaign:
+    name: Marketing campaign coordination
+  Procurement:
+    CreateDataProcess: Procurement Data For Sample Statistic Dashboard
+    InitConfig: Init sample dashboard (UPDATE PORTAL DASHBOARD AND STATISTIC VARIABLES)
+    description: Run this process (many times) to generate data for Sample KPI Statistic below. Procurement information such as spend amount, department, item, month of year, days to decision, decision, rework are randomized and assigned to custom fields of case.
+    name: Procurement
+  UserExampleGuide:
+    DashboardCustomNoteWidget:
+      name: Dashboard Custom Widget
+    comingSoon: Coming soon…
+    description: 'Welcome! In this User Example Guide you will find some demo processes available in the Axon Ivy Portal. Just click on the corresponding link below to get more information. '
+    name: User example guide

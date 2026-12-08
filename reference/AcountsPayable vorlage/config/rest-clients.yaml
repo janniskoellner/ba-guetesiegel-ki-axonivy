@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/rest-clients.json
+RestClients:
+  #Connection to the gender service without open API
+  GenderNoOpenAI:
+    Name: GenderNoOpenAI
+    Url: https://api.genderize.io/
+    Features:
+      - ch.ivyteam.ivy.rest.client.mapper.JsonFeature
+  GenderOpenAPI:
+    Name: GenderOpenAPI
+    Url: https://api.genderize.io
+    Features:
+      - ch.ivyteam.ivy.rest.client.mapper.JsonFeature
+    OpenAPI:
+      SpecUrl: https://raw.githubusercontent.com/axonivy-market/genderize-io-connector/8090d0e35993680c36d6183bf80b4016a38dafad/genderize-io-connector-product/openapi.json
+      Namespace: io.genderize.api.client
+  #You will need to regenerate -look at URI below
+  OwnOpenAPIMockservice:
+    Name: OwnOpenAPIMockservice
+    Url: http://localhost:8080/~Developer-dwivytrainingexample/Developer-dwivytrainingexample/1/api
+    Features:
+      - ch.ivyteam.ivy.rest.client.mapper.JsonFeature
+    OpenAPI:
+      SpecUrl: http://localhost:8080/~Developer-dwivytrainingexample/Developer-dwivytrainingexample/1/api/openapi.json
+      Namespace: localhost._developer.dwivytrainingexample.api.client
+      ResolveFully: true

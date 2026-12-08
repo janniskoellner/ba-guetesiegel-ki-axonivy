@@ -1,0 +1,21 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "PositionEntity",
+  "namespace" : "EntityExample",
+  "fields" : [ {
+    "name" : "id",
+    "type" : "Integer",
+    "comment" : "Identifier",
+    "modifiers" : [ "PERSISTENT", "ID", "GENERATED" ],
+    "entity" : {
+      "cascadeTypes" : [ ]
+    }
+  }, {
+    "name" : "invoice",
+    "type" : "EntityExample.InvoiceEntity",
+    "entity" : {
+      "association" : "MANY_TO_ONE"
+    }
+  } ],
+  "entity" : { }
+}

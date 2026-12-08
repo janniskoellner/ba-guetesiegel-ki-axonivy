@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/variables.json
+Variables:
+  AiDemo:
+    # [file: json]
+    Employee: ""
+    # [file: json]
+    Department: ""
+    # [file: json]
+    SupportTicket: ""

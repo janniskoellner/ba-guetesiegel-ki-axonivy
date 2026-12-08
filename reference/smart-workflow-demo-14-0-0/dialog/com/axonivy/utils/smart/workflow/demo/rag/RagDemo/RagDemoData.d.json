@@ -1,0 +1,102 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "RagDemoData",
+  "namespace" : "com.axonivy.utils.smart.workflow.demo.rag.RagDemo",
+  "fields" : [ {
+    "name" : "indexName",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "sources",
+    "type" : "java.util.List<String>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "ragResult",
+    "type" : "com.axonivy.utils.smart.workflow.rag.pipeline.RagResult",
+    "modifiers" : [ ]
+  }, {
+    "name" : "question",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "userInput",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "messages",
+    "type" : "java.util.List<com.axonivy.utils.smart.workflow.demo.rag.RagDemo.ChatMessage>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "stagedFiles",
+    "type" : "java.util.List<Features.RagDemo.UploadedFile>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "embeddedChunks",
+    "type" : "java.util.List<Features.RagDemo.EmbeddedChunkView>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "filteredChunks",
+    "type" : "java.util.List<Features.RagDemo.EmbeddedChunkView>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "indexMeta",
+    "type" : "Features.RagDemo.IndexMetaView",
+    "modifiers" : [ ]
+  }, {
+    "name" : "uploadEvent",
+    "type" : "org.primefaces.event.FileUploadEvent",
+    "modifiers" : [ ]
+  }, {
+    "name" : "currentStep",
+    "type" : "Integer",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cfgEmbeddingProvider",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cfgEmbeddingModel",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cfgChunkSize",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cfgChunkOverlap",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cfgMaxResults",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cfgMinScore",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "indexExists",
+    "type" : "Boolean",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cfgOpenSearchUrl",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cfgOpenSearchAuthType",
+    "type" : "String",
+    "modifiers" : [ ]
+  }, {
+    "name" : "connectionOk",
+    "type" : "Boolean",
+    "modifiers" : [ ]
+  }, {
+    "name" : "pdfBinary",
+    "type" : "ch.ivyteam.ivy.scripting.objects.Binary",
+    "modifiers" : [ ]
+  }, {
+    "name" : "pdfExtractIndex",
+    "type" : "Integer",
+    "modifiers" : [ ]
+  } ]
+}

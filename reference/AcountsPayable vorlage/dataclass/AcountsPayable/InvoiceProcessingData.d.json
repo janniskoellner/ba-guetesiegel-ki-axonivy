@@ -1,0 +1,22 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "InvoiceProcessingData",
+  "namespace" : "AcountsPayable",
+  "fields" : [ {
+    "name" : "invoice",
+    "type" : "AcountsPayable.Invoice"
+  }, {
+    "name" : "activity",
+    "type" : "IvyLowCodeComponents.Activity"
+  }, {
+    "name" : "currentStep"
+  }, {
+    "name" : "historyActivities",
+    "type" : "List<IvyLowCodeComponents.Activity>"
+  }, {
+    "name" : "creditorSalutation",
+    "comment" : "Used to calculate a salutation for our creditors"
+  }, {
+    "name" : "approverRole"
+  } ]
+}

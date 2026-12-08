@@ -1,0 +1,95 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
+  xmlns:ic="http://ivyteam.ch/jsf/component" xmlns:p="primefaces"
+  xmlns:pe="primefaces.extensions">
+<h:body>
+  <ui:composition template="/layouts/frame-10.xhtml">
+    <ui:define name="title">Internal Solvency Check</ui:define>
+    <ui:define name="content">
+      <h:outputStylesheet library="css" name="portal-user-examples.css" />
+
+      <h:form id="form">
+        <h:panelGroup styleClass="ui-g ui-fluid portal-card-container">
+          <p:panel styleClass="card ui-g-12 ui-md-12">
+            <h:panelGroup styleClass="ui-g" layout="block">
+              <p:messages styleClass="ui-g-12 ui-lg-12 ui-md-12 ui-sm-12" />
+              <h4>#{ivy.cms.co('/Labels/CaseMap/Credit/person')}</h4>
+              <h:panelGrid columns="1" columnClasses="u-text-align-left ui-g-12" styleClass="ui-g-12 ui-md-12 ui-sm-12">
+                <h:panelGroup layout="block">
+                  <p:outputLabel for="first-name" value="#{ivy.cms.co('/Labels/CaseMap/Credit/firstName')}" />
+                  <p:inputText required="true" id="first-name" value="#{data.dossier.customer.firstName}"
+                    styleClass="MarTop10" disabled="true" />
+                </h:panelGroup>
+                <h:panelGroup layout="block">
+                  <p:outputLabel for="last-name" value="#{ivy.cms.co('/Labels/CaseMap/Credit/lastName')}" />
+                  <p:inputText id="last-name" value="#{data.dossier.customer.lastName}" styleClass="MarTop10"
+                    disabled="true" />
+                </h:panelGroup>
+
+                <h:panelGroup layout="block">
+                  <p:outputLabel for="customer-country" value="#{ivy.cms.co('/Labels/CaseMap/Credit/country')}" />
+                  <p:inputText required="true" id="customer-country" value="#{data.dossier.customer.address.country}"
+                    styleClass="MarTop10" disabled="true" />
+                </h:panelGroup>
+              </h:panelGrid>
+              <h4>#{ivy.cms.co('/Labels/CaseMap/Credit/credit')}</h4>
+              <h:panelGrid columns="2" columnClasses="u-text-align-left ui-g-6, u-text-align-left ui-g-6"
+                styleClass="ui-g-12 ui-md-12 ui-sm-12">
+
+                <h:panelGroup layout="block">
+                  <p:outputLabel for="request-amount" value="#{ivy.cms.co('/Labels/CaseMap/Credit/approvalAmount')}" />
+                  <p:inputText required="true" id="request-amount" value="#{data.dossier.request.amount}"
+                    styleClass="MarTop10" disabled="true" />
+                </h:panelGroup>
+
+                <h:panelGroup layout="block">
+                  <p:outputLabel for="request-salary" value="#{ivy.cms.co('/Labels/CaseMap/Credit/salary')}" />
+                  <p:inputText required="true" id="request-salary" value="#{data.dossier.request.salary}"
+                    styleClass="MarTop10" disabled="true" />
+                </h:panelGroup>
+
+                <h:panelGroup layout="block">
+                  <p:outputLabel for="request-reason" value="#{ivy.cms.co('/Labels/CaseMap/Credit/approvalReason')}" />
+                  <p:inputText id="request-reason" value="#{data.dossier.request.reason}" styleClass="MarTop10"
+                    disabled="true" />
+                </h:panelGroup>
+
+                <h:panelGroup layout="block">
+                  <p:outputLabel for="request-amount-of-other-credits"
+                    value="#{ivy.cms.co('/Labels/CaseMap/Credit/otherCredits')}" />
+                  <p:inputText required="true" id="request-amount-of-other-credits" styleClass="MarTop10"
+                    value="#{data.dossier.request.amountOfOtherCredits}" disabled="true" />
+                </h:panelGroup>
+              </h:panelGrid>
+
+              <h4>#{ivy.cms.co('/Labels/CaseMap/Credit/verifierComment')}</h4>
+              <h:panelGrid columns="1" columnClasses="u-text-align-left ui-g-12" styleClass="ui-g-12 ui-md-12 ui-sm-12">
+                <p:inputTextarea id="verifier-comment" value="#{data.dossier.verifierComment}" rows="4" disabled="true" />
+              </h:panelGrid>
+
+              <h:panelGroup rendered="#{not empty data.dossier.externalCreditComment}">
+                <h4>#{ivy.cms.co('/Labels/CaseMap/Credit/externalCreditComment')}</h4>
+              </h:panelGroup>
+              <h:panelGrid columns="1" columnClasses="u-text-align-left ui-g-12" styleClass="ui-g-12 ui-md-12 ui-sm-12"
+                rendered="#{not empty data.dossier.externalCreditComment}">
+                <p:inputTextarea id="external-comment" value="#{data.dossier.externalCreditComment}" disabled="true" />
+              </h:panelGrid>
+
+              <h4>#{ivy.cms.co('/Labels/CaseMap/Credit/internalCreditComment')}</h4>
+              <h:panelGrid columns="1" columnClasses="u-text-align-left ui-g-12" styleClass="ui-g-12 ui-md-12 ui-sm-12">
+                <f:facet name="header">
+                  <p:messages></p:messages>
+                </f:facet>
+                <p:inputTextarea id="internal-comment" value="#{data.dossier.internalCreditComment}" />
+              </h:panelGrid>
+            </h:panelGroup>
+          </p:panel>
+        </h:panelGroup>
+        <p:commandButton id="submit-button" actionListener="#{logic.close}"
+          value="#{ivy.cms.co('/Dialog/Common/submit')}" update="form" icon="ti ti-check" styleClass="Fright MarTop10" />
+      </h:form>
+
+    </ui:define>
+  </ui:composition>
+</h:body>
+</html>

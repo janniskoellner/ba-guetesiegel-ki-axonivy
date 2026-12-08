@@ -1,0 +1,12 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "AxonIvySupportAgentData",
+  "namespace" : "Business.AxonIvySupportDemo.Agents",
+  "fields" : [ {
+    "name" : "ticketDescription",
+    "modifiers" : [ ]
+  }, {
+    "name" : "result",
+    "type" : "Business.AxonIvySupportDemo.AxonIvySupportResponse"
+  } ]
+}

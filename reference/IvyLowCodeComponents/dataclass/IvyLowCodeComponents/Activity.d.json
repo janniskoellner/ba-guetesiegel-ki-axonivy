@@ -1,0 +1,28 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Activity",
+  "namespace" : "IvyLowCodeComponents",
+  "fields" : [ {
+    "name" : "nextUserDTO",
+    "type" : "com.axonivy.portal.components.dto.UserDTO",
+    "comment" : "Optional next user."
+  }, {
+    "name" : "nextRoleDTO",
+    "type" : "com.axonivy.portal.components.dto.RoleDTO",
+    "comment" : "Optional next role"
+  }, {
+    "name" : "decision",
+    "type" : "Boolean"
+  }, {
+    "name" : "comment"
+  }, {
+    "name" : "timeStamp",
+    "type" : "DateTime"
+  }, {
+    "name" : "userDTO",
+    "type" : "com.axonivy.portal.components.dto.UserDTO"
+  }, {
+    "name" : "roleDTO",
+    "type" : "com.axonivy.portal.components.dto.RoleDTO"
+  } ]
+}

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/roles.json
+Roles:
+  - Id: Employee
+    Members:
+      - Manager
+      - Teamleader
+  - Id: Teamleader
+  - Id: Manager
+  - Id: HR Manager
+    Parent: Manager
+  - Id: Facility Manager
+    Parent: Manager
+  - Id: IT Manager
+    Parent: Manager
+  - Id: Office Manager
+    Parent: Manager
+  - Id: Executive Manager
+    Parent: Manager
+  - Id: Order
+  - Id: Deliverer
+    Parent: Order
+  - Id: Processor
+    Parent: Order
+  - Id: Finance
+    Parent: Order
+  # Darf alle Demo-Prozesse starten, die nicht fuer die Studie freigegeben sind (User "studie" hat diese Rolle NICHT)
+  - Id: AlleProzesse
+  # Studien-Teilnehmer: sieht im Portal nur die fuer die Studie freigegebenen Prozesse
+  - Id: Studie

@@ -1,0 +1,10 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "TestDialogData",
+  "namespace" : "AcountsPayable.TestDialog",
+  "fields" : [ {
+    "name" : "invoiceProcessing",
+    "type" : "AcountsPayable.InvoiceProcessingData",
+    "modifiers" : [ ]
+  } ]
+}

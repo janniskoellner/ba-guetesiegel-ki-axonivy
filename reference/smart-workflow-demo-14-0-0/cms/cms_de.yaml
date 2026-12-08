@@ -1,0 +1,194 @@
+Dialogs:
+  com:
+    axonivy:
+      utils:
+        smart:
+          workflow:
+            demo:
+              AxonIvySupportForm:
+                AxonIvySupport: Axon Ivy Support
+                InputPlaceholder: Tippe deine Frage... (Umschalt+Eingabetaste zum Senden)
+                Send: Senden
+              shopping:
+                product:
+                  ProductCreation:
+                    AIAgentProcessingNote: KI-Agent verarbeitet deine Dokumente
+                    AIAgentProcessingSecondNote: Unser intelligentes System analysiert deine Produktspezifikation und dein Bild. Dies kann ein paar Minuten dauern …
+                    AllDependenciesMatched: Alle Abhängigkeiten erfüllt
+                    AnalyzeAndCreateProduct: Produkt analysieren und erstellen
+                    BrandCreation: Markenerstellung
+                    BrandInformation: Markeninformationen
+                    BrandName: Markenname
+                    BrandNotExist: Marke existiert nicht
+                    BusinessAddress: Geschäftsadresse
+                    BusinessName: Firmenname
+                    CategoryInformation: Kategorieninformationen
+                    CategoryName: Kategorienname
+                    ChooseDocument: Dokument auswählen
+                    ChooseExistingCategory: Vorhandene Kategorie auswählen
+                    ChooseExistingSupplier: Vorhandenen Lieferanten auswählen
+                    ChooseImage: Bild auswählen
+                    City: Stadt
+                    Country: Land
+                    CreateProductConfirmQuestion: Alle erforderlichen Abhängigkeiten sind verfügbar. Möchtest du ein neues Produkt mit den untenstehenden Details erstellen?
+                    Description: Beschreibung
+                    DragAndDropImageNote: Ziehe dein Bild hierher oder klicke, um zu durchsuchen
+                    DragAndDropNote: Ziehe dein Dokument hierher oder klicke, um zu browsen
+                    Email: E-Mail
+                    ExtractingProductNote: 🔍 Produktdetails werden extrahiert
+                    MissingDependencies: Produkt kann nicht erstellt werden – fehlende Abhängigkeiten
+                    MissingDependenciesSecondNote: Du musst den erforderlichen Lieferanten und die erforderliche Produktkategorie erstellen, bevor du ein neues Produkt erstellst.
+                    Phone: Telefon
+                    PreparingDataNote: ✅ Produktdaten werden vorbereitet
+                    ProcessingProductImageNote: 🖼️ Produktbild wird verarbeitet
+                    ProductCategoryCreation: Erstellung der Produktkategorie
+                    ProductCategoryNotExist: Produktkategorie existiert nicht
+                    ProductCreated: Produkt erfolgreich erstellt!
+                    ProductCreatedNote: Dein Produkt wurde erstellt und zum Bestand hinzugefügt.
+                    ProductCreation: Produkterstellung
+                    ProductExisting: Produkt existiert bereits!
+                    ProductExistingNote: Dieses Produkt ist bereits in unserem Bestand verfügbar.
+                    ProductImage: Produktbild
+                    ProductImageFormatsNote: 'Unterstützte Formate: PNG (Min: 800x600px, Max: 5MB)'
+                    ProductImageNote: Ein hochwertiges Produktbild für den Katalog
+                    ProductPreview: Produktvorschau
+                    ProductSpecification: Produktspezifikation
+                    ProductSpecificationDocument: Produktdokument mit detaillierten Spezifikationen
+                    ProductSpecificationFormatsNote: 'Unterstützte Formate: MD (Max: 10MB)'
+                    ReadingProductNote: 📄 Produktspezifikation wird gelesen
+                    ShowRequirements: Anforderungen anzeigen
+                    StateProvince: Bundesland/Provinz
+                    StreetAddress1: Straßenadresse 1
+                    StreetAddress2: Straßenadresse 2
+                    SupplierCreation: Lieferantenerstellung
+                    SupplierNotExist: Lieferant existiert nicht
+                    UploadDocument: Dokument hochladen
+                    UploadImage: Bild hochladen
+                    Website: Webseite
+                    ZipPostalCode: PLZ / Postleitzahl
+                  components:
+                    ProductDetails:
+                      AdditionalInfo: Zusätzliche Informationen
+                      BrandDescription: Markenbeschreibung
+                      BrandID: Marken-ID
+                      BrandInformation: Markeninformationen
+                      BrandLogo: Markenlogo
+                      BrandName: Markenname
+                      CategoryAndBrand: Kategorie und Marke
+                      CategoryDescription: Kategoriebeschreibung
+                      CategoryID: Kategorie-ID
+                      CategoryName: Kategorienname
+                      NoAdditionalInformation: Keine zusätzlichen Informationen verfügbar
+                      NoLogoAvailable: Kein Logo verfügbar
+                      ProductCategory: Produktkategorie
+                      ProductName: Produktname
+                      Property: Eigenschaft
+                      SKU: SKU
+                      UnitPrice: Einzelpreis
+                      Value: Wert
+                store:
+                  ShoppingStore:
+                    AddToCart: In den Warenkorb
+                    Cart: Warenkorb
+                    InStock: Auf Lager
+                    NoImage: Kein Bild
+                    NoItemsInCart: Keine Artikel im Warenkorb
+                    NoProductsFound: Keine Produkte gefunden
+                    NoProductsFoundNote: Wir konnten keine Produkte finden, die Ihrer Suche entsprechen
+                    OutOfStock: Nicht auf Lager
+                    Product: Produkt
+                    Purchasing: Einkauf
+                    Quantity: Menge
+                    Search: Suchen
+                    SearchTooltip: Wonach suchst du heute?
+                    ShoppingCart: Warenkorb
+                    StartShopping: Fang an zu shoppen, um Artikel in deinen Warenkorb zu legen
+                    Total: Gesamt
+                    ViewDetails: Details anzeigen
+                    YourCartIsEmpty: Dein Warenkorb ist leer
+              rag:
+                RagDemo:
+                  PageTitle: RAG Demo
+                  Title: Smart Workflow RAG
+                  Subtitle: Eine geführte Einführung in Retrieval-Augmented Generation mit Smart Workflow
+                  IndexNameLabel: Name des Vektorspeichers
+                  IndexNameDesc: "Ein eindeutiger Name zur Identifizierung dieser Wissensdatenbank im Vektorspeicher."
+                  ChooseFileLabel: 'Datei auswählen (.pdf / .md / .txt)'
+                  UploadLabel: Hochladen
+                  EmbedButton: Einbetten
+                  EmbeddedChunksCount: 'Eingebettete Abschnitte ({0})'
+                  ProviderLabel: Anbieter
+                  ModelLabel: Modell
+                  CreatedLabel: Erstellt
+                  ChunkSizeLabel: Abschnittsgröße
+                  OverlapLabel: Überlappung
+                  TokensUnit: Token
+                  NoDocumentsTitle: Noch keine Dokumente
+                  NoDocumentsDesc: 'Laden Sie <strong>.txt</strong>- oder <strong>.md</strong>-Dateien hoch und klicken Sie auf <strong>Einbetten</strong>, um sie zu indexieren.'
+                  SourceColumn: Quelle
+                  ChunkIdColumn: Abschnitts-ID
+                  Wizard:
+                    Step1Label: Konfiguration
+                    Step2Label: "Hochladen & Einbetten"
+                    Step3Label: Ergebnisse
+                    Step4Label: Chat
+                    BackToUploadButton: "Zurück zu den Ergebnissen"
+                  Step1:
+                    VectorStoreTitle: Vektorspeicher
+                    UrlLabel: Server-URL
+                    UrlDesc: Basis-URL des OpenSearch-Servers.
+                    AuthTypeLabel: Authentifizierung
+                    AuthTypeDesc: "Für diese OpenSearch-Instanz konfigurierte Authentifizierungsmethode."
+                    TestConnectionButton: Verbindung testen
+                    Title: RAG-Konfiguration
+                    Subtitle: "Schreibgeschützte Einstellungen aus Ivy-Variablen. Um sie zu ändern, aktualisieren Sie die Variablen in der Ivy-Konfiguration."
+                    ContinueButton: Weiter
+                    ProviderLabel: Einbettungsanbieter
+                    ProviderDesc: "KI-Anbieter zur Generierung von Vektor-Einbettungen. Fällt auf AI.DefaultProvider zurück, wenn leer."
+                    ModelLabel: Einbettungsmodell
+                    ModelDesc: "Modell für die Einbettung. Wenn leer, wird der Anbieterstandard verwendet."
+                    ChunkSizeLabel: Abschnittsgröße
+                    ChunkSizeDesc: "Maximale Tokens pro Dokumentenabschnitt beim Aufteilen von Quelltext."
+                    ChunkSizeUnit: Tokens
+                    ChunkOverlapLabel: Abschnittsüberlappung
+                    ChunkOverlapDesc: "Überlappende Tokens zwischen aufeinanderfolgenden Abschnitten zur Kontexterhaltung an Grenzen."
+                    ChunkOverlapUnit: Tokens
+                    MaxResultsLabel: "Max. Ergebnisse"
+                    MaxResultsDesc: "Maximale Anzahl übereinstimmender Abschnitte pro Suchanfrage."
+                    MinScoreLabel: "Min. Bewertung"
+                    MinScoreDesc: "Kosinus-Ähnlichkeitsschwelle. Abschnitte unterhalb dieses Wertes werden ausgeschlossen."
+                  Step2:
+                    Title: "Dokumente hochladen & einbetten"
+                    Subtitle: "Geben Sie einen Vektorspeichernamen ein, laden Sie eine Datei (.pdf, .md oder .txt) hoch und betten Sie sie in den Vektorspeicher ein."
+                    EmbedButton: Einbetten
+                    IndexExistsWarning: Index bereits vorhanden
+                    IndexExistsWarningDesc: "Ein Index mit diesem Namen existiert bereits. Bitte wählen Sie einen anderen Indexnamen."
+                    FileUploadContainerTitle: Dateien hier ablegen
+                    FileUploadContainerHint: "Unterstützt .pdf, .md und .txt — eine Datei gleichzeitig"
+                    PdfNote: "PDF-Dateien können länger dauern — KI wird verwendet, um ihren Inhalt zu extrahieren."
+                    StagedFilesTitle: Bereit zum Einbetten
+                    FileNameColumn: Dateiname
+                    FileSizeColumn: Größe
+                  Step3:
+                    Title: Einbettungsergebnisse
+                    ChatButton: Chat starten
+                    ReloadButton: Neu laden
+                  Chatbot:
+                    WelcomeTitle: "Hallo, ich bin Ihr KI-Assistent"
+                    WelcomeDesc: Ich helfe Ihnen, Informationen aus Ihren indizierten Dokumenten zu finden.
+                    InputPlaceholder: Fragen Sie zu Ihren Dokumenten...
+                    AssistantName: KI-Assistent
+                    ThinkingText: Dokumente werden durchsucht...
+Features:
+  FileExtractionDemo:
+    ExtractFromImagePrompt: Extract Invoice from image
+Labels:
+  Actions: Aktionen
+  Active: Aktiv
+  BasicInformation: Grundinformationen
+  Cancel: Abbrechen
+  Close: Schließen
+  Description: Beschreibung
+  Finish: Fertig
+  Resolve: Beheben
+  Status: Status

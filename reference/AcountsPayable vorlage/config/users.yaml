@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/users.json
+Users:
+  - Name: roger
+    Password: roger
+    FullName: Roger Rabbit
+    Mail: rabbit@test.com
+  - Name: jannis
+    Password: '1234'
+    FullName: Jannis Köllner

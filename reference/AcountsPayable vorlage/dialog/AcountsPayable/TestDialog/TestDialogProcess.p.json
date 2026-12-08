@@ -1,0 +1,64 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FB26899B8D95EF",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "AcountsPayable.TestDialog.TestDialogData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(InvoiceProcessingData)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            { "name" : "invoiceProcessing", "type" : "AcountsPayable.InvoiceProcessingData", "desc" : "" }
+          ],
+          "map" : {
+            "out.invoiceProcessing" : "param.invoiceProcessing"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "invoiceProcessing", "type" : "AcountsPayable.InvoiceProcessingData", "desc" : "" }
+          ],
+          "map" : {
+            "result.invoiceProcessing" : "in.invoiceProcessing"
+          }
+        },
+        "guid" : "19FB26899B83EE30"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "19FB26899BA9A4CF"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f5", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 }
+      }
+    } ]
+}

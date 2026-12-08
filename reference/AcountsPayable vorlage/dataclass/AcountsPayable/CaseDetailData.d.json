@@ -1,0 +1,14 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "CaseDetailData",
+  "namespace" : "AcountsPayable",
+  "fields" : [ {
+    "name" : "processData",
+    "type" : "AcountsPayable.InvoiceProcessingData",
+    "comment" : "The data type of our process. ",
+    "modifiers" : [ ]
+  }, {
+    "name" : "uuid",
+    "modifiers" : [ ]
+  } ]
+}

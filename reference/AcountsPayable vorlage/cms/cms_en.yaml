@@ -1,0 +1,30 @@
+Dialogs:
+  AcountsPayable:
+    APGui:
+      Actions: Actions
+      Barcode: Barcode
+      CashDiscount: Cash Discount Days
+      CashDiscount1: Cash Discount Percent
+      CashDiscount2: Cash Discount Amount
+      CostCenter: Cost Center
+      Creditor: Creditor
+      Currency: Currency
+      Description: Description
+      DiscountDueDate: Discount Due Date
+      DocumentNumber: Document Number
+      DocumentType: Document Type
+      DueDate: Due Date
+      EditRow: Edit Row
+      GlAccount: GL Account
+      GrossAmount: Gross Amount
+      GrossAmount1: Gross Amount
+      InvoiceAmount: Invoice Amount
+      InvoiceDate: Invoice Date
+      InvoiceDetails: Invoice Details
+      NetAmount: Net Amount
+      NetAmount1: netAmount
+      PaymentTermDays: Payment Term Days
+      ReceiptDate: Receipt Date
+      Select: Select
+      Vat: Vat
+      VatRate: vatRate

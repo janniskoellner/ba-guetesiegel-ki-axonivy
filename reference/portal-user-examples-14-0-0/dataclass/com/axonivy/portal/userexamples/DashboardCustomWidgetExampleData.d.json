@@ -1,0 +1,18 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "DashboardCustomWidgetExampleData",
+  "namespace" : "com.axonivy.portal.userexamples",
+  "fields" : [ {
+    "name" : "startDate",
+    "modifiers" : [ ]
+  }, {
+    "name" : "customer",
+    "modifiers" : [ ]
+  }, {
+    "name" : "email",
+    "modifiers" : [ ]
+  }, {
+    "name" : "note",
+    "modifiers" : [ ]
+  } ]
+}

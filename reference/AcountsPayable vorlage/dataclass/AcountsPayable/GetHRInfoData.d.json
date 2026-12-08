@@ -1,0 +1,9 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "GetHRInfoData",
+  "namespace" : "AcountsPayable",
+  "fields" : [ {
+    "name" : "user",
+    "type" : "com.axonivy.portal.components.dto.UserDTO"
+  } ]
+}

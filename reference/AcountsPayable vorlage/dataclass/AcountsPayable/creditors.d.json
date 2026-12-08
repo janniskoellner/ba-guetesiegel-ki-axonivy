@@ -1,0 +1,37 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "creditors",
+  "namespace" : "AcountsPayable",
+  "comment" : "Entity class for database table creditors",
+  "entity" : {
+    "tableName" : "creditors"
+  },
+  "fields" : [ {
+    "name" : "creditorId",
+    "modifiers" : [ "PERSISTENT", "ID" ],
+    "entity" : {
+      "databaseName" : "creditor_id",
+      "cascadeTypes" : [ ]
+    }
+  }, {
+    "name" : "company",
+    "entity" : {
+      "databaseName" : "company",
+      "cascadeTypes" : [ ]
+    }
+  }, {
+    "name" : "phoneNumber",
+    "entity" : {
+      "databaseName" : "phone_number",
+      "cascadeTypes" : [ ]
+    }
+  }, {
+    "name" : "email",
+    "entity" : {
+      "databaseName" : "email",
+      "cascadeTypes" : [ ]
+    }
+  }, {
+    "name" : "contactname"
+  } ]
+}

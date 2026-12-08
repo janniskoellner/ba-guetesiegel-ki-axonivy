@@ -1,0 +1,32 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "InvoiceItem",
+  "namespace" : "com.axonivy.utils.ai",
+  "fields" : [ {
+    "name" : "description",
+    "comment" : "The description of the invoice item"
+  }, {
+    "name" : "quantity",
+    "type" : "java.lang.Integer",
+    "comment" : "The quantity of the invoice item. Zero if not defined"
+  }, {
+    "name" : "unitPrice",
+    "type" : "java.lang.Double",
+    "comment" : "The unit price of the invoice item. MUST be number"
+  }, {
+    "name" : "total",
+    "type" : "java.lang.Double",
+    "comment" : "The total price for this item (quantity * unitPrice)"
+  }, {
+    "name" : "currency",
+    "comment" : "The currency for unit price. Default value is \"USD\""
+  }, {
+    "name" : "taxRate",
+    "type" : "java.lang.Double",
+    "comment" : "The tax rate applied to this item (e.g. 0.10 for 10%)"
+  }, {
+    "name" : "taxAmount",
+    "type" : "java.lang.Double",
+    "comment" : "The tax amount for this item (total * taxRate)"
+  } ]
+}

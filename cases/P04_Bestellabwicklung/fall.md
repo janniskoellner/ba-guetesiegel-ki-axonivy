@@ -12,6 +12,15 @@
 | KI-Variante im Repo | `generated/p04-bestellabwicklung` (wird beim Vibecoding angelegt) |
 | Engine-Applikationen | `p04-reference` und `p04-generated` (Deploy: `scripts/deploy.sh P04 reference` bzw. `generated`) |
 
+## Bereinigung der Referenz (02.12.2026)
+
+Auf Entscheidung des Verfassers wurden aus `reference/error-handling-demos/process/` alle Prozesse gelöscht, die nicht zum Prüfobjekt eines Falls gehören. Sie waren Beispielprozesse des Herstellers und hätten im Portal neben den Prüfprozessen gestanden. Behalten wurde außerdem `ErrorHandler.p.json`: Er fängt als projektweite Fehlerbehandlung (`ivy:error`) Fehler aus `Order.p.json` ab, die der Prozess nicht selbst behandelt.
+
+- **Gelöscht:** `Approval`, `Booking/Booking`, `Booking/Service/Car`, `Booking/Service/Flight`, `Factory/Factory`, `Factory/Production`, `Misc/CancelDialog`, `System`
+- **Nicht verändert:** die Prozesse des Prüfobjekts, alle Dialoge, Datenklassen und Java-Klassen
+- **Wiederherstellbar:** Originalstand im Git-Commit `478ef70`
+- **Folge für die Messung:** keine für das Prüfobjekt; projektweite Kennzahlen (z. B. Anzahl Prozesse) beziehen sich auf den bereinigten Stand
+
 ## Abgrenzung des Prüfobjekts
 
 Das Ivy-Projekt enthält weitere Demos. Bewertet und gemessen wird nur:

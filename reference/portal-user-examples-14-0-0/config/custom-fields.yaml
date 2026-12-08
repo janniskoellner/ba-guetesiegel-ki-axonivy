@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/custom-fields.json
+# == Custom Fields Information ==
+# 
+# You can define here your project custom fields.
+#
+CustomFields:
+  Tasks:
+  #   MyTaskCustomField:
+  #      Label: My task custom field
+  #      Description: This new task custom field can be used to ...
+  #      Type: STRING        
+  Cases:
+    MyCaseCustomField:
+      Label: My case custom field STRING
+      Description: This new case custom field can be used to ...
+      Type: STRING
+    MyCaseCustomField:
+      Label: My case custom field TEXT
+      Description: This new case custom field can be used to ...
+      Type: TEXT
+    MyCaseCustomField:
+      Label: My case custom field NUMBER
+      Description: This new case custom field can be used to ...
+      Type: NUMBER
+    
+    # CustomFields used for KPI sample statistic
+    SpendAmount:
+      Label: SpendAmount
+      Description: SpendAmount
+      Type: NUMBER
+    Department:
+      Label: Department
+      Description: Department
+      Type: STRING
+      HasCmsValues: true
+    Item:
+      Label: Item
+      Description: Item
+      Type: STRING
+      HasCmsValues: true
+    MonthYear:
+      Label: MonthYear
+      Description: MonthYear
+      Type: TIMESTAMP
+    DaysToDecision:
+      Label: DaysToDecision
+      Description: DaysToDecision
+      Type: NUMBER
+    Decision:
+      Label: Decision
+      Description: Decision
+      Type: STRING
+      HasCmsValues: true
+    ReworkNoLoops:
+      Label: ReworkNoLoops
+      Description: ReworkNoLoops
+      Type: NUMBER
+    ReworkCauses:
+      Label: ReworkCauses
+      Description: ReworkCauses
+      Type: STRING
+      HasCmsValues: true
+    ReworkOccurred:
+      Label: ReworkOccurred
+      Description: ReworkOccurred
+      Type: STRING
+      HasCmsValues: true
+  
+  Starts:
+#   MyStartCustomField:
+#      Label: My start custom field
+#      Description: This new start custom field can be used to ...

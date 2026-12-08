@@ -1,0 +1,634 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/form.json",
+  "components" : [ {
+    "cid" : "composite70",
+    "type" : "Composite",
+    "config" : {
+      "name" : "com.axonivy.portal.components.IFrameTaskConfig",
+      "startMethod" : "start",
+      "parameters" : {
+        "processSteps" : "[\"capture\", \"verification\",\"approve\"]",
+        "currentProcessStep" : "#{data.invoiceProcessing.currentStep}"
+      }
+    }
+  }, {
+    "cid" : "layout76",
+    "type" : "Layout",
+    "config" : {
+      "components" : [ {
+        "cid" : "input77",
+        "type" : "Input",
+        "config" : {
+          "disabled" : "#{true}",
+          "label" : "Current user",
+          "value" : "#{data.invoiceProcessing.activity.userDTO.displayName}",
+          "validationMessage" : "Invalid E-Mail"
+        }
+      }, {
+        "cid" : "input75",
+        "type" : "Input",
+        "config" : {
+          "disabled" : "#{true}",
+          "label" : "Current user email",
+          "value" : "#{data.invoiceProcessing.activity.userDTO.email}",
+          "validationMessage" : "Invalid E-Mail"
+        }
+      } ]
+    }
+  }, {
+    "cid" : "panel68",
+    "type" : "Panel",
+    "config" : {
+      "visible" : "#{data.invoiceProcessing.historyActivities.size() gt '0'}",
+      "components" : [ {
+        "cid" : "composite66",
+        "type" : "Composite",
+        "config" : {
+          "name" : "IvyLowCodeComponents.ActivityHistory",
+          "startMethod" : "start",
+          "parameters" : {
+            "activities" : "#{data.invoiceProcessing.historyActivities}"
+          }
+        }
+      } ],
+      "label" : "Activity History"
+    }
+  }, {
+    "cid" : "panel69",
+    "type" : "Panel",
+    "config" : {
+      "components" : [ {
+        "cid" : "composite67",
+        "type" : "Composite",
+        "config" : {
+          "name" : "com.axonivy.portal.components.DocumentTable",
+          "startMethod" : "start"
+        }
+      } ],
+      "label" : "Document"
+    }
+  }, {
+    "cid" : "panel20",
+    "type" : "Panel",
+    "config" : {
+      "components" : [ {
+        "cid" : "select44",
+        "type" : "Select",
+        "config" : {
+          "dynamicItemsList" : "#{data.creditors}",
+          "dynamicItemsLabel" : "#{item.company}",
+          "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/Select')}",
+          "value" : "#{data.invoiceProcessing.invoice.creditor}"
+        }
+      } ],
+      "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/Creditor')}"
+    }
+  }, {
+    "cid" : "panel1",
+    "type" : "Panel",
+    "config" : {
+      "components" : [ {
+        "cid" : "layout14",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "layout16",
+            "type" : "Layout",
+            "config" : {
+              "components" : [ {
+                "cid" : "input17",
+                "type" : "Input",
+                "config" : {
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/Barcode')}",
+                  "value" : "#{data.invoiceProcessing.invoice.barcode}",
+                  "validationMessage" : "Invalid E-Mail"
+                }
+              }, {
+                "cid" : "input18",
+                "type" : "Input",
+                "config" : {
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/DocumentNumber')}",
+                  "value" : "#{data.invoiceProcessing.invoice.documentNumber}",
+                  "validationMessage" : "Invalid E-Mail"
+                }
+              }, {
+                "cid" : "select27",
+                "type" : "Select",
+                "config" : {
+                  "staticItems" : [ {
+                    "label" : "Rechnung",
+                    "value" : "Invoice"
+                  }, {
+                    "label" : "Gutschrift",
+                    "value" : "Credit"
+                  } ],
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/DocumentType')}",
+                  "value" : "#{data.invoiceProcessing.invoice.documentType}"
+                }
+              } ],
+              "gridVariant" : "GRID1"
+            }
+          }, {
+            "cid" : "layout15",
+            "type" : "Layout",
+            "config" : {
+              "components" : [ {
+                "cid" : "datepicker10",
+                "type" : "DatePicker",
+                "config" : {
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/InvoiceDate')}",
+                  "value" : "#{data.invoiceProcessing.invoice.invoiceDate}"
+                }
+              }, {
+                "cid" : "datepicker13",
+                "type" : "DatePicker",
+                "config" : {
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/ReceiptDate')}",
+                  "value" : "#{data.invoiceProcessing.invoice.receiptDate}"
+                }
+              }, {
+                "cid" : "input4",
+                "type" : "Input",
+                "config" : {
+                  "updateOnChange" : true,
+                  "listener" : "#{logic.calcDiscountDueDate}",
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/CashDiscount')}",
+                  "value" : "#{data.invoiceProcessing.invoice.cashDiscountDays}",
+                  "type" : "NUMBER",
+                  "symbol" : " Days",
+                  "validationMessage" : "Invalid E-Mail"
+                }
+              }, {
+                "cid" : "datepicker22",
+                "type" : "DatePicker",
+                "config" : {
+                  "visible" : "#{data.invoiceProcessing.invoice.cashDiscountDays gt '0'}",
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/DiscountDueDate')}",
+                  "value" : "#{data.invoiceProcessing.invoice.discountDueDate}"
+                }
+              }, {
+                "cid" : "input12",
+                "type" : "Input",
+                "config" : {
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/PaymentTermDays')}",
+                  "value" : "#{data.invoiceProcessing.invoice.paymentTermDays}",
+                  "type" : "NUMBER",
+                  "validationMessage" : "Invalid E-Mail"
+                }
+              }, {
+                "cid" : "datepicker7",
+                "type" : "DatePicker",
+                "config" : {
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/DueDate')}",
+                  "value" : "#{data.invoiceProcessing.invoice.dueDate}"
+                }
+              } ],
+              "gridVariant" : "GRID1"
+            }
+          }, {
+            "cid" : "layout2",
+            "type" : "Layout",
+            "config" : {
+              "components" : [ {
+                "cid" : "input11",
+                "type" : "Input",
+                "config" : {
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/NetAmount')}",
+                  "value" : "#{data.invoiceProcessing.invoice.netAmount}",
+                  "type" : "NUMBER",
+                  "decimalPlaces" : "2",
+                  "validationMessage" : "Invalid E-Mail"
+                }
+              }, {
+                "cid" : "input23",
+                "type" : "Input",
+                "config" : {
+                  "updateOnChange" : true,
+                  "listener" : "#{logic.calcGrossAmount}",
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/Vat')}",
+                  "value" : "#{data.invoiceProcessing.invoice.vatRate}",
+                  "type" : "NUMBER",
+                  "decimalPlaces" : "1",
+                  "symbol" : "%",
+                  "validationMessage" : "Invalid E-Mail"
+                }
+              }, {
+                "cid" : "input8",
+                "type" : "Input",
+                "config" : {
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/GrossAmount')}",
+                  "value" : "#{data.invoiceProcessing.invoice.grossAmount}",
+                  "type" : "NUMBER",
+                  "decimalPlaces" : "2",
+                  "validationMessage" : "Invalid E-Mail"
+                }
+              }, {
+                "cid" : "input5",
+                "type" : "Input",
+                "config" : {
+                  "visible" : "#{data.invoiceProcessing.invoice.cashDiscountDays gt '0'}",
+                  "updateOnChange" : true,
+                  "listener" : "#{logic.calcCashDiscount}",
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/CashDiscount1')}",
+                  "value" : "#{data.invoiceProcessing.invoice.cashDiscountPercent}",
+                  "type" : "NUMBER",
+                  "decimalPlaces" : "1",
+                  "symbol" : "%",
+                  "validationMessage" : "Invalid E-Mail"
+                }
+              }, {
+                "cid" : "input3",
+                "type" : "Input",
+                "config" : {
+                  "visible" : "#{data.invoiceProcessing.invoice.cashDiscountDays gt '0'}",
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/CashDiscount2')}",
+                  "value" : "#{data.invoiceProcessing.invoice.cashDiscountAmount}",
+                  "type" : "NUMBER",
+                  "validationMessage" : "Invalid E-Mail"
+                }
+              }, {
+                "cid" : "select25",
+                "type" : "Select",
+                "config" : {
+                  "staticItems" : [ {
+                    "label" : "EUR",
+                    "value" : "EUR"
+                  }, {
+                    "label" : "USD",
+                    "value" : "USD"
+                  } ],
+                  "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/Currency')}",
+                  "value" : "#{data.invoiceProcessing.invoice.currency}"
+                }
+              } ],
+              "gridVariant" : "GRID1"
+            }
+          } ],
+          "gridVariant" : "GRID4"
+        }
+      }, {
+        "cid" : "panel21",
+        "type" : "Panel",
+        "config" : {
+          "components" : [ {
+            "cid" : "datatable28",
+            "type" : "DataTable",
+            "config" : {
+              "updateOnChange" : true,
+              "listener" : "#{logic.calcSumGrossAmountPositions}",
+              "components" : [ {
+                "cid" : "datatablecolumn38",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/CostCenter')}",
+                  "value" : "#{currentRow.costCenter}"
+                }
+              }, {
+                "cid" : "datatablecolumn39",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/Description')}",
+                  "value" : "#{currentRow.description}"
+                }
+              }, {
+                "cid" : "datatablecolumn40",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/GlAccount')}",
+                  "value" : "#{currentRow.glAccount}"
+                }
+              }, {
+                "cid" : "datatablecolumn42",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/NetAmount1')}",
+                  "value" : "#{currentRow.netAmount}"
+                }
+              }, {
+                "cid" : "datatablecolumn43",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/VatRate')}",
+                  "value" : "#{currentRow.vatRate}"
+                }
+              }, {
+                "cid" : "datatablecolumn41",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/GrossAmount1')}",
+                  "value" : "#{currentRow.grossAmount}"
+                }
+              }, {
+                "cid" : "datatablecolumn31",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/Actions')}",
+                  "components" : [ {
+                    "cid" : "button32",
+                    "type" : "Button",
+                    "config" : {
+                      "action" : "editRow",
+                      "type" : "EDIT",
+                      "icon" : "ti ti-pencil"
+                    }
+                  }, {
+                    "cid" : "button33",
+                    "type" : "Button",
+                    "config" : {
+                      "action" : "deleteRow",
+                      "variant" : "DANGER",
+                      "type" : "DELETE",
+                      "icon" : "ti ti-trash",
+                      "confirmDialog" : true,
+                      "confirmHeader" : "Delete Confirmation",
+                      "confirmMessage" : "Are you sure you want to delete row: #{currentRow}?",
+                      "confirmOkValue" : "Yes",
+                      "confirmCancelValue" : "No"
+                    }
+                  } ],
+                  "asActionColumn" : true
+                }
+              } ],
+              "value" : "#{data.invoiceProcessing.invoice.invoicePositions}",
+              "maxRows" : "10",
+              "isEditable" : true,
+              "editDialogId" : "dialog29",
+              "addButton" : true
+            }
+          }, {
+            "cid" : "input72",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{true}",
+              "label" : "Sum (Gross Amount) of table",
+              "value" : "#{data.invoiceProcessing.invoice.sumGrossInvoicePositions}",
+              "validationMessage" : "Invalid E-Mail"
+            }
+          } ],
+          "label" : "Account Assignment"
+        }
+      }, {
+        "cid" : "panel56",
+        "type" : "Panel",
+        "config" : {
+          "visible" : "#{data.invoiceProcessing.currentStep eq 'capture'}",
+          "components" : [ {
+            "cid" : "layout57",
+            "type" : "Layout",
+            "config" : {
+              "components" : [ {
+                "cid" : "radio58",
+                "type" : "Radio",
+                "config" : {
+                  "updateOnChange" : true,
+                  "staticItems" : [ {
+                    "label" : "Assign",
+                    "value" : "assign"
+                  }, {
+                    "label" : "Cancel",
+                    "value" : "cancel"
+                  }, {
+                    "label" : "Delete",
+                    "value" : "delete"
+                  } ],
+                  "label" : "Decision",
+                  "value" : "#{data.invoiceProcessing.activity.decision}",
+                  "orientation" : "vertical"
+                }
+              }, {
+                "cid" : "layout59",
+                "type" : "Layout",
+                "config" : {
+                  "visible" : "#{data.invoiceProcessing.activity.decision eq 'assign'}",
+                  "components" : [ {
+                    "cid" : "composite60",
+                    "type" : "Composite",
+                    "config" : {
+                      "name" : "com.axonivy.portal.components.UserSelection",
+                      "startMethod" : "start",
+                      "parameters" : {
+                        "selectedUser" : "#{data.invoiceProcessing.activity.nextUserDTO}"
+                      }
+                    }
+                  } ]
+                }
+              } ]
+            }
+          }, {
+            "cid" : "layout61",
+            "type" : "Layout",
+            "config" : {
+              "components" : [ {
+                "cid" : "textarea62",
+                "type" : "Textarea",
+                "config" : {
+                  "label" : "Comment",
+                  "value" : "#{data.invoiceProcessing.activity.comment}",
+                  "rows" : "5"
+                }
+              }, {
+                "cid" : "layout63",
+                "type" : "Layout",
+                "config" : {
+                  "components" : [ {
+                    "cid" : "button64",
+                    "type" : "Button",
+                    "config" : {
+                      "name" : "Cancel",
+                      "action" : "#{ivyWorkflowView.cancel()}",
+                      "variant" : "SECONDARY",
+                      "style" : "FLAT",
+                      "processOnlySelf" : true
+                    }
+                  }, {
+                    "cid" : "button65",
+                    "type" : "Button",
+                    "config" : {
+                      "name" : "Proceed",
+                      "action" : "#{logic.close}",
+                      "type" : "SUBMIT",
+                      "icon" : "ti ti-check"
+                    }
+                  } ],
+                  "type" : "FLEX",
+                  "justifyContent" : "END"
+                }
+              } ],
+              "gridVariant" : "GRID1"
+            }
+          } ],
+          "label" : "Action Capture"
+        }
+      }, {
+        "cid" : "panel45",
+        "type" : "Panel",
+        "config" : {
+          "visible" : "#{data.invoiceProcessing.currentStep eq 'approve' or data.invoiceProcessing.currentStep eq 'verification'}",
+          "components" : [ {
+            "cid" : "layout46",
+            "type" : "Layout",
+            "config" : {
+              "components" : [ {
+                "cid" : "radio48",
+                "type" : "Radio",
+                "config" : {
+                  "staticItems" : [ {
+                    "label" : "Approve",
+                    "value" : "approve"
+                  }, {
+                    "label" : "Reject",
+                    "value" : "reject"
+                  }, {
+                    "label" : "Send back",
+                    "value" : "back"
+                  } ],
+                  "label" : "Radio",
+                  "value" : "#{data.invoiceProcessing.activity.decision}",
+                  "orientation" : "vertical"
+                }
+              } ]
+            }
+          }, {
+            "cid" : "layout47",
+            "type" : "Layout",
+            "config" : {
+              "components" : [ {
+                "cid" : "textarea52",
+                "type" : "Textarea",
+                "config" : {
+                  "label" : "Comment",
+                  "value" : "#{data.invoiceProcessing.activity.comment}",
+                  "rows" : "5"
+                }
+              }, {
+                "cid" : "layout53",
+                "type" : "Layout",
+                "config" : {
+                  "components" : [ {
+                    "cid" : "button54",
+                    "type" : "Button",
+                    "config" : {
+                      "name" : "Cancel",
+                      "action" : "#{ivyWorkflowView.cancel()}",
+                      "variant" : "SECONDARY",
+                      "style" : "FLAT",
+                      "processOnlySelf" : true
+                    }
+                  }, {
+                    "cid" : "button55",
+                    "type" : "Button",
+                    "config" : {
+                      "name" : "Proceed",
+                      "action" : "#{logic.close}",
+                      "type" : "SUBMIT",
+                      "icon" : "ti ti-check"
+                    }
+                  } ],
+                  "type" : "FLEX",
+                  "justifyContent" : "END"
+                }
+              } ],
+              "gridVariant" : "GRID1"
+            }
+          } ],
+          "label" : "Action Approval"
+        }
+      } ],
+      "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/InvoiceDetails')}"
+    }
+  }, {
+    "cid" : "dialog29",
+    "type" : "Dialog",
+    "config" : {
+      "components" : [ {
+        "cid" : "select74",
+        "type" : "Select",
+        "config" : {
+          "staticItems" : [ {
+            "label" : "Account A",
+            "value" : "Account A"
+          }, {
+            "label" : "Account B",
+            "value" : "Account B"
+          } ],
+          "label" : "GL Account",
+          "value" : "#{currentRow.glAccount}"
+        }
+      }, {
+        "cid" : "select73",
+        "type" : "Select",
+        "config" : {
+          "staticItems" : [ {
+            "label" : "Cost Center A",
+            "value" : "Cost Center A"
+          }, {
+            "label" : "Cost Center B",
+            "value" : "Cost Center B"
+          } ],
+          "label" : "Cost Center",
+          "value" : "#{currentRow.costCenter}"
+        }
+      }, {
+        "cid" : "input34",
+        "type" : "Input",
+        "config" : {
+          "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/Description')}",
+          "value" : "#{currentRow.description}",
+          "validationMessage" : "Invalid E-Mail"
+        }
+      }, {
+        "cid" : "input36",
+        "type" : "Input",
+        "config" : {
+          "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/NetAmount1')}",
+          "value" : "#{currentRow.netAmount}",
+          "type" : "NUMBER",
+          "validationMessage" : "Invalid E-Mail"
+        }
+      }, {
+        "cid" : "input37",
+        "type" : "Input",
+        "config" : {
+          "updateOnChange" : true,
+          "listener" : "#{logic.calcInvoicePositionGrossAmount(currentRow)}",
+          "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/VatRate')}",
+          "value" : "#{currentRow.vatRate}",
+          "type" : "NUMBER",
+          "validationMessage" : "Invalid E-Mail"
+        }
+      }, {
+        "cid" : "input35",
+        "type" : "Input",
+        "config" : {
+          "disabled" : "#{true}",
+          "label" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/GrossAmount1')}",
+          "value" : "#{currentRow.grossAmount}",
+          "type" : "NUMBER",
+          "validationMessage" : "Invalid E-Mail"
+        }
+      } ],
+      "header" : "#{ivy.cms.co('/Dialogs/AcountsPayable/APGui/EditRow')}",
+      "linkedComponent" : "datatable28",
+      "buttons" : [ {
+        "cid" : "button29",
+        "type" : "Button",
+        "config" : {
+          "name" : "Cancel",
+          "action" : "cancelEdit",
+          "variant" : "SECONDARY",
+          "style" : "FLAT",
+          "type" : "DIALOGCANCEL"
+        }
+      }, {
+        "cid" : "button30",
+        "type" : "Button",
+        "config" : {
+          "name" : "Save",
+          "action" : "saveEdit",
+          "type" : "DIALOGSAVE",
+          "icon" : "ti ti-check"
+        }
+      } ]
+    }
+  } ]
+}

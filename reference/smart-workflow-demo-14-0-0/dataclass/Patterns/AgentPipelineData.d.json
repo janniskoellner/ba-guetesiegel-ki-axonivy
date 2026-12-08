@@ -1,0 +1,17 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "AgentPipelineData",
+  "namespace" : "Patterns",
+  "fields" : [ {
+    "name" : "invoiceStream",
+    "type" : "java.io.InputStream",
+    "comment" : "Invoice PNG loaded from CMS",
+    "modifiers" : [ ]
+  }, {
+    "name" : "invoiceContent",
+    "comment" : "Text content extracted from the invoice image by the extraction agent"
+  }, {
+    "name" : "analysisResult",
+    "comment" : "Summary and analysis produced by the SelfContainedAgent"
+  } ]
+}

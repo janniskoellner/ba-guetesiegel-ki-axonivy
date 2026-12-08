@@ -1,0 +1,48 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "TaskDef",
+  "namespace" : "workflow.agileBPM",
+  "fields" : [ {
+    "name" : "actor"
+  }, {
+    "name" : "subject"
+  }, {
+    "name" : "until",
+    "type" : "DateTime"
+  }, {
+    "name" : "assigned",
+    "type" : "DateTime"
+  }, {
+    "name" : "prio",
+    "type" : "Number"
+  }, {
+    "name" : "kind"
+  }, {
+    "name" : "description"
+  }, {
+    "name" : "done",
+    "type" : "DateTime"
+  }, {
+    "name" : "n",
+    "type" : "Number"
+  }, {
+    "name" : "count",
+    "type" : "Number"
+  }, {
+    "name" : "actoruser"
+  }, {
+    "name" : "actorusers",
+    "type" : "List<String>"
+  }, {
+    "name" : "note"
+  }, {
+    "name" : "subtype"
+  }, {
+    "name" : "taskNotes",
+    "type" : "List<ch.ivyteam.ivy.workflow.INote>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "adhoc",
+    "type" : "Boolean"
+  } ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "CreditDossier",
+  "namespace" : "com.axonivy.portal.userexamples.credit",
+  "isBusinessCaseData" : true,
+  "fields" : [ {
+    "name" : "customer",
+    "type" : "com.axonivy.portal.userexamples.credit.Person"
+  }, {
+    "name" : "request",
+    "type" : "com.axonivy.portal.userexamples.credit.CreditRequest"
+  }, {
+    "name" : "decision",
+    "type" : "com.axonivy.portal.userexamples.credit.Decision"
+  }, {
+    "name" : "verifierComment"
+  }, {
+    "name" : "internalCreditComment"
+  }, {
+    "name" : "externalCreditComment"
+  } ]
+}

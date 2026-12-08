@@ -5,19 +5,25 @@ Studienmaterial zur Bachelorarbeit „Konzeption eines Gütesiegels für KI-gene
 ## Aufbau
 
 ```
-cases/       Unterlagen je Prüffall (P00 Pretest, P01–P08)
+.devcontainer/ Entwicklungsumgebung: Dev Container mit Axon Ivy Engine 14.0.0, Java 25, Maven, Claude Code
+cases/       Unterlagen je Prüffall (Stand alte Auswahl P00–P08, wird neu aufgesetzt)
                fall.md        Steckbrief: Quelle, Commit, Lizenz, Abgrenzung, Voraussetzungen
                aufgabe.md     Aufgabenbeschreibung für das Vibecoding
                protokoll.md   Prompts, Modell, Datum, manuelle Eingriffe
                testfaelle.md  fachliche Testfälle, identisch für beide Varianten
 reference/   Originale (Referenzlösungen) als Ivy-Projekte, je Projekt genau einmal, unverändert
+               *-14-0-0       öffentliche Projekte der Axon Ivy AG (übernommen aus der Testumgebung Ivytest)
+               kitamura       interner PoC (P07, Kunde A)
 generated/   KI-Varianten, ein Ivy-Projekt je Prüffall
 results/     screening/ (Projektsichtung) · measurements/ · ratings/ (Blindbewertung) · analysis/
-mocks/       Attrappen externer Dienste (DocuWare, natif.ai) mit Testdaten und Test-PDFs
-scripts/     deploy.sh (Bauen + Deployen), sichtung_messung.sh
+mocks/       Attrappen externer Dienste (DocuWare, natif.ai) mit Testdaten und Test-PDFs (für P07)
+scripts/     sichtung_messung.sh
+archive/     docker-compose/: frühere Umgebung (compose.yaml, ivy.yaml, deploy.sh, launcher.zip), nicht mehr in Gebrauch
 ```
 
 ## Prüffälle
+
+> Veraltet: Die Tabelle zeigt die alte Auswahl. Die Referenzen von P00–P06 und P08 sind aus `reference/` entfernt (in der Git-Historie bis Commit c0e4cd9).
 
 | Fall | Prozess | Referenz (`reference/…`) | KI-Variante (`generated/…`) |
 |---|---|---|---|
@@ -35,17 +41,15 @@ P00–P06 sind öffentliche Projekte der Axon Ivy AG. P07 und P08 sind interne P
 
 ## Ausführen
 
-```bash
-docker compose up -d                 # Engine 14.0.2 starten
-scripts/deploy.sh P01 reference      # → Applikation p01-reference
-scripts/deploy.sh P01 generated      # → Applikation p01-generated
-```
+Das Repository in VS Code öffnen und „Reopen in Container“ wählen. Der Dev Container installiert die Axon Ivy Engine 14.0.0 und die Axon-Ivy-Extension; die Extension startet die Engine und deployt alle Ivy-Projekte im Workspace in die Entwickler-Applikation.
 
-- **Eine Applikation je Fall und Variante:** z. B. `p01-reference` und `p01-generated`. Dadurch gibt es keine Konflikte bei Projekt-IDs, Rollen oder Abhängigkeiten, und beide Varianten laufen unter gleichen Bedingungen.
-- **Was das Skript macht:** Es baut das Projekt mit Maven, packt abhängige Projekte (Portal, Smart Workflow) mit dazu und legt alles ins Deploy-Verzeichnis der Engine. Ein erneuter Aufruf erzeugt eine neue Version.
-- **Wo die Anwendungen laufen:** Prozesse unter `http://localhost:8080/<application>/`, Verwaltung im Engine Cockpit unter `http://localhost:8080/system/engine-cockpit`.
-- **Externe Dienste:** werden in Tests durch die Attrappen in `mocks/` ersetzt (`http://localhost:8090`). Die Umleitung steht in `cases/Pxx_*/app.yaml` und gilt für beide Varianten.
-- **Demo-Modus:** Die Engine läuft im Demo-Modus. Nach einem Neustart sind alle Applikationen und Daten weg; dann neu deployen.
+- **Prozesse starten:** Dev-Workflow-UI unter `http://localhost:8080/~Developer-<workspace>/dev-workflow-ui/faces/home.xhtml` (Port 8080 wird weitergeleitet).
+- **Verwaltung:** Engine Cockpit unter `http://localhost:8080/system/engine-cockpit`.
+- **Engine-Konfiguration:** `.devcontainer/setup-engine-config.sh` (läuft nach jedem Container-Rebuild, schaltet die PrimeFaces-CSP ab).
+- **Claude-Hooks:** `.claude/hooks/protect-ivy-versions.py` verhindert Änderungen an Ivy-Versionen, `.claude/hooks/report-file-changes.py` meldet jede geänderte Datei.
+- **Externe Dienste (P07):** Die Attrappen in `mocks/` laufen im Dev Container noch nicht automatisch.
+
+Die frühere Umgebung mit `docker compose` (Engine 14.0.2, eine Applikation je Fall und Variante, Startseite `launcher`) liegt unter `archive/docker-compose/`.
 
 ## Entwickeln (VS Code)
 

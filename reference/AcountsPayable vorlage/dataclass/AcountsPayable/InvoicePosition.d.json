@@ -1,0 +1,23 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "InvoicePosition",
+  "namespace" : "AcountsPayable",
+  "fields" : [ {
+    "name" : "costCenter",
+    "comment" : "Kostenstelle"
+  }, {
+    "name" : "glAccount",
+    "comment" : "Sachkonto"
+  }, {
+    "name" : "description"
+  }, {
+    "name" : "netAmount",
+    "type" : "java.math.BigDecimal"
+  }, {
+    "name" : "vatRate",
+    "type" : "java.math.BigDecimal"
+  }, {
+    "name" : "grossAmount",
+    "type" : "java.math.BigDecimal"
+  } ]
+}

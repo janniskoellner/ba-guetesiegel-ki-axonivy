@@ -6,7 +6,7 @@
 | Quelle | Projektarchiv `ivy-poc-kitamura-main.zip` (Stand 02.12.2026), SHA-256 `4d3de41d89a8cf260267ef87139e982e03700ebddf28e6bc2ef2284d7cbbba5d` |
 | Entwickelt von | Entwicklern der Wertschöpfer IT GmbH, manuell (nicht KI-generiert; Auskunft J. Köllner, 02.12.2026), nicht vom Verfasser |
 | Öffentlich | Nein → keine Data Contamination möglich |
-| Axon Ivy | 14.0 (Projektformat nach Konvertierung `140200`) |
+| Axon Ivy | 14.0.0 (Projektformat `140023`; zuvor nach Konvertierung `140200` für 14.0.2, siehe Änderung 7) |
 | Referenzprojekt im Repo | `reference/kitamura` (nur das Fachprojekt; die mitgelieferte Kopie des Axon Ivy Portal ist nicht übernommen) |
 | KI-Variante im Repo | `generated/p07-eingangsrechnung` (wird beim Vibecoding angelegt) |
 | Engine-Applikationen | `p07-reference` und `p07-generated` (Deploy: `scripts/deploy.sh P07 reference` bzw. `generated`) |
@@ -24,6 +24,7 @@ Das Archiv ließ sich auf der Engine 14.0.2 nicht deployen (Projektformat `14001
 | 4 | `config/variables.yaml`: drei Geheimnisse (DocuWare-Passwort, IDP-API-Key, Mailbox-Passwort) durch `''` ersetzt | Verfasser | nein (Konfiguration) |
 | 5 | `dialog/kitamura/UploadIncomingInvoiceDialog/UploadIncomingInvoiceDialog.xhtml`: Attribut `sizeLimit="10485760"` → `sizeLimit="#{10485760}"`. PrimeFaces 15 lehnt den festen Wert ab („Component property sizeLimit is not writable“), der Upload-Dialog öffnete nicht. Wert unverändert (10 MB). | Verfasser (mit Claude) | ja, rein technisch |
 | 6 | `dialog/kitamura/InitialInvoiceReview/InitialInvoiceReview.xhtml`: `p:selectOneRadio` (Abbruchgrund) `layout="grid"` → `layout="responsive"`. PrimeFaces 15 kennt `grid` nicht mehr; das Rendern brach ab und jede Aktion in der Prüfmaske endete mit „View expired“. | Verfasser (mit Claude) | ja, rein technisch |
+| 7 | Rückstufung auf die Engine 14.0.0 des Dev Containers (08.12.2026): `.ivyproject` `version=140200 → 140023`, `pom.xml` Parent `ivy-project-parent` `14.0.2 → 14.0.0`. Sonst keine Dateien geändert; Schema-Verweise (`14.0`) und PrimeFaces-Namespaces entsprechen bereits den 14.0.0-Projekten (z. B. workflow-demos 14.0.0). Build gegen Engine 14.0.0: BUILD SUCCESS, 0 Fehler, 37 Warnungen. | Claude (auf Anweisung des Verfassers) | ja, rein technisch |
 
 **Bewertung für die Studie:** Änderungen 5 und 6 passen nur Attributwerte an PrimeFaces 15 an. Änderung 2 ist ein kleiner Eingriff (3 Zeilen + Hilfsmethode), der nur die Lauffähigkeit herstellt und die fachliche Logik nicht ändert. Bei der Messung von P07 wird er als Limitation genannt. Messwerte der Referenz beziehen sich auf den angepassten Stand. Die Kompilierfehler des Archivs sind ebenfalls festgehalten (68 Meldungen, Log vom 02.12.2026).
 
@@ -44,6 +45,15 @@ Durchlauf in `p07-reference` mit Testnutzer `backoffice`, externe Dienste über 
 1. Die UserTasks „Technical approval“ und „Management approval“ haben keinen Dialog und keine Aufgabenbezeichnung; der Prozess ist nach der fachlichen Freigabe unvollständig (PoC-Stand).
 2. Gateway `sumLimit`: Die Bedingung `grossAmount >= 1000 → no approval required` steht vor `grossAmount > 1000 → approval required`. Da die erste zutreffende Bedingung gewinnt, wird die Freigabe durch die Geschäftsführung nie verlangt. Die Variable `Accounting.InvoiceManagementApprovalLimit` wird nicht genutzt.
 3. Der Empfängerabgleich prüft nur, ob der Name „kitamura“ enthält (`InvoiceValidator`, als PoC gekennzeichnet).
+
+## Bereinigung der Referenz (02.12.2026)
+
+Auf Entscheidung des Verfassers wurden aus `reference/kitamura/process/` alle Prozesse gelöscht, die nicht zum Prüfobjekt eines Falls gehören. Sie waren Beispielprozesse des Herstellers und hätten im Portal neben den Prüfprozessen gestanden. Gelöscht wurden nur Prozesse außerhalb des Prüfobjekts (Händlerportal, automatischer Mail-Eingang). Die zugehörigen Dialoge und Java-Klassen bleiben unverändert im Projekt.
+
+- **Gelöscht:** `kitamura/MailPoller`, `kitamura/dealer/DashboardProcess`, `kitamura/dealer/OrderProcess`, `kitamura/dealer/PriceListProcess`, `kitamura/dealer/ServiceTicketOverviewInternalProcess`, `kitamura/dealer/ServiceTicketOverviewProcess`, `kitamura/dealer/ServiceTicketProcess`
+- **Nicht verändert:** die Prozesse des Prüfobjekts, alle Dialoge, Datenklassen und Java-Klassen
+- **Wiederherstellbar:** Originalstand im Git-Commit `478ef70`
+- **Folge für die Messung:** keine für das Prüfobjekt; projektweite Kennzahlen (z. B. Anzahl Prozesse) beziehen sich auf den bereinigten Stand
 
 ## Abgrenzung des Prüfobjekts
 

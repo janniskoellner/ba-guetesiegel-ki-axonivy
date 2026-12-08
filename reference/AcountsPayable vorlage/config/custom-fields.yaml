@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/custom-fields.json
+#
+# == Custom Fields Information ==
+# 
+# You can define here your project custom fields.
+# Have a look at our documentation for more information.
+#
+CustomFields:
+  #  Tasks:
+  #    MyTaskCustomField:
+  #      Label: My task custom field
+  #      Description: This new task custom field can be used to ...
+  #      Type: STRING
+  Cases:
+    MyCreditorCompany:
+      Label: Creditor
+      Description: Creditor
+      Type: STRING
+      Category: AP
+    MyInvoiceGrossAmount:
+      Label: Invoice Gross Amount
+      Description: Invoice Gross Amount
+      Type: NUMBER
+      Category: AP
+    MyInvoiceDiscountDueDate:
+      Label: Invoice  Discount Due Date
+      Description: Invoice Discount Due Date
+      Type: TIMESTAMP
+      Category: AP
+#  Starts:
+#    MyStartCustomField:
+#      Label: My start custom field
+#      Description: This new start custom field can be used to ...

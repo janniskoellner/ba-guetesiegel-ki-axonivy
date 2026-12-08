@@ -1,0 +1,102 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19FD1B772CC818BA",
+  "config" : {
+    "data" : "AcountsPayable.CaseDetailData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "caseDetails",
+      "config" : {
+        "signature" : "caseDetails",
+        "input" : {
+          "params" : [
+            { "name" : "uuid", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.uuid" : "param.uuid"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 560, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "Script",
+      "name" : "Load case data from where it was saved",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import AcountsPayable.InvoiceProcessingData;",
+            "",
+            "import ch.ivyteam.ivy.workflow.ITask;",
+            "",
+            "// get Process Data of Last Task of Case\"",
+            "ITask task=ivy.wf.findCase(in.uuid).tasks().all().getLast() as ITask;",
+            "ivy.log.info(\"Task name for task data {0}\",task.name);",
+            "in.processData=task.getStartProcessData() as InvoiceProcessingData;",
+            "",
+            "//Note: This is not the best way - because the latest data could be also on the end of that latest task"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 236, "y" : 61 },
+        "size" : { "width" : 136, "height" : 54 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f7", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "DialogCall",
+      "name" : "Display",
+      "config" : {
+        "dialog" : "AcountsPayable.APGui:start(AcountsPayable.InvoiceProcessingData)",
+        "call" : {
+          "map" : {
+            "param.invoiceProcessing" : "in.processData"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 432, "y" : 152 }
+      },
+      "connect" : [
+        { "id" : "f6", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "DialogCall",
+      "config" : {
+        "dialog" : "AcountsPayable.APCaseDetails:start(AcountsPayable.CaseDetailData)",
+        "call" : {
+          "map" : {
+            "param.caseDetail" : "in"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "result.caseDetail"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 428, "y" : 62 }
+      },
+      "connect" : [
+        { "id" : "f8", "to" : "f1", "color" : "default" }
+      ]
+    } ]
+}

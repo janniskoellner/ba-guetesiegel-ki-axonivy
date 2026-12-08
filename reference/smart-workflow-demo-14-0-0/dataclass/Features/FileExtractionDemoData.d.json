@@ -1,0 +1,33 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "FileExtractionDemoData",
+  "namespace" : "Features",
+  "fields" : [ {
+    "name" : "firstInvoice",
+    "type" : "java.io.File",
+    "modifiers" : [ ]
+  }, {
+    "name" : "invoiceList",
+    "type" : "com.axonivy.utils.ai.InvoiceList"
+  }, {
+    "name" : "text"
+  }, {
+    "name" : "secondInvoice",
+    "type" : "java.io.File",
+    "modifiers" : [ ]
+  }, {
+    "name" : "pdfAsPath",
+    "type" : "java.nio.file.Path",
+    "modifiers" : [ ]
+  }, {
+    "name" : "pdfAsIvyFile",
+    "type" : "ch.ivyteam.ivy.scripting.objects.File"
+  }, {
+    "name" : "firstStream",
+    "type" : "java.io.InputStream",
+    "modifiers" : [ ]
+  }, {
+    "name" : "secondBinary",
+    "type" : "ch.ivyteam.ivy.scripting.objects.Binary"
+  } ]
+}

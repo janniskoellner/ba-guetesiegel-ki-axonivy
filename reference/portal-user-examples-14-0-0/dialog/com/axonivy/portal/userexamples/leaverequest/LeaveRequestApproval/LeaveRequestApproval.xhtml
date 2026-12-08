@@ -1,0 +1,83 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
+  xmlns:ic="http://ivyteam.ch/jsf/component" xmlns:p="primefaces"
+  xmlns:pe="primefaces.extensions" xmlns:fn="jakarta.tags.functions">
+<h:body>
+  <ui:composition template="/layouts/frame-10.xhtml">
+    <ui:define name="title">#{ivy.cms.co("/Labels/LeaveRequest/LeaveSteps/approval")}</ui:define>
+
+    <ui:define name="content">
+      <h:outputStylesheet library="css" name="portal-root-variables.css" />
+      <h:outputStylesheet library="css" name="portal-variables-#{ivyFreyaTheme.mode}.css" />
+      <h:outputStylesheet library="css" name="portal-user-examples.css" />
+
+      <h:form id="leave-request">
+        <h:panelGroup styleClass="ui-g ui-fluid portal-card-container">
+          <div class="ui-g-12"></div>
+          <p:panel styleClass="card ui-g-12 ui-md-12">
+            <h4>#{ivy.cms.co('/Labels/LeaveRequest/approvalTaskIntro')}</h4>
+            <h:panelGroup styleClass="ui-g" layout="block">
+              <p:messages styleClass="ui-g-12" />
+              <h:panelGrid columns="1" columnClasses="u-text-align-leff ui-g-12" styleClass="ui-g-12">
+                <h:panelGroup class="MarTop10">
+                  <p:outputLabel for="requester" value="#{ivy.cms.co('/Labels/LeaveRequest/requester')}" />
+                  <p:inputText id="requester" disabled="true" value="#{data.requester.displayName}"
+                    styleClass="MarTop10" />
+                </h:panelGroup>
+
+                <h:panelGroup class="MarTop20">
+                  <p:outputLabel for="leave-type" value="#{ivy.cms.co('/Labels/LeaveRequest/leaveType')}" />
+                  <p:inputText id="leave-type" value="#{data.leaveRequestData.leaveType.getLabel()}" disabled="true"
+                    styleClass="MarTop10" />
+                </h:panelGroup>
+
+                <h:panelGroup class="MarTop20">
+                  <p:outputLabel for="from" value="#{ivy.cms.co('/Labels/LeaveRequest/from')}" />
+                  <p:datePicker id="from" value="#{data.leaveRequestData.from}" locale="#{localeBean.locale}"
+                    styleClass="MarTop10" 
+                    showTime="#{!dateTimePatternBean.isTimeHidden}" disabled="true" focusOnSelect="true" />
+                </h:panelGroup>
+
+                <h:panelGroup class="MarTop20">
+                  <p:outputLabel for="to" value="#{ivy.cms.co('/Labels/LeaveRequest/to')} " />
+                  <p:datePicker id="to" value="#{data.leaveRequestData.to}" locale="#{localeBean.locale}"
+                    styleClass="MarTop10" 
+                    showTime="#{!dateTimePatternBean.isTimeHidden}" disabled="true" focusOnSelect="true" />
+                </h:panelGroup>
+
+                <h:panelGroup class="MarTop20">
+                  <p:outputLabel for="approver" value="#{ivy.cms.co('/Labels/LeaveRequest/approver')}" />
+                  <p:inputText id="approver" value="#{data.approver.displayName}" disabled="true" styleClass="MarTop10" />
+                </h:panelGroup>
+
+                <h:panelGroup>
+                  <p:outputLabel for="requester-comment" value="#{ivy.cms.co('/Labels/LeaveRequest/requesterComment')} " />
+                  <p:inputTextarea id="requester-comment" value="#{data.leaveRequestData.requesterComment}"
+                    styleClass="MarTop10" disabled="true" rows="5" />
+                </h:panelGroup>
+
+                <h:panelGroup>
+                  <p:outputLabel for="approver-comment" value="#{ivy.cms.co('/Labels/LeaveRequest/approverComment')}" />
+                  <p:inputTextarea id="approver-comment" value="#{data.leaveRequestData.approverComment}"
+                    required="true" rows="5"
+                    requiredMessage="#{ivy.cms.co('/Labels/LeaveRequest/approverComment')}: #{ivy.cms.co('/Labels/RequiredFieldMessage')}" />
+                </h:panelGroup>
+              </h:panelGrid>
+            </h:panelGroup>
+
+          </p:panel>
+        </h:panelGroup>
+        <p:commandButton value="#{ivy.cms.co('/Dialog/Common/approve')}" icon="ti ti-check"
+          styleClass="Fright MarTop10" partialSubmit="true" id="approved-btn" actionListener="#{logic.approved}"
+          process=":leave-request" update=":leave-request" style="width: auto" />
+        <p:spacer width="5px" styleClass="Fright MarTop10" />
+        <p:commandButton value="#{ivy.cms.co('/Dialog/Common/reject')}" icon="ti ti-trash" partialSubmit="true"
+          id="rejected-btn" styleClass="secondary-btn Fright MarTop10" actionListener="#{logic.rejected}"
+          process=":leave-request" update=":leave-request" style="width: auto" />
+      </h:form>
+      <ic:com.axonivy.portal.components.IFrameTaskConfig processSteps="#{portalComponentUtilsBean.convertToJSON(data.steps)}" currentProcessStep="1" />
+
+    </ui:define>
+  </ui:composition>
+</h:body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ShoppingStoreData",
+  "namespace" : "com.axonivy.utils.smart.workflow.demo.shopping.store.ShoppingStore",
+  "fields" : [ {
+    "name" : "searchTerm",
+    "modifiers" : [ ]
+  }, {
+    "name" : "filteredProducts",
+    "type" : "List<com.axonivy.utils.smart.workflow.demo.erp.product.model.Product>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "searched",
+    "type" : "Boolean",
+    "modifiers" : [ ]
+  }, {
+    "name" : "searchCriteria",
+    "type" : "com.axonivy.utils.smart.workflow.demo.erp.product.repository.ProductSearchCriteria",
+    "modifiers" : [ ]
+  }, {
+    "name" : "cartItems",
+    "type" : "List<com.axonivy.utils.smart.workflow.demo.erp.store.CartItem>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "productToCart",
+    "type" : "com.axonivy.utils.smart.workflow.demo.erp.product.model.Product",
+    "modifiers" : [ ]
+  }, {
+    "name" : "selectedCartItem",
+    "type" : "com.axonivy.utils.smart.workflow.demo.erp.store.CartItem",
+    "modifiers" : [ ]
+  }, {
+    "name" : "translatedSearchTerm",
+    "modifiers" : [ ]
+  }, {
+    "name" : "categories",
+    "type" : "List<com.axonivy.utils.smart.workflow.demo.erp.product.category.ProductCategory>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "searchResponse",
+    "type" : "com.axonivy.utils.smart.workflow.demo.erp.store.SearchResponse",
+    "modifiers" : [ ]
+  } ]
+}

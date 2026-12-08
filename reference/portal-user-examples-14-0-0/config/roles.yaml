@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/roles.json
+Roles:
+  # Darf alle Demo-Prozesse starten, die nicht fuer die Studie freigegeben sind (User "studie" hat diese Rolle NICHT)
+  - Id: AlleProzesse
