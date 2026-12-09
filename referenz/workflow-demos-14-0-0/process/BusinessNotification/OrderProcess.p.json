@@ -12,7 +12,7 @@
         "signature" : "startOrder",
         "request" : {
           "description" : "Bestellung erfassen → Bearbeitung (Processor) → Lieferung (Deliverer) → Rechnung → Zahlung buchen (Finance). Bei jedem Schritt wird eine Benachrichtigung verschickt.",
-          "name" : "4 Bestellabwicklung",
+          "name" : "5 Bestellabwicklung",
           "category" : "notification",
           "customFields" : [
             { "name" : "cssIcon", "value" : "ti ti-message-circle-2" }

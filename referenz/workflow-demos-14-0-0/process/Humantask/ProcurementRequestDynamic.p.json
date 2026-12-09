@@ -17,6 +17,12 @@
           "customFields" : [
             { "name" : "cssIcon", "value" : "ti ti-toilet-paper" }
           ]
+        },
+        "permission" : {
+          "anonymous" : false,
+          "roles" : [
+            "AlleProzesse"
+          ]
         }
       },
       "visual" : {

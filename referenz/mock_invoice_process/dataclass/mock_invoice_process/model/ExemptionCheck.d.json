@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "ExemptionCheck",
+  "namespace": "mock_invoice_process.model",
+  "comment": "Ergebnis der Prüfung einer Freistellungsbescheinigung (§ 48b EStG) beim BZSt-Portal EIBE, an der Rechnung als Prüfnachweis gespeichert.",
+  "fields": [
+    {
+      "name": "status",
+      "comment": "VALID, NOT_YET_VALID, EXPIRED, NOT_FOUND, REVOKED, INPUT_ERROR, TECHNICAL_ERROR, CONFIG_ERROR oder DISABLED (Text im CMS /Labels/ExemptionStatus)",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "message",
+      "comment": "Meldung des Connectors",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "checkedAt",
+      "type": "DateTime",
+      "comment": "Zeitpunkt der Abfrage",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "queryNumber",
+      "comment": "Abfrage-Nr. im BZSt-Log (abfrage_nr), Prüfnachweis",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "errorCode",
+      "comment": "EIBE-Fehlercode (000 = Datensatz gefunden)",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "taxNumber",
+      "comment": "Steuernummer laut EIBE (umgewandelt, 15-stellig)",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "securityNumber",
+      "comment": "Sicherheitsnummer laut EIBE",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "stateKey",
+      "comment": "Verwendeter Länderschlüssel",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "validFrom",
+      "type": "Date",
+      "comment": "Gültig ab laut EIBE",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "validUntil",
+      "type": "Date",
+      "comment": "Gültig bis laut EIBE; leer = nicht befristet",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "holderName",
+      "comment": "Inhaber laut EIBE (Vorname Nachname bzw. Firma)",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "holderStreet",
+      "comment": "Straße bzw. Postfach des Inhabers laut EIBE",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "holderPostalCode",
+      "comment": "PLZ des Inhabers laut EIBE",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "holderCity",
+      "comment": "Ort des Inhabers laut EIBE",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "restricted",
+      "type": "Boolean",
+      "comment": "Bescheinigung ist auf einen Leistungsempfänger oder ein Gewerk beschränkt",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "restriction",
+      "comment": "Beschränkung als Text (Leistungsempfänger, Gewerk, Ort der Bauleistung, Ende)",
+      "modifiers": [ "PERSISTENT" ]
+    },
+    {
+      "name": "retryLater",
+      "type": "Boolean",
+      "comment": "Vorübergehender Fehler: später erneut prüfen",
+      "modifiers": [ "PERSISTENT" ]
+    }
+  ]
+}

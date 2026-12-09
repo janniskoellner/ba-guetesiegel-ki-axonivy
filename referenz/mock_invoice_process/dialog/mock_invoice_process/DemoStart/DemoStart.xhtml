@@ -1,0 +1,73 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets" xmlns:ic="http://ivyteam.ch/jsf/component" xmlns:p="primefaces"
+  xmlns:pe="primefaces.extensions" template="/layouts/app-page.xhtml">
+  <!-- Startdialog der Demo: zehn feste Demo-Rechnungen, je gewaehlter Rechnung startet der Hilfsprozess DemoStart
+       einen Fall InvoiceProcessing. -->
+  <ui:param name="pageTitle" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Title')}" />
+  <ui:param name="pageDescription" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Subtitle')}" />
+  <ui:param name="backAction" value="close" />
+  <ui:param name="info" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Info')}" />
+  <ui:param name="errorMessage" value="#{data.errorMessage}" />
+
+  <ui:define name="actions">
+    <p:commandButton id="start-all" actionListener="#{logic.alleStarten}"
+      value="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/StartAll')}"
+      process="@form" update="@form" icon="ti ti-player-track-next" styleClass="ui-button-secondary" />
+    <p:commandButton id="start-selected" actionListener="#{logic.starten}"
+      value="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/StartSelected')}"
+      process="@form" update="@form" icon="ti ti-player-play" />
+  </ui:define>
+
+  <ui:define name="body">
+    <!-- Rollenkonzept: an = Aufgaben je Rolle/Bauleiter, aus = alle Aufgaben an Everybody (schnelles Durchklicken) -->
+    <p:panel id="mode-panel" styleClass="i-panel" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/ModePanel')}">
+      <h:panelGroup layout="block">
+        <p:selectBooleanCheckbox id="use-roles" value="#{data.useRoles}" styleClass="app-no-dirty"
+          itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/UseRoles')}" />
+        <h:outputText id="use-roles-hint" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/UseRolesHint')}" styleClass="app-field-help" />
+      </h:panelGroup>
+    </p:panel>
+
+    <p:panel id="scenarios-panel" styleClass="i-panel"
+      header="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Panel')}">
+      <p class="app-intro">#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Intro')}</p>
+      <p:dataTable id="scenarios-table" value="#{data.scenarios}" var="szenario" rowKey="#{szenario.key}"
+        paginator="true" paginatorPosition="bottom" rows="20" paginatorAlwaysVisible="false"
+        emptyMessage="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Empty')}">
+        <p:column styleClass="app-col-select" ariaHeaderText="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Select')}">
+          <p:selectBooleanCheckbox id="selected" value="#{szenario.selected}" styleClass="app-no-dirty"
+            ariaLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Select')}" />
+        </p:column>
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Number')}" styleClass="app-col-index">
+          <h:outputText id="number" value="#{szenario.number}" />
+        </p:column>
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Invoice')}">
+          <h:outputText id="creditor" value="#{szenario.creditorName}" />
+          <h:panelGroup layout="block" styleClass="app-muted">
+            <p:link id="document" href="#{szenario.documentUrl}" target="_blank" value="#{szenario.invoiceNumber}"
+              title="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/OpenDocument')}" />
+          </h:panelGroup>
+        </p:column>
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Type')}" styleClass="app-col-number">
+          <h:outputText id="invoice-type"
+            value="#{szenario.invoiceType eq 'SUBUNTERNEHMER' ? ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Subcontractor') : ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Material')}"
+            styleClass="app-tag app-tag-outline #{szenario.invoiceType eq 'SUBUNTERNEHMER' ? 'app-tag-yellow' : 'app-tag-blue'}" />
+        </p:column>
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Amount')}" styleClass="app-col-amount">
+          <h:outputText id="amount" value="#{szenario.grossAmount}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+        </p:column>
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Scenario')}">
+          <h:outputText id="title" value="#{szenario.title}" />
+          <h:panelGroup layout="block" styleClass="app-field-help">
+            <h:outputText id="description" value="#{szenario.description}" />
+          </h:panelGroup>
+        </p:column>
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/DemoStart/Path')}">
+          <h:outputText id="path" value="#{szenario.path}" />
+        </p:column>
+      </p:dataTable>
+    </p:panel>
+  </ui:define>
+</ui:composition>

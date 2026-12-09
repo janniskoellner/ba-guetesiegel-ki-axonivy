@@ -105,3 +105,8 @@ Users:
       - PortalSupport
       - CoreSupport
       - MarketSupport
+      # Rollen aus dem Projekt mock_invoice_process (Rechnungseingang)
+      - Verwaltung
+      - Bauleiter
+      - Geschaeftsfuehrung
+      - Buchhaltung

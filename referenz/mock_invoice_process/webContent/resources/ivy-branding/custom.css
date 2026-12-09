@@ -1,0 +1,54 @@
+:root {
+  --ivy-warning-color: hsl(0,73.9%,39%);
+  --ivy-primary-color-h: 235;
+  --ivy-primary-color-s: 58%;
+  --ivy-primary-color-l: 43.9%;
+  --ivy-primary-dark-color: hsl(235, 58%, 43.9%);
+  --ivy-primary-darker-color: hsl(235, 58%, 43.9%);
+}
+
+/* === DASHBOARD CARD TEST === */
+.dashboard-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* === WELCOME WIDGET TEST === */
+.welcome-widget-panel {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3B4DB8 0%, #1a2a7a 100%);
+}
+
+/* === LOGIN FOOTER OVERRIDE === */
+.login-footer h4,
+.login-footer h6 {
+  font-size: 0;
+}
+
+.login-footer h4::after {
+  content: "DocuWare Ivy Portal";
+  font-size: 1.17rem;
+  font-weight: bold;
+}
+
+.login-footer h6::after {
+  content: "Copyright \00a9 DocuWare Ivy Portal";
+  font-size: 0.85rem;
+}
+
+/* === ENGINE EXCEPTION PAGE FOOTER OVERRIDE === */
+.exception-footer h4,
+.exception-footer h6 {
+  font-size: 0;
+}
+
+.exception-footer h4::after {
+  content: "DocuWare Ivy Portal";
+  font-size: 1.17rem;
+  font-weight: bold;
+}
+
+.exception-footer h6::after {
+  content: "Copyright \00a9 DocuWare Ivy Portal";
+  font-size: 0.85rem;
+}

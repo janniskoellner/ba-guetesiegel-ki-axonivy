@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/users.json
+# Testbenutzer nur für die Designer-Simulation (fiktive Personen, werden nicht ausgeliefert).
+# Der Benutzername eines Bauleiters gehört in Invoice.siteManager bzw. in die Stammdaten
+# (SelectOption.value der Bauleiterliste).
+Users:
+  - Name: verwaltung
+    FullName: Vera Verwaltung
+    Mail: verwaltung@example.com
+    Password: test
+    Roles:
+      - Verwaltung
+  - Name: bauleiter1
+    FullName: Bernd Bauleiter
+    Mail: bauleiter1@example.com
+    Password: test
+    Roles:
+      - Bauleiter
+  - Name: bauleiter2
+    FullName: Bianca Bauleiterin
+    Mail: bauleiter2@example.com
+    Password: test
+    Roles:
+      - Bauleiter
+  - Name: geschaeftsfuehrung
+    FullName: Georg Geschäftsführer
+    Mail: geschaeftsfuehrung@example.com
+    Password: test
+    Roles:
+      - Geschaeftsfuehrung
+  - Name: buchhaltung
+    FullName: Britta Buchhaltung
+    Mail: buchhaltung@example.com
+    Password: test
+    Roles:
+      - Buchhaltung

@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id": "50289D4E82934728",
+  "kind": "HTML_DIALOG",
+  "config": {
+    "data": "mock_invoice_process.DemoStart.DemoStartData"
+  },
+  "elements": [
+    {
+      "id": "f0",
+      "type": "HtmlDialogStart",
+      "name": "start()",
+      "config": {
+        "signature": "start",
+        "result": {
+          "params": [
+            {
+              "name": "keys",
+              "type": "java.util.List<String>",
+              "desc": "Zu startende Szenarien (leer = nichts starten)"
+            },
+            {
+              "name": "documentBase",
+              "type": "String",
+              "desc": "Basis-URL der Rechnungs-PDFs"
+            },
+            {
+              "name": "useRoles",
+              "type": "Boolean",
+              "desc": "Rollenkonzept anwenden"
+            }
+          ],
+          "map": {
+            "result.keys": "in.keys",
+            "result.documentBase": "in.documentBase",
+            "result.useRoles": "in.useRoles"
+          }
+        },
+        "guid": "A6312753F4B1AA9D"
+      },
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 64
+        }
+      },
+      "connect": [
+        {
+          "id": "f0c",
+          "to": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "type": "Script",
+      "name": "Szenarien laden",
+      "config": {
+        "output": {
+          "code": "import mock_invoice_process.demo.DemoRechnungen;\n\nin.documentBase = DemoRechnungen.dokumentBasis(ivy.html.wr(DemoRechnungen.BEISPIEL_DATEI));\nin.scenarios = DemoRechnungen.szenarien(in.documentBase);\nin.keys = DemoRechnungen.auswahl(null, false);\nin.errorMessage = null;\nin.useRoles = true;"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 64
+        }
+      },
+      "connect": [
+        {
+          "id": "f1c",
+          "to": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "HtmlDialogEnd",
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 64
+        }
+      }
+    },
+    {
+      "id": "f3",
+      "type": "HtmlDialogEventStart",
+      "name": "starten",
+      "config": {
+        "guid": "BC3550E96769D676"
+      },
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f3c",
+          "to": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "type": "Script",
+      "name": "Auswahl übernehmen",
+      "config": {
+        "output": {
+          "code": "import mock_invoice_process.demo.DemoRechnungen;\n\nin.keys = DemoRechnungen.auswahl(in.scenarios, false);\nin.errorMessage = in.keys.isEmpty() ? ivy.cms.co(\"/Dialogs/mock_invoice_process/DemoStart/NoneSelected\") : null;"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f4c",
+          "to": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "type": "Alternative",
+      "name": "etwas markiert?",
+      "config": {
+        "conditions": {
+          "f5a": "!in.keys.isEmpty()"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f5a",
+          "to": "f6",
+          "label": {
+            "name": "ja"
+          }
+        },
+        {
+          "id": "f5b",
+          "to": "f7",
+          "label": {
+            "name": "nein"
+          },
+          "via": [
+            {
+              "x": 416,
+              "y": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "type": "HtmlDialogExit",
+      "visual": {
+        "at": {
+          "x": 576,
+          "y": 160
+        }
+      }
+    },
+    {
+      "id": "f7",
+      "type": "HtmlDialogEnd",
+      "visual": {
+        "at": {
+          "x": 576,
+          "y": 240
+        }
+      }
+    },
+    {
+      "id": "f8",
+      "type": "HtmlDialogEventStart",
+      "name": "alleStarten",
+      "config": {
+        "guid": "B044781D2FDC650A"
+      },
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 336
+        }
+      },
+      "connect": [
+        {
+          "id": "f8c",
+          "to": "f9"
+        }
+      ]
+    },
+    {
+      "id": "f9",
+      "type": "Script",
+      "name": "Alle übernehmen",
+      "config": {
+        "output": {
+          "code": "import mock_invoice_process.demo.DemoRechnungen;\n\nin.keys = DemoRechnungen.auswahl(in.scenarios, true);"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 336
+        }
+      },
+      "connect": [
+        {
+          "id": "f9c",
+          "to": "f10"
+        }
+      ]
+    },
+    {
+      "id": "f10",
+      "type": "HtmlDialogExit",
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 336
+        }
+      }
+    },
+    {
+      "id": "f11",
+      "type": "HtmlDialogEventStart",
+      "name": "close",
+      "config": {
+        "guid": "B3969C5D65253AED"
+      },
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 432
+        }
+      },
+      "connect": [
+        {
+          "id": "f11c",
+          "to": "f12"
+        }
+      ]
+    },
+    {
+      "id": "f12",
+      "type": "Script",
+      "name": "Nichts starten",
+      "config": {
+        "output": {
+          "code": "import mock_invoice_process.demo.DemoRechnungen;\n\nin.keys = DemoRechnungen.auswahl(null, false);"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 432
+        }
+      },
+      "connect": [
+        {
+          "id": "f12c",
+          "to": "f13"
+        }
+      ]
+    },
+    {
+      "id": "f13",
+      "type": "HtmlDialogExit",
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 432
+        }
+      }
+    }
+  ]
+}

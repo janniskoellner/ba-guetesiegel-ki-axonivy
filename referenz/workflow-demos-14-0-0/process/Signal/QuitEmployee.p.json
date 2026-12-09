@@ -21,8 +21,7 @@
         "permission" : {
           "anonymous" : false,
           "roles" : [
-            "HR Manager",
-            "Studie"
+            "HR Manager"
           ]
         },
         "task" : {

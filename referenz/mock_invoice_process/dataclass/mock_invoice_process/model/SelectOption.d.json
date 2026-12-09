@@ -1,0 +1,29 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "SelectOption",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Eintrag einer Auswahlliste aus den Stammdaten.",
+  "fields" : [
+    {
+      "name" : "value",
+      "comment" : "Schlüssel, z. B. Projektnummer, Sachkonto, Benutzername",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "label",
+      "comment" : "Anzeigetext, z. B. '3969 — Nordring 40, Groß-Gerau'",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "parentValue",
+      "comment" : "Übergeordneter Schlüssel, z. B. Projektnummer eines Bauleiters",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

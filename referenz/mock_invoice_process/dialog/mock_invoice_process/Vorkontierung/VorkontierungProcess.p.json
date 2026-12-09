@@ -1,0 +1,675 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "DFD82D3D37B7EEFA",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "mock_invoice_process.Vorkontierung.VorkontierungData"
+  },
+  "elements" : [
+    {
+      "type" : "HtmlDialogStart",
+      "name" : "start(Invoice,MasterData)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            {
+              "name" : "invoice",
+              "type" : "mock_invoice_process.model.Invoice",
+              "desc" : "Rechnung"
+            },
+            {
+              "name" : "masterData",
+              "type" : "mock_invoice_process.model.MasterData",
+              "desc" : "Stammdaten für die Auswahllisten (Stammdaten / ERP)"
+            }
+          ],
+          "map" : {
+            "out.invoice" : "param.invoice",
+            "out.masterData" : "param.masterData"
+          }
+        },
+        "result" : {
+          "params" : [
+            {
+              "name" : "invoice",
+              "type" : "mock_invoice_process.model.Invoice",
+              "desc" : "Rechnung mit allen Änderungen des Schritts"
+            },
+            {
+              "name" : "decision",
+              "type" : "String",
+              "desc" : "Entscheidung"
+            },
+            {
+              "name" : "comment",
+              "type" : "String",
+              "desc" : "Begründung"
+            }
+          ],
+          "map" : {
+            "result.invoice" : "in.invoice",
+            "result.decision" : "in.decision",
+            "result.comment" : "in.comment"
+          }
+        },
+        "guid" : "266DB08233B01E43"
+      },
+      "id" : "f0",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 64
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f100",
+          "to" : "f1"
+        }
+      ]
+    },
+    {
+      "id" : "f1",
+      "type" : "Script",
+      "name" : "Dialog vorbereiten",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\nimport mock_invoice_process.dialog.InvoiceDialogs;\n\nin.invoice = InvoiceDialogs.vorbereiten(in.invoice);\nin.documentView = InvoiceDialogs.dokumentAnsicht(in.invoice);\nin.masterData = InvoiceDialogs.vorbereiten(in.masterData);\nVorkontierungRechner.vorbereiten(in);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 64
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f101",
+          "to" : "f2"
+        }
+      ]
+    },
+    {
+      "id" : "f2",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 64
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "vorkontieren",
+      "config" : {
+        "guid" : "0114C5437A9BB344"
+      },
+      "id" : "f3",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 160
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f102",
+          "to" : "f4"
+        }
+      ]
+    },
+    {
+      "id" : "f4",
+      "type" : "Script",
+      "name" : "Vorkontierung abschließen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\nimport mock_invoice_process.dialog.InvoiceDialogs;\n\nVorkontierungRechner.berechne(in);\nin.decision = \"VORKONTIERT\";\nInvoiceDialogs.protokollieren(in.invoice, \"Vorkontierung\", in.decision, in.comment);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 160
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f103",
+          "to" : "f5"
+        }
+      ]
+    },
+    {
+      "id" : "f5",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 160
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "zurueckstellen",
+      "config" : {
+        "guid" : "5E997AA429D267F2"
+      },
+      "id" : "f6",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 256
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f104",
+          "to" : "f7"
+        }
+      ]
+    },
+    {
+      "id" : "f7",
+      "type" : "Script",
+      "name" : "Zurückstellen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.decision = \"ZURUECKGESTELLT\";\nInvoiceDialogs.protokollieren(in.invoice, \"Vorkontierung\", in.decision, in.comment);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 256
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f105",
+          "to" : "f8"
+        }
+      ]
+    },
+    {
+      "id" : "f8",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 256
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "79B2EA24F1D545DD"
+      },
+      "id" : "f9",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 352
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f106",
+          "to" : "f10"
+        }
+      ]
+    },
+    {
+      "id" : "f10",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 352
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogMethodStart",
+      "name" : "neuBerechnen()",
+      "config" : {
+        "signature" : "neuBerechnen",
+        "guid" : "4424853A4B884DCC"
+      },
+      "id" : "f11",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 448
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f107",
+          "to" : "f12"
+        }
+      ]
+    },
+    {
+      "id" : "f12",
+      "type" : "Script",
+      "name" : "Neu berechnen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\n\nVorkontierungRechner.berechne(in);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 448
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f108",
+          "to" : "f13"
+        }
+      ]
+    },
+    {
+      "id" : "f13",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 448
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogMethodStart",
+      "name" : "zusammenfassen()",
+      "config" : {
+        "signature" : "zusammenfassen",
+        "guid" : "12B08A55D34BFD57"
+      },
+      "id" : "f14",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 544
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f109",
+          "to" : "f15"
+        }
+      ]
+    },
+    {
+      "id" : "f15",
+      "type" : "Script",
+      "name" : "Zusammenfassen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\n\nVorkontierungRechner.zusammenfassen(in);\nVorkontierungRechner.berechne(in);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 544
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f110",
+          "to" : "f16"
+        }
+      ]
+    },
+    {
+      "id" : "f16",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 544
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogMethodStart",
+      "name" : "aufloesen()",
+      "config" : {
+        "signature" : "aufloesen",
+        "guid" : "E11FB22D5A50E461"
+      },
+      "id" : "f17",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 640
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f111",
+          "to" : "f18"
+        }
+      ]
+    },
+    {
+      "id" : "f18",
+      "type" : "Script",
+      "name" : "Auflösen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\n\nVorkontierungRechner.aufloesen(in);\nVorkontierungRechner.berechne(in);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 640
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f112",
+          "to" : "f19"
+        }
+      ]
+    },
+    {
+      "id" : "f19",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 640
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogMethodStart",
+      "name" : "positionHinzufuegen()",
+      "config" : {
+        "signature" : "positionHinzufuegen",
+        "guid" : "5294E2BF4C1F88A3"
+      },
+      "id" : "f20",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 736
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f113",
+          "to" : "f21"
+        }
+      ]
+    },
+    {
+      "id" : "f21",
+      "type" : "Script",
+      "name" : "Zeile hinzufügen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\n\nVorkontierungRechner.hinzufuegen(in);\nVorkontierungRechner.berechne(in);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 736
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f114",
+          "to" : "f22"
+        }
+      ]
+    },
+    {
+      "id" : "f22",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 736
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogMethodStart",
+      "name" : "positionEntfernen(Integer)",
+      "config" : {
+        "signature" : "positionEntfernen",
+        "guid" : "D8FD7332FBDDCDD8",
+        "input" : {
+          "params" : [
+            {
+              "name" : "positionNumber",
+              "type" : "java.lang.Integer",
+              "desc" : "Positionsnummer"
+            }
+          ],
+          "map" : {
+            "out.removePositionNumber" : "param.positionNumber"
+          }
+        }
+      },
+      "id" : "f23",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 832
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f115",
+          "to" : "f24"
+        }
+      ]
+    },
+    {
+      "id" : "f24",
+      "type" : "Script",
+      "name" : "Zeile entfernen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\n\nVorkontierungRechner.entfernen(in, in.removePositionNumber);\nVorkontierungRechner.berechne(in);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 832
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f116",
+          "to" : "f25"
+        }
+      ]
+    },
+    {
+      "id" : "f25",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 832
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogMethodStart",
+      "name" : "alleEntfernen()",
+      "config" : {
+        "signature" : "alleEntfernen",
+        "guid" : "397FB4C1A2379AAE"
+      },
+      "id" : "f26",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 928
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f117",
+          "to" : "f27"
+        }
+      ]
+    },
+    {
+      "id" : "f27",
+      "type" : "Script",
+      "name" : "Alle entfernen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\n\nVorkontierungRechner.alleEntfernen(in);\nVorkontierungRechner.berechne(in);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 928
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f118",
+          "to" : "f28"
+        }
+      ]
+    },
+    {
+      "id" : "f28",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 928
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogMethodStart",
+      "name" : "kontierungZuruecksetzen()",
+      "config" : {
+        "signature" : "kontierungZuruecksetzen",
+        "guid" : "6111B558C2864DD0"
+      },
+      "id" : "f29",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 1024
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f119",
+          "to" : "f30"
+        }
+      ]
+    },
+    {
+      "id" : "f30",
+      "type" : "Script",
+      "name" : "Kontierung zurücksetzen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\n\nVorkontierungRechner.zuruecksetzen(in);\nVorkontierungRechner.berechne(in);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 1024
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f120",
+          "to" : "f31"
+        }
+      ]
+    },
+    {
+      "id" : "f31",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 1024
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogMethodStart",
+      "name" : "alleMarkieren()",
+      "config" : {
+        "signature" : "alleMarkieren",
+        "guid" : "CF2CB31B5C215066"
+      },
+      "id" : "f32",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 1120
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f121",
+          "to" : "f33"
+        }
+      ]
+    },
+    {
+      "id" : "f33",
+      "type" : "Script",
+      "name" : "Alle markieren",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.calc.VorkontierungRechner;\n\n// Alle zusammenfassen (JourFixe 04.12.2026): alle Zeilen markieren; das Popup Zusammenfassen\n// wird mit der Kontierung der ersten Zeile vorbelegt\nVorkontierungRechner.alleMarkieren(in);\nVorkontierungRechner.berechne(in);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 1120
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f122",
+          "to" : "f34"
+        }
+      ]
+    },
+    {
+      "id" : "f34",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 1120
+        }
+      }
+    }
+  ]
+}

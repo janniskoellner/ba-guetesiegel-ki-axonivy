@@ -1,0 +1,57 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "FachlichePruefungData",
+  "namespace" : "mock_invoice_process.FachlichePruefung",
+  "fields" : [
+    {
+      "name" : "invoice",
+      "type" : "mock_invoice_process.model.Invoice",
+      "comment" : "Rechnung"
+    },
+    {
+      "name" : "documentView",
+      "type" : "mock_invoice_process.ui.DocumentView",
+      "comment" : "Dokumentvorschau: angezeigtes Dokument"
+    },
+    {
+      "name" : "decision",
+      "comment" : "Entscheidung des Schritts"
+    },
+    {
+      "name" : "comment",
+      "comment" : "Begründung (Pflicht je nach Entscheidung, bei Ablehnung optional)"
+    },
+    {
+      "name" : "emailSupplier",
+      "type" : "Boolean",
+      "comment" : "Lieferant bei Ablehnung per E-Mail informieren"
+    },
+    {
+      "name" : "review",
+      "type" : "mock_invoice_process.ui.ReviewSummary",
+      "comment" : "Rolle und Summen der Prüfung"
+    },
+    {
+      "name" : "masterData",
+      "type" : "mock_invoice_process.model.MasterData",
+      "comment" : "Stammdaten (Projekte, Bauleiter)"
+    },
+    {
+      "name" : "siteManagerOptions",
+      "type" : "java.util.List<mock_invoice_process.model.SelectOption>",
+      "comment" : "Bauleiter des gewählten Projekts (Neuzuweisung)"
+    },
+    {
+      "name" : "newProjectNumber",
+      "comment" : "Neuzuweisung: Projekt"
+    },
+    {
+      "name" : "newSiteManager",
+      "comment" : "Neuzuweisung: Bauleiter"
+    },
+    {
+      "name" : "rejectionReason",
+      "comment" : "Ablehnungsgrund (Code, Text im CMS /Labels/RejectionReason): Pflicht bei Ablehnung"
+    }
+  ]
+}

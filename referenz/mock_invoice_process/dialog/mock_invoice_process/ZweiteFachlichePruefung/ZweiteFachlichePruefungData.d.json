@@ -1,0 +1,39 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ZweiteFachlichePruefungData",
+  "namespace" : "mock_invoice_process.ZweiteFachlichePruefung",
+  "fields" : [
+    {
+      "name" : "invoice",
+      "type" : "mock_invoice_process.model.Invoice",
+      "comment" : "Rechnung"
+    },
+    {
+      "name" : "documentView",
+      "type" : "mock_invoice_process.ui.DocumentView",
+      "comment" : "Dokumentvorschau: angezeigtes Dokument"
+    },
+    {
+      "name" : "decision",
+      "comment" : "Entscheidung des Schritts"
+    },
+    {
+      "name" : "comment",
+      "comment" : "Begründung (Pflicht je nach Entscheidung)"
+    },
+    {
+      "name" : "emailSupplier",
+      "type" : "Boolean",
+      "comment" : "Lieferant bei Ablehnung per E-Mail informieren"
+    },
+    {
+      "name" : "rejectionReason",
+      "comment" : "Ablehnungsgrund (Code, Text im CMS /Labels/RejectionReason): Pflicht bei Ablehnung"
+    },
+    {
+      "name" : "review",
+      "type" : "mock_invoice_process.ui.ReviewSummary",
+      "comment" : "Rolle und Summen der Prüfung"
+    }
+  ]
+}

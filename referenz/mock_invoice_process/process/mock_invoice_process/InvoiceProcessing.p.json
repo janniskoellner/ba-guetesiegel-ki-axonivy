@@ -1,0 +1,1195 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id": "9954CD061942F701",
+  "config": {
+    "data": "mock_invoice_process.InvoiceProcessingData"
+  },
+  "elements": [
+    {
+      "id": "f0",
+      "type": "RequestStart",
+      "name": "Start Demo-Rechnung",
+      "config": {
+        "signature": "start",
+        "input": {
+          "params": [
+            {
+              "name": "invoice",
+              "type": "mock_invoice_process.model.Invoice",
+              "desc": "Demo-Rechnung (ersetzt DocuWare / IDP-Auslese und die Stammdaten / ERP-Abfragen)"
+            },
+            {
+              "name": "masterData",
+              "type": "mock_invoice_process.model.MasterData",
+              "desc": "Stammdaten (ersetzt Stammdaten / ERP)"
+            },
+            {
+              "name": "useRoles",
+              "type": "Boolean",
+              "desc": "Rollenkonzept anwenden (false = alle Aufgaben an Everybody)"
+            }
+          ],
+          "map": {
+            "out.invoice": "param.invoice",
+            "out.masterData": "param.masterData",
+            "out.useRoles": "param.useRoles"
+          }
+        },
+        "request": {
+          "name": "Demo-Rechnungseingang",
+          "description": "Wird vom Hilfsprozess DemoStart je Demo-Rechnung ausgelöst.",
+          "isVisibleOnStartList": false
+        },
+        "triggerable": true,
+        "task": {
+          "responsible": {
+            "roles": [
+              "SYSTEM"
+            ]
+          }
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 656,
+          "y": 160
+        },
+        "description": "Demo-Rechnungseingang (alle Fremdsysteme gemockt)"
+      },
+      "connect": [
+        {
+          "id": "f100",
+          "to": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "type": "Script",
+      "name": "Rechnung übernehmen",
+      "config": {
+        "output": {
+          "code": [
+            "import mock_invoice_process.process.RechnungsAblauf;",
+            "in.invoice = RechnungsAblauf.uebernehmen(in.invoice);"
+          ]
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 816,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f101",
+          "to": "f6"
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "type": "Script",
+      "name": "Sachliche Prüfung (automatisch)",
+      "config": {
+        "output": {
+          "code": [
+            "import mock_invoice_process.process.RechnungsAblauf;",
+            "import mock_invoice_process.process.AutomatischePruefung;",
+            "import mock_invoice_process.demo.DemoSysteme;",
+            "RechnungsAblauf.bauleiterErmitteln(in.invoice, in.masterData);",
+            "in.orderCheck = DemoSysteme.bestellabgleich(in.invoice);",
+            "AutomatischePruefung.pruefen(in.invoice, in.masterData, in.orderCheck);",
+            "ivy.case.setName(RechnungsAblauf.fallname(in.invoice));"
+          ]
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 976,
+          "y": 160
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f106",
+          "to": "f7"
+        }
+      ]
+    },
+    {
+      "id": "f7",
+      "type": "Alternative",
+      "name": "Prüfung bestanden?",
+      "config": {
+        "conditions": {
+          "f107": "mock_invoice_process.dialog.InvoiceDialogs.pruefungBestanden(in.invoice)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1104,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f107",
+          "to": "f12",
+          "label": {
+            "name": "bestanden"
+          }
+        },
+        {
+          "id": "f108",
+          "to": "f8",
+          "label": {
+            "name": "Abweichung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f8",
+      "type": "UserTask",
+      "name": "Sachliche Prüfung",
+      "config": {
+        "dialog": "mock_invoice_process.SachlichPruefen:start(mock_invoice_process.model.Invoice,mock_invoice_process.model.MasterData)",
+        "call": {
+          "map": {
+            "param.invoice": "in.invoice",
+            "param.masterData": "in.masterData"
+          }
+        },
+        "task": {
+          "name": "<%= mock_invoice_process.process.RechnungsAblauf.aufgabe(\"SachlichPruefen\", in.invoice, in.decision) %>",
+          "responsible": {
+            "type": "ROLE_FROM_ATTRIBUTE",
+            "script": "mock_invoice_process.demo.DemoRollen.rolle(in.useRoles, \"Verwaltung\")"
+          }
+        },
+        "output": {
+          "map": {
+            "out": "in",
+            "out.invoice": "result.invoice",
+            "out.decision": "result.decision",
+            "out.comment": "result.comment",
+            "out.emailSupplier": "result.emailSupplier",
+            "out.rejectionReason": "result.rejectionReason"
+          }
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1104,
+          "y": 304
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f109",
+          "to": "f9"
+        }
+      ]
+    },
+    {
+      "id": "f9",
+      "type": "Alternative",
+      "name": "Entscheidung Verwaltung",
+      "config": {
+        "conditions": {
+          "f110": "\"WEITER\".equals(in.decision)",
+          "f111": "\"DIREKTE_FREIGABE\".equals(in.decision)",
+          "f112": "\"ABGELEHNT\".equals(in.decision)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1104,
+          "y": 432
+        }
+      },
+      "connect": [
+        {
+          "id": "f110",
+          "to": "f11",
+          "label": {
+            "name": "weiter"
+          }
+        },
+        {
+          "id": "f111",
+          "to": "f22",
+          "via": [
+            {
+              "x": 1104,
+              "y": 512
+            },
+            {
+              "x": 2400,
+              "y": 512
+            }
+          ],
+          "label": {
+            "name": "direkte Freigabe"
+          }
+        },
+        {
+          "id": "f112",
+          "to": "f40",
+          "via": [
+            {
+              "x": 1104,
+              "y": 640
+            }
+          ],
+          "label": {
+            "name": "abgelehnt"
+          }
+        },
+        {
+          "id": "f113",
+          "to": "f8",
+          "via": [
+            {
+              "x": 1040,
+              "y": 432
+            },
+            {
+              "x": 1040,
+              "y": 304
+            }
+          ],
+          "label": {
+            "name": "zurückgestellt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f11",
+      "type": "Script",
+      "name": "Bauleiter ermitteln",
+      "config": {
+        "output": {
+          "code": [
+            "import mock_invoice_process.process.RechnungsAblauf;",
+            "import mock_invoice_process.process.AutomatischePruefung;",
+            "RechnungsAblauf.bauleiterErmitteln(in.invoice, in.masterData);",
+            "AutomatischePruefung.baustellePruefen(in.invoice, in.masterData);"
+          ]
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1232,
+          "y": 432
+        }
+      },
+      "connect": [
+        {
+          "id": "f114",
+          "to": "f10"
+        }
+      ]
+    },
+    {
+      "id": "f10",
+      "type": "Alternative",
+      "name": "Bauleiter bekannt?",
+      "config": {
+        "conditions": {
+          "f115": "mock_invoice_process.process.RechnungsAblauf.bauleiterBekannt(in.invoice)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1232,
+          "y": 304
+        }
+      },
+      "connect": [
+        {
+          "id": "f115",
+          "to": "f12",
+          "label": {
+            "name": "ja"
+          }
+        },
+        {
+          "id": "f116",
+          "to": "f8",
+          "label": {
+            "name": "nein"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f12",
+      "type": "Alternative",
+      "name": "Freistellung prüfen?",
+      "config": {
+        "conditions": {
+          "f117": "mock_invoice_process.process.RechnungsAblauf.freistellungPruefen(in.invoice)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1232,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f117",
+          "to": "f14",
+          "label": {
+            "name": "ja"
+          }
+        },
+        {
+          "id": "f118",
+          "to": "f16",
+          "via": [
+            {
+              "x": 1232,
+              "y": 48
+            },
+            {
+              "x": 1680,
+              "y": 48
+            }
+          ],
+          "label": {
+            "name": "nein"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f14",
+      "type": "UserTask",
+      "name": "Prüfung Freistellung",
+      "config": {
+        "dialog": "mock_invoice_process.PruefungFreistellung:start(mock_invoice_process.model.Invoice)",
+        "call": {
+          "map": {
+            "param.invoice": "in.invoice"
+          }
+        },
+        "task": {
+          "name": "<%= mock_invoice_process.process.RechnungsAblauf.aufgabe(\"PruefungFreistellung\", in.invoice, in.decision) %>",
+          "responsible": {
+            "type": "ROLE_FROM_ATTRIBUTE",
+            "script": "mock_invoice_process.demo.DemoRollen.rolle(in.useRoles, \"Geschaeftsfuehrung\")"
+          }
+        },
+        "output": {
+          "map": {
+            "out": "in",
+            "out.invoice": "result.invoice",
+            "out.decision": "result.decision",
+            "out.comment": "result.comment",
+            "out.emailSupplier": "result.emailSupplier",
+            "out.rejectionReason": "result.rejectionReason"
+          }
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1392,
+          "y": 160
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f119",
+          "to": "f15"
+        }
+      ]
+    },
+    {
+      "id": "f15",
+      "type": "Alternative",
+      "name": "Entscheidung Geschäftsführung",
+      "config": {
+        "conditions": {
+          "f120": "\"WEITERGELEITET\".equals(in.decision) || \"WEITERGELEITET_MIT_KUERZUNG\".equals(in.decision)",
+          "f121": "\"ABGELEHNT\".equals(in.decision)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1536,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f120",
+          "to": "f16",
+          "label": {
+            "name": "weitergeleitet"
+          }
+        },
+        {
+          "id": "f121",
+          "to": "f40",
+          "via": [
+            {
+              "x": 1536,
+              "y": 640
+            }
+          ],
+          "label": {
+            "name": "abgelehnt"
+          }
+        },
+        {
+          "id": "f122",
+          "to": "f14",
+          "via": [
+            {
+              "x": 1536,
+              "y": 304
+            },
+            {
+              "x": 1392,
+              "y": 304
+            }
+          ],
+          "label": {
+            "name": "zurückgestellt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f16",
+      "type": "UserTask",
+      "name": "Fachliche Prüfung",
+      "config": {
+        "dialog": "mock_invoice_process.FachlichePruefung:start(mock_invoice_process.model.Invoice,mock_invoice_process.model.MasterData)",
+        "call": {
+          "map": {
+            "param.invoice": "in.invoice",
+            "param.masterData": "in.masterData"
+          }
+        },
+        "task": {
+          "name": "<%= mock_invoice_process.process.RechnungsAblauf.aufgabe(\"FachlichePruefung\", in.invoice, in.decision) %>",
+          "responsible": {
+            "type": "MEMBERS_FROM_ATTRIBUTE",
+            "script": "mock_invoice_process.demo.DemoRollen.bauleiter(in.useRoles, in.invoice.siteManager)"
+          }
+        },
+        "output": {
+          "map": {
+            "out": "in",
+            "out.invoice": "result.invoice",
+            "out.decision": "result.decision",
+            "out.comment": "result.comment",
+            "out.emailSupplier": "result.emailSupplier",
+            "out.rejectionReason": "result.rejectionReason",
+            "out.newProjectNumber": "result.newProjectNumber",
+            "out.newSiteManager": "result.newSiteManager"
+          }
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1680,
+          "y": 160
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f123",
+          "to": "f17"
+        }
+      ]
+    },
+    {
+      "id": "f17",
+      "type": "Alternative",
+      "name": "Entscheidung Bauleiter",
+      "config": {
+        "conditions": {
+          "f124": "\"FREIGEGEBEN\".equals(in.decision)",
+          "f125": "\"NEU_ZUGEWIESEN\".equals(in.decision)",
+          "f126": "\"ABGELEHNT\".equals(in.decision)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1824,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f124",
+          "to": "f18",
+          "label": {
+            "name": "freigegeben"
+          }
+        },
+        {
+          "id": "f125",
+          "to": "f19",
+          "label": {
+            "name": "neu zugewiesen"
+          }
+        },
+        {
+          "id": "f126",
+          "to": "f40",
+          "via": [
+            {
+              "x": 1904,
+              "y": 224
+            },
+            {
+              "x": 1904,
+              "y": 640
+            }
+          ],
+          "label": {
+            "name": "abgelehnt"
+          }
+        },
+        {
+          "id": "f127",
+          "to": "f16",
+          "via": [
+            {
+              "x": 1824,
+              "y": 256
+            },
+            {
+              "x": 1680,
+              "y": 256
+            }
+          ],
+          "label": {
+            "name": "offen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f19",
+      "type": "Script",
+      "name": "Neu zuweisen",
+      "config": {
+        "output": {
+          "code": [
+            "import mock_invoice_process.process.RechnungsAblauf;",
+            "import mock_invoice_process.process.AutomatischePruefung;",
+            "RechnungsAblauf.neuZuweisen(in.invoice, in.masterData, in.newProjectNumber, in.newSiteManager);",
+            "AutomatischePruefung.baustellePruefen(in.invoice, in.masterData);"
+          ]
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1824,
+          "y": 304
+        }
+      },
+      "connect": [
+        {
+          "id": "f128",
+          "to": "f21"
+        }
+      ]
+    },
+    {
+      "id": "f21",
+      "type": "Alternative",
+      "name": "Neuer Bauleiter bekannt?",
+      "config": {
+        "conditions": {
+          "f129": "mock_invoice_process.process.RechnungsAblauf.bauleiterBekannt(in.invoice)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1824,
+          "y": 432
+        }
+      },
+      "connect": [
+        {
+          "id": "f129",
+          "to": "f16",
+          "via": [
+            {
+              "x": 1680,
+              "y": 432
+            }
+          ],
+          "label": {
+            "name": "ja"
+          }
+        },
+        {
+          "id": "f130",
+          "to": "f8",
+          "via": [
+            {
+              "x": 1824,
+              "y": 560
+            },
+            {
+              "x": 1000,
+              "y": 560
+            },
+            {
+              "x": 1000,
+              "y": 304
+            }
+          ],
+          "label": {
+            "name": "nein"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f18",
+      "type": "Alternative",
+      "name": "Subunternehmer?",
+      "config": {
+        "conditions": {
+          "f131": "mock_invoice_process.process.RechnungsAblauf.istSubunternehmer(in.invoice)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 1968,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f131",
+          "to": "f20",
+          "label": {
+            "name": "Subunternehmer"
+          }
+        },
+        {
+          "id": "f132",
+          "to": "f22",
+          "via": [
+            {
+              "x": 1968,
+              "y": 48
+            },
+            {
+              "x": 2400,
+              "y": 48
+            }
+          ],
+          "label": {
+            "name": "Material"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f20",
+      "type": "UserTask",
+      "name": "2. fachliche Prüfung",
+      "config": {
+        "dialog": "mock_invoice_process.ZweiteFachlichePruefung:start(mock_invoice_process.model.Invoice)",
+        "call": {
+          "map": {
+            "param.invoice": "in.invoice"
+          }
+        },
+        "task": {
+          "name": "<%= mock_invoice_process.process.RechnungsAblauf.aufgabe(\"ZweiteFachlichePruefung\", in.invoice, in.decision) %>",
+          "responsible": {
+            "type": "ROLE_FROM_ATTRIBUTE",
+            "script": "mock_invoice_process.demo.DemoRollen.rolle(in.useRoles, \"Geschaeftsfuehrung\")"
+          }
+        },
+        "output": {
+          "map": {
+            "out": "in",
+            "out.invoice": "result.invoice",
+            "out.decision": "result.decision",
+            "out.comment": "result.comment",
+            "out.emailSupplier": "result.emailSupplier",
+            "out.rejectionReason": "result.rejectionReason"
+          }
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 2112,
+          "y": 160
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f133",
+          "to": "f23"
+        }
+      ]
+    },
+    {
+      "id": "f23",
+      "type": "Alternative",
+      "name": "Entscheidung Geschäftsführung",
+      "config": {
+        "conditions": {
+          "f134": "\"FREIGEGEBEN\".equals(in.decision)",
+          "f135": "\"ZURUECK_AN_BAULEITER\".equals(in.decision)",
+          "f136": "\"ABGELEHNT\".equals(in.decision)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 2256,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f134",
+          "to": "f22",
+          "label": {
+            "name": "freigegeben"
+          }
+        },
+        {
+          "id": "f135",
+          "to": "f16",
+          "via": [
+            {
+              "x": 2256,
+              "y": 96
+            },
+            {
+              "x": 1680,
+              "y": 96
+            }
+          ],
+          "label": {
+            "name": "zurück an Bauleiter"
+          }
+        },
+        {
+          "id": "f136",
+          "to": "f40",
+          "via": [
+            {
+              "x": 2256,
+              "y": 640
+            }
+          ],
+          "label": {
+            "name": "abgelehnt"
+          }
+        },
+        {
+          "id": "f137",
+          "to": "f20",
+          "via": [
+            {
+              "x": 2256,
+              "y": 256
+            },
+            {
+              "x": 2112,
+              "y": 256
+            }
+          ],
+          "label": {
+            "name": "offen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f22",
+      "type": "Script",
+      "name": "Freigabe",
+      "config": {
+        "output": {
+          "code": "in.invoice.status = \"FREIGEGEBEN\";"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 2400,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f138",
+          "to": "f24"
+        }
+      ]
+    },
+    {
+      "id": "f24",
+      "type": "Script",
+      "name": "Vorgang an Stammdaten / ERP (Mock)",
+      "config": {
+        "output": {
+          "code": [
+            "import mock_invoice_process.demo.DemoSysteme;",
+            "import mock_invoice_process.model.TransferResult;",
+            "TransferResult ergebnis = DemoSysteme.pdsUebergabe(in.invoice);",
+            "in.invoice.pdsTransfer = ergebnis;",
+            "in.exportSuccess = ergebnis.success;",
+            "in.exportMessage = ergebnis.message;",
+            "if (ergebnis.success) {",
+            "  in.invoice.status = \"VORKONTIERUNG\";",
+            "}",
+            "ivy.log.info(\"Übergabe an Stammdaten / ERP (Mock): \" + ergebnis.message);"
+          ]
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 2560,
+          "y": 160
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f139",
+          "to": "f25"
+        }
+      ]
+    },
+    {
+      "id": "f25",
+      "type": "Alternative",
+      "name": "Übergabe Stammdaten / ERP erfolgreich?",
+      "config": {
+        "conditions": {
+          "f140": "in.exportSuccess"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 2704,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f140",
+          "to": "f27",
+          "label": {
+            "name": "erfolgreich"
+          }
+        },
+        {
+          "id": "f141",
+          "to": "f26",
+          "label": {
+            "name": "fehlgeschlagen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f26",
+      "type": "TaskSwitchEvent",
+      "name": "Übergabe an Stammdaten / ERP wiederholen",
+      "config": {
+        "task": {
+          "name": "<%= mock_invoice_process.process.RechnungsAblauf.aufgabe(\"ExportPds\", in1.invoice, null) %>",
+          "description": "<%= mock_invoice_process.process.RechnungsAblauf.hinweis(\"ExportPdsDescription\", in1.exportMessage) %>",
+          "responsible": {
+            "type": "ROLE_FROM_ATTRIBUTE",
+            "script": "mock_invoice_process.demo.DemoRollen.rolle(in1.useRoles, \"Verwaltung\")"
+          }
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 2704,
+          "y": 304
+        }
+      },
+      "connect": [
+        {
+          "id": "f142",
+          "to": "f24",
+          "via": [
+            {
+              "x": 2560,
+              "y": 304
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f27",
+      "type": "UserTask",
+      "name": "Vorkontierung",
+      "config": {
+        "dialog": "mock_invoice_process.Vorkontierung:start(mock_invoice_process.model.Invoice,mock_invoice_process.model.MasterData)",
+        "call": {
+          "map": {
+            "param.invoice": "in.invoice",
+            "param.masterData": "in.masterData"
+          }
+        },
+        "task": {
+          "name": "<%= mock_invoice_process.process.RechnungsAblauf.aufgabe(\"Vorkontierung\", in.invoice, in.decision) %>",
+          "description": "<%= mock_invoice_process.process.RechnungsAblauf.exportFehler(in.exportSuccess, in.exportMessage) %>",
+          "responsible": {
+            "type": "ROLE_FROM_ATTRIBUTE",
+            "script": "mock_invoice_process.demo.DemoRollen.rolle(in.useRoles, \"Buchhaltung\")"
+          }
+        },
+        "output": {
+          "map": {
+            "out": "in",
+            "out.invoice": "result.invoice",
+            "out.decision": "result.decision",
+            "out.comment": "result.comment"
+          }
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 2848,
+          "y": 160
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f143",
+          "to": "f28"
+        }
+      ]
+    },
+    {
+      "id": "f28",
+      "type": "Alternative",
+      "name": "Entscheidung Buchhaltung",
+      "config": {
+        "conditions": {
+          "f144": "\"VORKONTIERT\".equals(in.decision)"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 2992,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f144",
+          "to": "f29",
+          "label": {
+            "name": "vorkontiert"
+          }
+        },
+        {
+          "id": "f145",
+          "to": "f27",
+          "via": [
+            {
+              "x": 2992,
+              "y": 304
+            },
+            {
+              "x": 2848,
+              "y": 304
+            }
+          ],
+          "label": {
+            "name": "zurückgestellt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f29",
+      "type": "Script",
+      "name": "Beleg an Buchhaltung / ERP (Mock)",
+      "config": {
+        "output": {
+          "code": [
+            "import mock_invoice_process.demo.DemoSysteme;",
+            "import mock_invoice_process.model.TransferResult;",
+            "TransferResult ergebnis = DemoSysteme.egeckoUebergabe(in.invoice);",
+            "in.invoice.egeckoTransfer = ergebnis;",
+            "in.exportSuccess = ergebnis.success;",
+            "in.exportMessage = ergebnis.message;",
+            "if (ergebnis.success) {",
+            "  in.invoice.bookingNumber = ergebnis.bookingNumber;",
+            "}",
+            "ivy.log.info(\"Übergabe an Buchhaltung / ERP (Mock): \" + ergebnis.message);"
+          ]
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 3136,
+          "y": 160
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f146",
+          "to": "f30"
+        }
+      ]
+    },
+    {
+      "id": "f30",
+      "type": "Alternative",
+      "name": "Übergabe Buchhaltung / ERP erfolgreich?",
+      "config": {
+        "conditions": {
+          "f147": "in.exportSuccess"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 3280,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f147",
+          "to": "f31",
+          "label": {
+            "name": "erfolgreich"
+          }
+        },
+        {
+          "id": "f148",
+          "to": "f27",
+          "via": [
+            {
+              "x": 3280,
+              "y": 400
+            },
+            {
+              "x": 2848,
+              "y": 400
+            }
+          ],
+          "label": {
+            "name": "fehlgeschlagen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f31",
+      "type": "Script",
+      "name": "Abschließen",
+      "config": {
+        "output": {
+          "code": "in.invoice.status = \"EXPORTIERT\";"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 3408,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f149",
+          "to": "f32"
+        }
+      ]
+    },
+    {
+      "id": "f32",
+      "type": "TaskEnd",
+      "name": "exportiert",
+      "visual": {
+        "at": {
+          "x": 3536,
+          "y": 160
+        }
+      }
+    },
+    {
+      "id": "f40",
+      "type": "Script",
+      "name": "Ablehnung abschließen",
+      "config": {
+        "output": {
+          "code": [
+            "in.invoice.status = \"ABGELEHNT\";",
+            "ivy.log.info(\"Rechnung \" + in.invoice.invoiceNumber + \" abgelehnt: \" + mock_invoice_process.bean.Ablehnungsgruende.text(in.rejectionReason) + \" \" + in.comment);"
+          ]
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 976,
+          "y": 640
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f150",
+          "to": "f41"
+        }
+      ]
+    },
+    {
+      "id": "f41",
+      "type": "TaskEnd",
+      "name": "abgelehnt",
+      "visual": {
+        "at": {
+          "x": 816,
+          "y": 640
+        }
+      }
+    }
+  ]
+}

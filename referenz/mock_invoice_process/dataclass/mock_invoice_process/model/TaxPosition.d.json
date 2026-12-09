@@ -1,0 +1,47 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "TaxPosition",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Steuerposition je Steuerschlüssel (Buchhaltung / ERP FibuBelege), berechnet in der Vorkontierung.",
+  "fields" : [
+    {
+      "name" : "taxKey",
+      "comment" : "Steuerschlüssel für Buchhaltung / ERP, z. B. vvoll; leer = noch nicht bekannt",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "taxRate",
+      "type" : "Double",
+      "comment" : "Steuersatz in Prozent",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "netAmount",
+      "type" : "Double",
+      "comment" : "Nettosumme der Buchungen mit diesem Steuersatz",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "taxAmount",
+      "type" : "Double",
+      "comment" : "Steuerbetrag",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "fromInvoice",
+      "type" : "Boolean",
+      "comment" : "Steuerbetrag von der Rechnung übernommen (sonst berechnet)",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

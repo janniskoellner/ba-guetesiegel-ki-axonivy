@@ -1,0 +1,156 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "InvoicePosition",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Rechnungsposition: Originalwerte aus der IDP-Auslese, geprüfte Werte aus der fachlichen Prüfung (Bauleiter / Geschäftsführung) und Kontierungsvorschlag für die Vorkontierung.",
+  "fields" : [ {
+      "name" : "positionNumber",
+      "type" : "java.lang.Integer",
+      "comment" : "Positionsnummer auf der Rechnung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "articleNumber",
+      "comment" : "Artikel- bzw. Leistungsnummer des Lieferanten",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "description",
+      "comment" : "Positionstext",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "quantity",
+      "type" : "Double",
+      "comment" : "Menge laut Rechnung (Original)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "unit",
+      "comment" : "Mengeneinheit, z. B. Stk, m², t, h",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "unitPrice",
+      "type" : "Double",
+      "comment" : "Einzelpreis netto laut Rechnung (Original)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "totalPrice",
+      "type" : "Double",
+      "comment" : "Gesamtpreis netto laut Rechnung (Original)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "taxRate",
+      "type" : "Double",
+      "comment" : "Steuersatz in Prozent, z. B. 19",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "checkedQuantity",
+      "type" : "Double",
+      "comment" : "Geprüfte Menge (fachliche Prüfung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "checkedUnitPrice",
+      "type" : "Double",
+      "comment" : "Geprüfter Einzelpreis (fachliche Prüfung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "checkedTotalPrice",
+      "type" : "Double",
+      "comment" : "Geprüfter Gesamtpreis = geprüfte Menge × geprüfter Einzelpreis",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "totalPriceManual",
+      "type" : "Boolean",
+      "comment" : "Geprüfter Gesamtpreis wurde direkt eingetragen (gilt statt Menge × Einzelpreis)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "confirmed",
+      "type" : "Boolean",
+      "comment" : "Zeile als korrekt bestätigt",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "lineReduced",
+      "type" : "Boolean",
+      "comment" : "Ganze Zeile gekürzt (gestrichen): geprüfter Gesamtpreis 0 bei Original ungleich 0, berechnet",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "reductionReason",
+      "comment" : "Kürzungsgrund der aktuellen Prüfung (Pflicht bei Änderung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "reduction",
+      "type" : "Double",
+      "comment" : "Kürzung = Gesamtpreis (Original) - geprüfter Gesamtpreis, berechnet",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "quantitySiteManager",
+      "type" : "Double",
+      "comment" : "Geprüfte Menge des Bauleiters (Ausgangswert der 2. fachlichen Prüfung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "unitPriceSiteManager",
+      "type" : "Double",
+      "comment" : "Geprüfter Einzelpreis des Bauleiters",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "totalPriceSiteManager",
+      "type" : "Double",
+      "comment" : "Geprüfter Gesamtpreis des Bauleiters (direkt eingetragen oder Menge × Einzelpreis)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "reductionReasonSiteManager",
+      "comment" : "Kürzungsgrund des Bauleiters",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "priceDeviating",
+      "type" : "Boolean",
+      "comment" : "Nur Anzeige, berechnet: geprüfter Gesamtpreis weicht vom Original ab (Original durchgestrichen)"
+    }, {
+      "name" : "changed",
+      "type" : "Boolean",
+      "comment" : "Nur Anzeige, berechnet: aktuelle Prüfung weicht vom Ausgangswert ab (Kürzungsgrund Pflicht)"
+    }, {
+      "name" : "changedBySiteManager",
+      "type" : "Boolean",
+      "comment" : "Nur Anzeige, berechnet: Bauleiter hat die Zeile geändert"
+    }, {
+      "name" : "changedByRole",
+      "comment" : "Rolle der letzten Änderung: BAULEITER oder GESCHAEFTSFUEHRUNG",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "changedBy",
+      "comment" : "Benutzername der letzten Änderung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "changedAt",
+      "type" : "DateTime",
+      "comment" : "Zeitpunkt der letzten Änderung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "costUnit",
+      "comment" : "Kostenträger (Projektnummer), Kontierungsvorschlag",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "costCenter",
+      "comment" : "Kostenstelle, Kontierungsvorschlag",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "ledgerAccount",
+      "comment" : "Sachkonto, Kontierungsvorschlag",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "bookingPositionNumber",
+      "type" : "java.lang.Integer",
+      "comment" : "Nummer der Buchungsposition, in der diese Position gebucht wird (Zusammenfassen/Auflösen)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "manual",
+      "type" : "Boolean",
+      "comment" : "Position wurde in der Vorkontierung manuell ergänzt (nicht aus der Rechnung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "selected",
+      "type" : "Boolean",
+      "comment" : "Nur Oberfläche: in der Vorkontierung zum Zusammenfassen/Auflösen markiert"
+    }, {
+      "name" : "groupStyle",
+      "comment" : "Nur Oberfläche: Farbklasse der zusammengefassten Buchung (app-booking-group-1..6)"
+    } ]
+}

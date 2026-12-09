@@ -1,0 +1,280 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Invoice",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Eingangsrechnung: Kopfdaten, Kreditor, Rechnungspositionen, Buchungspositionen der Vorkontierung und Dokument in DocuWare.",
+  "fields" : [ {
+      "name" : "invoiceId",
+      "comment" : "Eindeutiger Schlüssel der Rechnung im Workflow (pds_vorgang Nummer wird daraus abgeleitet)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "clientNumber",
+      "comment" : "Mandant (firmaNr): 10 und 20 (Anzeigenamen im CMS, Vorkontierung/Client10 und Client20)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "invoiceNumber",
+      "comment" : "Rechnungsnummer des Lieferanten (pds_vorgang ExterneNummer)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "invoiceType",
+      "comment" : "Rechnungsart: MATERIAL (Materialrechnung) oder SUBUNTERNEHMER (Subunternehmerrechnung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "billingType",
+      "comment" : "Abrechnungsart: INVOICE (Rechnung), PARTIAL (Abschlagsrechnung), FINAL (Schlussrechnung), CREDIT_NOTE (Gutschrift)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "status",
+      "comment" : "Bearbeitungsstand im Workflow, z. B. SACHLICHE_PRUEFUNG, FACHLICHE_PRUEFUNG, VORKONTIERUNG, EXPORTIERT, ABGELEHNT",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "invoiceDate",
+      "type" : "Date",
+      "comment" : "Rechnungsdatum (FibuBelege belegdatum)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "documentDate",
+      "type" : "Date",
+      "comment" : "Belegdatum",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "serviceDate",
+      "type" : "Date",
+      "comment" : "Leistungsdatum",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "receivedDate",
+      "type" : "Date",
+      "comment" : "Eingangsdatum der Rechnung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "period",
+      "comment" : "Buchungsperiode (FibuBelege belegperiode)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "projectNumber",
+      "comment" : "Projektnummer (Kostenträger) laut Stammdaten",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "project",
+      "comment" : "Projekt / Baustelle wie auf der Rechnung, z. B. '3969 - Nordring 40, Groß-Gerau' (Anzeige, in der sachlichen Prüfung änderbar)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "recipient",
+      "comment" : "Rechnungsempfänger laut Rechnung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "siteManager",
+      "comment" : "Benutzername des zuständigen Bauleiters",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "currency",
+      "comment" : "Währung (ISO-Code), Standard EUR",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "netAmount",
+      "type" : "Double",
+      "comment" : "Nettobetrag laut Rechnung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "taxAmount",
+      "type" : "Double",
+      "comment" : "Steuerbetrag laut Rechnung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "grossAmount",
+      "type" : "Double",
+      "comment" : "Bruttobetrag laut Rechnung (FibuBelege Position 350 betrag)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "reverseCharge",
+      "type" : "Boolean",
+      "comment" : "Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "bookingText",
+      "comment" : "Buchungstext",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "bookingNumber",
+      "comment" : "Belegnummer; wird extern vergeben und nach dem Export zurückgeschrieben (Vergabestelle Stammdaten / ERP oder Buchhaltung / ERP noch offen)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "pdsTransfer",
+      "type" : "mock_invoice_process.model.TransferResult",
+      "comment" : "Ergebnis der letzten Übergabe an Stammdaten / ERP (GenImEx), u. a. ImportRequestID zur Nachverfolgung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "egeckoTransfer",
+      "type" : "mock_invoice_process.model.TransferResult",
+      "comment" : "Ergebnis der letzten Übergabe an Buchhaltung / ERP (FibuBelege)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "iban",
+      "comment" : "Gewählte Bankverbindung für die Zahlung (IBAN; kann von der Hauptbank des Kreditors abweichen)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "paymentMethod",
+      "comment" : "Zahlart: UEBERWEISUNG oder LASTSCHRIFT (SEPA-Lastschrift)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "paymentTerms",
+      "comment" : "Zahlungsbedingung laut Rechnung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "dueDate",
+      "type" : "Date",
+      "comment" : "Fälligkeit netto",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "cashDiscountPercent",
+      "type" : "Double",
+      "comment" : "Skonto in Prozent",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "cashDiscountDate",
+      "type" : "Date",
+      "comment" : "Skonto bis",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "securityRetentionPercent",
+      "type" : "Double",
+      "comment" : "Sicherheitseinbehalt in Prozent",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "securityRetentionReason",
+      "comment" : "Grund des Sicherheitseinbehalts",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "otherRetentionAmount",
+      "type" : "Double",
+      "comment" : "Sonstiger Einbehalt (Betrag)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "otherRetentionReason",
+      "comment" : "Grund des sonstigen Einbehalts (Pflicht bei Betrag)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "lumpSumReductionSiteManager",
+      "type" : "Double",
+      "comment" : "Pauschale Kürzung durch den Bauleiter (Betrag)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "lumpSumReductionSiteManagerReason",
+      "comment" : "Grund der pauschalen Kürzung durch den Bauleiter",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "lumpSumReductionManagement",
+      "type" : "Double",
+      "comment" : "Pauschale Kürzung durch die Geschäftsführung (Betrag)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "lumpSumReductionManagementReason",
+      "comment" : "Grund der pauschalen Kürzung durch die Geschäftsführung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "creditor",
+      "type" : "mock_invoice_process.model.Creditor",
+      "comment" : "Kreditor (Rechnungssteller)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "positions",
+      "type" : "java.util.List<mock_invoice_process.model.InvoicePosition>",
+      "comment" : "Rechnungspositionen",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "bookingPositions",
+      "type" : "java.util.List<mock_invoice_process.model.BookingPosition>",
+      "comment" : "Buchungspositionen der Vorkontierung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "document",
+      "type" : "mock_invoice_process.model.Document",
+      "comment" : "Rechnungsdokument in DocuWare mit Anhängen",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "idpOriginal",
+      "type" : "mock_invoice_process.model.InvoiceHeader",
+      "comment" : "Kopfdaten wie von der IDP-Auslese geliefert (vor Änderungen in der sachlichen Prüfung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "checks",
+      "type" : "java.util.List<mock_invoice_process.model.CheckResult>",
+      "comment" : "Ergebnisse der automatischen sachlichen Prüfung (je Prüfpunkt OK + Detail)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "directReleaseAmount",
+      "type" : "Double",
+      "comment" : "Direkte Freigabe an Buchhaltung / ERP: Freigabebetrag (Vorbelegung = Bruttobetrag)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "directReleaseReason",
+      "comment" : "Direkte Freigabe an Buchhaltung / ERP: Begründung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "exemptionCheck",
+      "type" : "mock_invoice_process.model.ExemptionCheck",
+      "comment" : "Letzte Prüfung der Freistellungsbescheinigung beim BZSt (EIBE) im Schritt Prüfung Freistellung; Prüfnachweis (Abfrage-Nr., Zeitpunkt)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "exemptionDeductionPercent",
+      "type" : "Double",
+      "comment" : "Kürzung in Prozent wegen fehlender Freistellung (Prüfung Freistellung, Standard 15 % Bauabzugsteuer); 0 = ohne Kürzung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "reductionTotal",
+      "type" : "Double",
+      "comment" : "Kürzungen gesamt aus den fachlichen Prüfungen (Positionen + pauschal BL + pauschal GF), berechnet",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "securityRetentionAmount",
+      "type" : "Double",
+      "comment" : "Sicherheitseinbehalt in Euro (auf die Nettosumme nach Kürzung), berechnet in der fachlichen Prüfung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "multipleBankAccounts",
+      "type" : "Boolean",
+      "comment" : "Die Rechnung nennt mehr als eine Bankverbindung (IDP)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "cashDiscountAmount",
+      "type" : "Double",
+      "comment" : "Skontobetrag in Euro",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "noCashDiscountConfirmed",
+      "type" : "Boolean",
+      "comment" : "Buchhaltung hat bestätigt, dass ohne Skonto gezahlt wird (Rechnung ohne Skontoangabe)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "paymentAmount",
+      "type" : "Double",
+      "comment" : "Zahlbetrag ohne Skonto = Bruttobetrag - Kürzungen - Sicherheitseinbehalt - sonstiger Einbehalt, berechnet in der Vorkontierung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "accountingPositions",
+      "type" : "java.util.List<mock_invoice_process.model.InvoicePosition>",
+      "comment" : "Kontierungspositionen der Vorkontierung: Kopie der Rechnungspositionen mit Kontierung, inkl. manuell ergänzter Zeilen",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "taxPositions",
+      "type" : "java.util.List<mock_invoice_process.model.TaxPosition>",
+      "comment" : "Steuerpositionen je Steuerschlüssel (FibuBelege), berechnet in der Vorkontierung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "earlierInvoices",
+      "type" : "java.util.List<mock_invoice_process.model.EarlierInvoice>",
+      "comment" : "Frühere Rechnungen / Abschläge desselben Kreditors für dasselbe Projekt",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "orders",
+      "type" : "java.util.List<mock_invoice_process.model.Order>",
+      "comment" : "Bestellungen des Kreditors für das Projekt laut Stammdaten / ERP (Bestellabgleich)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "history",
+      "type" : "java.util.List<mock_invoice_process.model.StepHistory>",
+      "comment" : "Verlauf je Prozessschritt (Fortschrittsanzeige, Protokoll)",
+      "modifiers" : [ "PERSISTENT" ]
+    } ]
+}

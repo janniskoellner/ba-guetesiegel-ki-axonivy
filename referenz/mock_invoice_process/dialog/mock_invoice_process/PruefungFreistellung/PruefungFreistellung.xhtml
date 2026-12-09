@@ -1,0 +1,264 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets" xmlns:ic="http://ivyteam.ch/jsf/component" xmlns:p="primefaces"
+  xmlns:pe="primefaces.extensions" template="/layouts/app-page.xhtml">
+  <ui:param name="pageTitle" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Title')}" />
+  <ui:param name="pageSubject" value="#{data.invoice.invoiceNumber}" />
+  <ui:param name="pageDescription" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Subtitle')}" />
+  <ui:param name="backAction" value="close" />
+  <!-- Zurueck-Pfeil verlaesst den Task (zuruecksetzen, Aufgabenliste), statt den Prozess fortzusetzen -->
+  <ui:param name="backLeavesTask" value="#{true}" />
+  <ui:param name="leaveWarning" value="#{true}" />
+  <ui:param name="pageLayout" value="split" />
+  <ui:param name="footerLayout" value="actions" />
+
+  <ui:define name="actions">
+    <h:outputText id="invoice-type"
+      value="#{data.invoice.invoiceType eq 'SUBUNTERNEHMER' ? ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Subcontractor') : ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Material')}"
+      styleClass="app-tag app-tag-outline #{data.invoice.invoiceType eq 'SUBUNTERNEHMER' ? 'app-tag-yellow' : 'app-tag-blue'}" />
+  </ui:define>
+
+  <ui:define name="header-extra">
+    <ic:mock_invoice_process.ui.StepProgress id="step-progress" steps="#{mockRechnungsSchritte.of(2, data.invoice)}" />
+  </ui:define>
+
+  <ui:define name="body">
+    <p:dialog id="reject-dialog" widgetVar="rejectDialog"
+      header="#{ivy.cms.co('/Labels/RejectConfirm/Header')}"
+      modal="true" responsive="true" closable="false" draggable="false" resizable="false" styleClass="app-modal">
+      <div class="i-flex i-gap i-flex-col">
+        <p class="app-intro">#{ivy.cms.co('/Labels/RejectConfirm/Question')}</p>
+        <h:panelGroup layout="block">
+          <p:selectBooleanCheckbox id="email-supplier" value="#{data.emailSupplier}"
+            itemLabel="#{ivy.cms.co('/Labels/RejectConfirm/EmailSupplier')}" />
+          <h:outputText id="email-supplier-hint" value="#{ivy.cms.co('/Labels/RejectConfirm/EmailHint')}"
+            styleClass="app-field-help" />
+        </h:panelGroup>
+        <div class="i-flex i-gap-2 i-justify-end">
+          <p:commandButton id="reject-cancel" type="button" value="#{ivy.cms.co('/Labels/Cancel')}"
+            onclick="PF('rejectDialog').hide()" styleClass="ui-button-secondary ui-button-flat" />
+          <p:commandButton id="reject-submit" actionListener="#{logic.ablehnen}"
+            value="#{ivy.cms.co('/Labels/RejectConfirm/Confirm')}"
+            process="@form" update="@form" icon="ti ti-x" styleClass="ui-button-danger" />
+        </div>
+      </div>
+    </p:dialog>
+
+    <p:panel id="invoice-fieldset" styleClass="i-panel"
+      header="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/InvoicePanel')}">
+      <dl class="app-fields">
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Supplier')}</dt>
+          <dd><h:outputText id="rechnungssteller" value="#{data.invoice.creditor.name}" /></dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/InvoiceNumber')}</dt>
+          <dd><h:outputText id="rechnungsnummer" value="#{data.invoice.invoiceNumber}" /></dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/InvoiceDate')}</dt>
+          <dd>
+            <h:outputText id="rechnungsdatum" value="#{data.invoice.invoiceDate}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Amount')}</dt>
+          <dd>
+            <h:outputText id="rechnungsbetrag" value="#{data.invoice.grossAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Project')}</dt>
+          <dd><h:outputText id="projekt" value="#{data.invoice.project}" /></dd>
+        </div>
+      </dl>
+    </p:panel>
+
+    <p:panel id="certificate-fieldset" styleClass="i-panel"
+      header="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/CertificatePanel')}">
+      <dl class="app-fields">
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/CertificatePresent')}</dt>
+          <dd>
+            <h:outputText id="certificate-present"
+              value="#{data.certificatePresent ? ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/CertificateYes') : ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/CertificateNo')}" />
+            <ui:fragment rendered="#{not data.certificatePresent}">
+              <span class="app-tag app-tag-red app-tag-inline"><i class="ti ti-alert-circle" aria-hidden="true" />#{ivy.cms.co('/Labels/Deviation')}</span>
+            </ui:fragment>
+          </dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/ValidUntil')}</dt>
+          <dd>
+            <h:outputText id="valid-until" value="#{data.invoice.creditor.exemptionValidUntil}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/ExpiredSince')}</dt>
+          <dd>
+            <h:outputText id="expired-since" value="#{data.expiredSince}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <!-- Erinnerungen an den Subunternehmer (JourFixe 27.11.2026, Nr. 32) -->
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/LastReminder')}</dt>
+          <dd>
+            <h:outputText id="last-reminder" value="#{data.invoice.creditor.exemptionLastReminder}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/RemindersSent')}</dt>
+          <dd><h:outputText id="reminders-sent" value="#{data.invoice.creditor.exemptionReminderCount}" /></dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/WithholdingTax')}</dt>
+          <dd>
+            <h:outputText id="withholding-tax-value" value="#{data.withholdingTaxPercent}">
+              <f:convertNumber maxFractionDigits="2" />
+            </h:outputText>
+            <h:outputText id="withholding-tax-suffix" value=" %" />
+          </dd>
+        </div>
+      </dl>
+    </p:panel>
+
+    <!-- Abgleich mit dem BZSt (EIBE, in der Demo simuliert durch DemoSysteme): Daten aus Stammdaten / ERP und Ergebnis der Abfrage
+         nebeneinander; Abfrage beim Oeffnen des Dialogs und per "Erneut pruefen" (07.12.2026, §3 Nr. 56).
+         Hervorhebung wie die Pruefpunkte (app-panel-linked mit ti-list-check). -->
+    <p:panel id="eibe-fieldset" styleClass="i-panel app-panel-linked">
+      <f:facet name="header"><i class="ti ti-list-check app-panel-linked-icon" aria-hidden="true"></i>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/EibePanel')}</f:facet>
+      <f:facet name="actions">
+        <p:commandButton id="eibe-recheck" actionListener="#{logic.eibePruefen}" process="@this"
+          update="@form:eibe-fieldset" icon="ti ti-refresh" styleClass="ui-button-secondary ui-button-flat"
+          title="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/EibeRecheck')}"
+          ariaLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/EibeRecheck')}" />
+      </f:facet>
+      <p class="app-intro">#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/EibeIntro')}</p>
+      <h:panelGroup id="eibe-hint" layout="block" styleClass="app-hint app-hint-#{data.checkHintLevel}"
+        rendered="#{not empty data.checkHint}">
+        <i class="ti #{data.checkHintLevel eq 'info' ? 'ti-info-circle' : (data.checkHintLevel eq 'error' ? 'ti-alert-circle' : 'ti-alert-triangle')}" aria-hidden="true" />
+        <div class="app-hint-body">#{data.checkHint}</div>
+      </h:panelGroup>
+      <dl class="app-fields">
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/EibeStatus')}</dt>
+          <dd>
+            <h:outputText id="eibe-status"
+              value="#{ivy.cms.co('/Labels/ExemptionStatus/'.concat(data.invoice.exemptionCheck.status))}"
+              styleClass="app-tag #{data.checkStatusClass}" />
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/EibeQueryNumber')}</dt>
+          <dd><h:outputText id="eibe-query-number" value="#{empty data.invoice.exemptionCheck.queryNumber ? '—' : data.invoice.exemptionCheck.queryNumber}" /></dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/EibeCheckedAt')}</dt>
+          <dd>
+            <h:outputText id="eibe-checked-at" value="#{data.invoice.exemptionCheck.checkedAt.toJavaDate()}">
+              <f:convertDateTime pattern="dd.MM.yyyy HH:mm" timeZone="Europe/Berlin" />
+            </h:outputText>
+          </dd>
+        </div>
+      </dl>
+      <p:dataTable id="eibe-comparison" var="row" value="#{data.comparison}"
+        paginator="true" paginatorPosition="bottom" rows="20" paginatorAlwaysVisible="false">
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/CompareItem')}">
+          <h:outputText value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Compare'.concat(row.key))}" />
+        </p:column>
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/CompareMaster')}">
+          <h:outputText value="#{row.masterValue}" />
+        </p:column>
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/CompareEibe')}">
+          <h:outputText value="#{row.eibeValue}" />
+        </p:column>
+        <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/CompareResult')}" styleClass="app-col-min">
+          <h:outputText value="#{ivy.cms.co('/Labels/ComparisonState/'.concat(row.state))}"
+            styleClass="app-tag #{row.stateClass}" />
+        </p:column>
+      </p:dataTable>
+    </p:panel>
+
+    <!-- Entscheidung: standardmaessig eingeklappt; app.js klappt es auf, wenn eines seiner Felder bei der
+         Pflichtfeld-Pruefung einen Fehler hat (app-open-on-error), sonst manuell (30.11.2026) -->
+    <p:panel id="decision-fieldset" styleClass="i-panel app-open-on-error"
+      header="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/DecisionPanel')}"
+      toggleable="true" collapsed="true">
+      <p class="app-intro">#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/DecisionHint')}</p>
+      <div class="i-grid i-gap i-grid-cols-2">
+        <span class="app-switch">
+          <p:toggleSwitch id="deduction" value="#{data.deductionEnabled}">
+            <p:ajax update="deduction-percent" />
+          </p:toggleSwitch>
+          <p:outputLabel id="label-deduction" for="deduction"
+            value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Deduction')}" />
+        </span>
+        <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+          <p:outputLabel id="label-deduction-percent" for="deduction-percent"
+            value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/DeductionPercent')}" />
+          <p:inputNumber id="deduction-percent" value="#{data.deductionPercent}" disabled="#{not data.deductionEnabled}"
+            minValue="0" maxValue="100" decimalPlaces="2" symbol="%" symbolPosition="s">
+            <p:ajax event="change" update="deduction-percent-message deduction-percent" />
+          </p:inputNumber>
+          <p:message id="deduction-percent-message" for="deduction-percent" styleClass="i-message" />
+          <h:outputText id="deduction-hint"
+            value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/DeductionHint')}"
+            styleClass="app-field-help" />
+        </h:panelGroup>
+      </div>
+      <!-- Ablehnungsgrund: Pflicht nur bei Ablehnung, Auswahl der Pruefpunkte; Begruendung bleibt optional
+           (JourFixe 04.12.2026) -->
+      <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+        <p:outputLabel id="label-reject-reason" for="reject-reason" value="#{ivy.cms.co('/Labels/RejectionReason/Label')}" />
+        <p:selectOneMenu id="reject-reason" value="#{data.rejectionReason}" filter="true" filterMatchMode="contains"
+          required="#{param['form:reject-submit'] ne null}"
+          requiredMessage="#{ivy.cms.co('/Labels/Validation/ReasonRequired')}">
+          <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+          <f:selectItems value="#{mockAblehnungsgruende.fuer('PruefungFreistellung')}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+          <p:ajax event="change" update="reject-reason-message reject-reason" />
+        </p:selectOneMenu>
+        <h:outputText id="reject-reason-hint" value="#{ivy.cms.co('/Labels/RejectionReason/Hint')}" styleClass="app-field-help" />
+        <p:message id="reject-reason-message" for="reject-reason" styleClass="i-message" />
+      </h:panelGroup>
+      <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+        <p:outputLabel id="label-comment" for="comment"
+          value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Comment')}" />
+        <p:inputTextarea id="comment" value="#{data.comment}" rows="3" autoResize="true" maxlength="1000"
+          required="#{param['form:postpone'] ne null}"
+          requiredMessage="#{ivy.cms.co('/Labels/Validation/CommentRequired')}"
+          placeholder="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/CommentHint')}">
+          <p:ajax event="change" update="comment-message comment" />
+        </p:inputTextarea>
+        <p:message id="comment-message" for="comment" styleClass="i-message" />
+      </h:panelGroup>
+    </p:panel>
+  </ui:define>
+
+  <ui:define name="aside">
+    <ui:include src="/layouts/includes/document-aside.xhtml">
+      <ui:param name="document" value="#{data.invoice.document}" />
+      <ui:param name="documentView" value="#{data.documentView}" />
+    </ui:include>
+  </ui:define>
+
+  <ui:define name="footer">
+    <p:commandButton id="reject" type="button"
+      value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Reject')}"
+      icon="ti ti-x" styleClass="ui-button-danger ui-button-outlined" onclick="PF('rejectDialog').show()" />
+    <p:commandButton id="postpone" actionListener="#{logic.zurueckstellen}"
+      value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Postpone')}"
+      process="@form" update="@form" icon="ti ti-clock" styleClass="ui-button-secondary" />
+    <p:commandButton id="forward" actionListener="#{logic.weiterleiten}"
+      value="#{ivy.cms.co('/Dialogs/mock_invoice_process/PruefungFreistellung/Forward')}"
+      process="@form" update="@form" icon="ti ti-check" styleClass="ui-button-primary" />
+  </ui:define>
+</ui:composition>

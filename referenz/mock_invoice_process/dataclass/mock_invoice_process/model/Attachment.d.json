@@ -1,0 +1,31 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Attachment",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Anhang zum Rechnungsdokument (z. B. Aufmaß, Stundenzettel, Foto). Typ kommt aus der IDP-Klassifizierung in DocuWare.",
+  "fields" : [ {
+      "name" : "type",
+      "comment" : "Anhangstyp aus IDP: AUFMASS, STUNDENZETTEL, FOTO, SONSTIGES",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "title",
+      "comment" : "Anzeigename des Anhangs",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "docuwareId",
+      "comment" : "Dokument-ID des Anhangs in DocuWare",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "fileName",
+      "comment" : "Dateiname",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "mimeType",
+      "comment" : "MIME-Typ, z. B. application/pdf",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "url",
+      "comment" : "Link zum Anzeigen des Anhangs (DocuWare-Viewer)",
+      "modifiers" : [ "PERSISTENT" ]
+    } ]
+}

@@ -1,0 +1,368 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1BFDCE0169DDE98E",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "mock_invoice_process.FachlichePruefung.FachlichePruefungData"
+  },
+  "elements" : [
+    {
+      "type" : "HtmlDialogStart",
+      "name" : "start(Invoice,MasterData)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            {
+              "name" : "invoice",
+              "type" : "mock_invoice_process.model.Invoice",
+              "desc" : "Rechnung"
+            },
+            {
+              "name" : "masterData",
+              "type" : "mock_invoice_process.model.MasterData",
+              "desc" : "Stammdaten für die Auswahllisten (Stammdaten / ERP)"
+            }
+          ],
+          "map" : {
+            "out.invoice" : "param.invoice",
+            "out.masterData" : "param.masterData"
+          }
+        },
+        "result" : {
+          "params" : [
+            {
+              "name" : "invoice",
+              "type" : "mock_invoice_process.model.Invoice",
+              "desc" : "Rechnung mit allen Änderungen des Schritts"
+            },
+            {
+              "name" : "decision",
+              "type" : "String",
+              "desc" : "Entscheidung"
+            },
+            {
+              "name" : "comment",
+              "type" : "String",
+              "desc" : "Begründung"
+            },
+            {
+              "name" : "emailSupplier",
+              "type" : "Boolean",
+              "desc" : "Lieferant bei Ablehnung per E-Mail informieren"
+            },
+            {
+              "name" : "rejectionReason",
+              "type" : "String",
+              "desc" : "Ablehnungsgrund"
+            },
+            {
+              "name" : "newProjectNumber",
+              "type" : "String",
+              "desc" : "Neuzuweisung: Projekt"
+            },
+            {
+              "name" : "newSiteManager",
+              "type" : "String",
+              "desc" : "Neuzuweisung: Bauleiter"
+            }
+          ],
+          "map" : {
+            "result.invoice" : "in.invoice",
+            "result.decision" : "in.decision",
+            "result.comment" : "in.comment",
+            "result.emailSupplier" : "in.emailSupplier",
+            "result.rejectionReason" : "in.rejectionReason",
+            "result.newProjectNumber" : "in.newProjectNumber",
+            "result.newSiteManager" : "in.newSiteManager"
+          }
+        },
+        "guid" : "0431C2F0CB238F06"
+      },
+      "id" : "f0",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 64
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f100",
+          "to" : "f1"
+        }
+      ]
+    },
+    {
+      "id" : "f1",
+      "type" : "Script",
+      "name" : "Dialog vorbereiten",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\nimport mock_invoice_process.calc.KuerzungRechner;\nimport mock_invoice_process.ui.ReviewSummary;\nin.review = new ReviewSummary();\nin.review.role = \"BAULEITER\";\n\nin.invoice = InvoiceDialogs.vorbereiten(in.invoice);\nin.documentView = InvoiceDialogs.dokumentAnsicht(in.invoice);\nin.masterData = InvoiceDialogs.vorbereiten(in.masterData);\nKuerzungRechner.berechne(in.invoice, in.review);\nin.newProjectNumber = in.invoice.projectNumber;\nin.newSiteManager = in.invoice.siteManager;\nin.siteManagerOptions = InvoiceDialogs.bauleiterDesProjekts(in.masterData, in.newProjectNumber);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 64
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f101",
+          "to" : "f2"
+        }
+      ]
+    },
+    {
+      "id" : "f2",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 64
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "freigeben",
+      "config" : {
+        "guid" : "C19A50F4F32ED999"
+      },
+      "id" : "f3",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 160
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f102",
+          "to" : "f4"
+        }
+      ]
+    },
+    {
+      "id" : "f4",
+      "type" : "Script",
+      "name" : "Freigeben",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.decision = \"FREIGEGEBEN\";\nInvoiceDialogs.protokollieren(in.invoice, \"FachlichePruefung\", in.decision, in.comment);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 160
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f103",
+          "to" : "f5"
+        }
+      ]
+    },
+    {
+      "id" : "f5",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 160
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "neuZuweisen",
+      "config" : {
+        "guid" : "49B08F91296A1394"
+      },
+      "id" : "f6",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 256
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f104",
+          "to" : "f7"
+        }
+      ]
+    },
+    {
+      "id" : "f7",
+      "type" : "Script",
+      "name" : "Neu zuweisen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.decision = \"NEU_ZUGEWIESEN\";\nInvoiceDialogs.protokollieren(in.invoice, \"FachlichePruefung\", in.decision, in.comment);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 256
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f105",
+          "to" : "f8"
+        }
+      ]
+    },
+    {
+      "id" : "f8",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 256
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "ablehnen",
+      "config" : {
+        "guid" : "4138AD48CCBF78C9"
+      },
+      "id" : "f9",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 352
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f106",
+          "to" : "f10"
+        }
+      ]
+    },
+    {
+      "id" : "f10",
+      "type" : "Script",
+      "name" : "Ablehnen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.decision = \"ABGELEHNT\";\nInvoiceDialogs.protokollieren(in.invoice, \"FachlichePruefung\", in.decision, in.comment, in.rejectionReason);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 352
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f107",
+          "to" : "f11"
+        }
+      ]
+    },
+    {
+      "id" : "f11",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 352
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "C091E8701ED15261"
+      },
+      "id" : "f12",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 448
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f108",
+          "to" : "f13"
+        }
+      ]
+    },
+    {
+      "id" : "f13",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 448
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogMethodStart",
+      "name" : "projektGewaehlt()",
+      "config" : {
+        "signature" : "projektGewaehlt",
+        "guid" : "F06B9E3549808FA1"
+      },
+      "id" : "f14",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 544
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f109",
+          "to" : "f15"
+        }
+      ]
+    },
+    {
+      "id" : "f15",
+      "type" : "Script",
+      "name" : "Bauleiter des Projekts",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.siteManagerOptions = InvoiceDialogs.bauleiterDesProjekts(in.masterData, in.newProjectNumber);\nin.newSiteManager = \"\";"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 544
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f110",
+          "to" : "f16"
+        }
+      ]
+    },
+    {
+      "id" : "f16",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 544
+        }
+      }
+    }
+  ]
+}

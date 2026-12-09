@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "InvoiceProcessingData",
+  "namespace": "mock_invoice_process",
+  "comment": "Prozessdaten des Rechnungseingangs (Business-Prozess InvoiceProcessing).",
+  "fields": [
+    {
+      "name": "invoice",
+      "type": "mock_invoice_process.model.Invoice",
+      "comment": "Rechnung",
+      "modifiers": [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name": "masterData",
+      "type": "mock_invoice_process.model.MasterData",
+      "comment": "Daten aus Stammdaten / ERP für die Auswahllisten (Fachliche Prüfung, Vorkontierung)",
+      "modifiers": [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name": "decision",
+      "comment": "Entscheidung des letzten Dialogschritts (z. B. WEITER, FREIGEGEBEN, ABGELEHNT)",
+      "modifiers": [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name": "comment",
+      "comment": "Begründung zur letzten Entscheidung"
+    },
+    {
+      "name": "emailSupplier",
+      "type": "Boolean",
+      "comment": "Lieferant bei Ablehnung per E-Mail benachrichtigen",
+      "modifiers": [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name": "rejectionReason",
+      "comment": "Ablehnungsgrund des letzten Prüfschritts (Code, Text im CMS /Labels/RejectionReason)",
+      "modifiers": [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name": "newProjectNumber",
+      "comment": "Neuzuweisung: gewähltes Projekt"
+    },
+    {
+      "name": "newSiteManager",
+      "comment": "Neuzuweisung: gewählter Bauleiter (Benutzername)"
+    },
+    {
+      "name": "orderCheck",
+      "type": "mock_invoice_process.model.CheckResult",
+      "comment": "Ergebnis des Bestellabgleichs mit Stammdaten / ERP (vor der automatischen Prüfung)"
+    },
+    {
+      "name": "exportSuccess",
+      "type": "Boolean",
+      "comment": "Letzte Übergabe an Stammdaten / ERP bzw. Buchhaltung / ERP erfolgreich"
+    },
+    {
+      "name": "exportMessage",
+      "comment": "Meldung der letzten Übergabe",
+      "modifiers": [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name": "useRoles",
+      "type": "Boolean",
+      "comment": "Demo: true = Aufgaben nach Rollenkonzept, false = alle Aufgaben an Everybody",
+      "modifiers": [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

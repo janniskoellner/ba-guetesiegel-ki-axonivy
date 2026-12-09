@@ -12,7 +12,7 @@
         "signature" : "AxonIvySupport",
         "request" : {
           "description" : "Support-Anfrage eingeben → die KI ordnet das Ticket ein (Portal, Core oder Market) und legt eine Aufgabe für das passende Support-Team an.",
-          "name" : "6a KI-Support-Ticket"
+          "name" : "7 KI-Support-Anfrage"
         }
       },
       "visual" : {

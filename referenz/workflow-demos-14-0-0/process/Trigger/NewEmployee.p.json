@@ -11,7 +11,7 @@
       "config" : {
         "signature" : "start",
         "request" : {
-          "name" : "3c Onboarding – Neuer Mitarbeiter mit Parkplatz (Trigger)",
+          "name" : "3 Mitarbeiter-Onboarding",
           "description" : "Personaldaten des neuen Mitarbeiters erfassen → per Trigger startet die Parkplatz-Reservierung als Aufgabe für den Facility Manager.",
           "category" : "trigger",
           "customFields" : [

@@ -10,6 +10,9 @@
       "name" : "caseDetails",
       "config" : {
         "signature" : "caseDetails",
+        "request" : {
+          "isVisibleOnStartList" : false
+        },
         "input" : {
           "params" : [
             { "name" : "uuid", "type" : "String", "desc" : "" }

@@ -1,0 +1,228 @@
+<!-- Positions of the invoice in the technical checks (JourFixe 27.11.2026, Nr. 28, 29, 38): original quantity, unit
+     price and total stay visible; the checked quantity and unit price are entered directly, the checked amount and the
+     cut follow (mock_invoice_process.calc.KuerzungRechner). A changed row needs a reason. "Zeile kürzen" sets the
+     checked quantity to 0, a second click restores it. The checked total can also be entered directly, and a row can be
+     confirmed as correct (any later input in the row lifts the confirmation) - added 30.11.2026.
+     Role BAULEITER: starting point is the invoice. Role GESCHAEFTSFUEHRUNG: starting point is the site manager's result,
+     shown below the inputs; the original stays visible as well.
+     Parameters (ui:param): invoice = mock_invoice_process.model.Invoice, review = mock_invoice_process.ui.ReviewSummary,
+     editierbar = Boolean
+     The release button of the dialog has the id "freigeben": reasons are required only for it.
+     Positions table with inputs per row: project exception from the table standard (no paginator, no row click).
+     Reasons that are only shown (read-only, site manager's reason for the management) appear as a one-line preview with
+     the whole text as tooltip (JourFixe 04.12.2026). -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces" xmlns:pt="jakarta.faces.passthrough">
+  <!-- invoice:mock_invoice_process.model.Invoice -->
+  <!-- review:mock_invoice_process.ui.ReviewSummary -->
+  <!-- editierbar:java.lang.Boolean -->
+  <div class="app-table-scroll ui-fluid">
+    <p:dataTable id="positions-table" value="#{invoice.positions}" var="position" rowKey="#{position.positionNumber}"
+                 emptyMessage="#{ivy.cms.co('/Labels/Positions/Empty')}">
+      <p:column headerText="#{ivy.cms.co('/Labels/Positions/Position')}" styleClass="app-col-index app-col-number">
+        <h:outputText value="#{position.positionNumber}" />
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/Positions/Description')}">
+        <h:outputText value="#{position.description}" />
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/Positions/Quantity')}" styleClass="app-col-min app-col-amount">
+        <h:outputText value="#{position.quantity}">
+          <f:convertNumber maxFractionDigits="3" locale="de_DE" />
+        </h:outputText>
+        <h:outputText value=" #{position.unit}" />
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/Positions/UnitPrice')}" styleClass="app-col-amount">
+        <h:outputText value="#{position.unitPrice}">
+          <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+        </h:outputText>
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/Positions/Total')}" styleClass="app-col-amount">
+        <!-- Original durchgestrichen, sobald der gepruefte Gesamtpreis abweicht; darunter die Etiketten (30.11.2026) -->
+        <h:panelGroup id="total-original" layout="block">
+          <h:outputText value="#{position.totalPrice}" styleClass="#{position.priceDeviating ? 'app-value-struck' : ''}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+          <h:panelGroup layout="block" styleClass="app-value-tags"
+                        rendered="#{position.changed or position.changedBySiteManager or position.confirmed}">
+            <h:outputText value="#{ivy.cms.co('/Labels/Positions/ChangedBySiteManager')}" styleClass="app-tag app-tag-blue"
+                          rendered="#{review.role eq 'GESCHAEFTSFUEHRUNG' and position.changedBySiteManager}" />
+            <h:outputText value="#{review.role eq 'GESCHAEFTSFUEHRUNG' ? ivy.cms.co('/Labels/Positions/ChangedByManagement') : ivy.cms.co('/Labels/Positions/Changed')}"
+                          styleClass="app-tag app-tag-yellow" rendered="#{position.changed}" />
+            <h:outputText value="#{ivy.cms.co('/Labels/Positions/Confirmed')}" styleClass="app-tag app-tag-green"
+                          rendered="#{position.confirmed}" />
+          </h:panelGroup>
+        </h:panelGroup>
+      </p:column>
+
+      <p:column headerText="#{ivy.cms.co('/Labels/Positions/QuantityChecked')}" styleClass="app-col-input">
+        <p:inputNumber id="quantity-checked" value="#{position.checkedQuantity}" rendered="#{editierbar}"
+                       minValue="0" decimalPlaces="3" pt:aria-label="#{ivy.cms.co('/Labels/Positions/QuantityChecked')}">
+          <p:ajax event="change" listener="#{mockPruefRechner.mengeOderPreisGeaendert(invoice, review, position)}" process="@this"
+                  update="amount-checked total-original row-actions @form:positions-sum" />
+        </p:inputNumber>
+        <h:outputText value="#{position.checkedQuantity}" rendered="#{not editierbar}">
+          <f:convertNumber maxFractionDigits="3" locale="de_DE" />
+        </h:outputText>
+        <h:panelGroup layout="block" styleClass="app-field-help"
+                      rendered="#{review.role eq 'GESCHAEFTSFUEHRUNG' and position.changedBySiteManager}">
+          #{ivy.cms.co('/Labels/Positions/SiteManager')}:
+          <h:outputText value="#{position.quantitySiteManager}">
+            <f:convertNumber maxFractionDigits="3" locale="de_DE" />
+          </h:outputText>
+        </h:panelGroup>
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/Positions/UnitPriceChecked')}" styleClass="app-col-input">
+        <p:inputNumber id="unit-price-checked" value="#{position.checkedUnitPrice}" rendered="#{editierbar}"
+                       minValue="0" decimalPlaces="2" symbol=" €" symbolPosition="s"
+                       pt:aria-label="#{ivy.cms.co('/Labels/Positions/UnitPriceChecked')}">
+          <p:ajax event="change" listener="#{mockPruefRechner.mengeOderPreisGeaendert(invoice, review, position)}" process="@this"
+                  update="amount-checked total-original row-actions @form:positions-sum" />
+        </p:inputNumber>
+        <h:outputText value="#{position.checkedUnitPrice}" rendered="#{not editierbar}">
+          <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+        </h:outputText>
+        <h:panelGroup layout="block" styleClass="app-field-help"
+                      rendered="#{review.role eq 'GESCHAEFTSFUEHRUNG' and position.changedBySiteManager}">
+          #{ivy.cms.co('/Labels/Positions/SiteManager')}:
+          <h:outputText value="#{position.unitPriceSiteManager}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+        </h:panelGroup>
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/Positions/AmountChecked')}" styleClass="app-col-input app-col-amount">
+        <!-- Gepruefter Gesamtpreis: aus Menge x Einzelpreis oder direkt eingetragen (Nachtrag 30.11.2026) -->
+        <p:inputNumber id="amount-checked" value="#{position.checkedTotalPrice}" rendered="#{editierbar}" minValue="0"
+                       decimalPlaces="2" symbol=" €" symbolPosition="s"
+                       pt:aria-label="#{ivy.cms.co('/Labels/Positions/AmountChecked')}">
+          <p:ajax event="change" listener="#{mockPruefRechner.betragGeaendert(invoice, review, position)}" process="@this"
+                  update="total-original row-actions @form:positions-sum" />
+        </p:inputNumber>
+        <h:outputText value="#{position.checkedTotalPrice}" rendered="#{not editierbar}">
+          <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+        </h:outputText>
+        <h:panelGroup layout="block" styleClass="app-field-help"
+                      rendered="#{review.role eq 'GESCHAEFTSFUEHRUNG' and position.changedBySiteManager}">
+          #{ivy.cms.co('/Labels/Positions/SiteManager')}:
+          <h:outputText value="#{position.totalPriceSiteManager}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+        </h:panelGroup>
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/Positions/Reason')}" styleClass="app-col-input">
+        <p:inputText id="reason" value="#{position.reductionReason}" rendered="#{editierbar}" maxlength="200"
+                     required="#{position.changed and param['form:freigeben'] ne null}"
+                     requiredMessage="#{ivy.cms.co('/Labels/Validation/DeductionReasonRequired')}"
+                     pt:aria-label="#{ivy.cms.co('/Labels/Positions/Reason')}">
+          <p:ajax event="change" process="@this" update="reason-message" />
+        </p:inputText>
+        <p:message id="reason-message" for="reason" styleClass="i-message" rendered="#{editierbar}" />
+        <!-- Gruende nur als einzeilige Vorschau, ganzer Text als Tooltip: mehrzeilige Gruende lassen die Zeilen nicht
+             mehr springen (JourFixe 04.12.2026) -->
+        <h:outputText id="reason-preview" value="#{position.reductionReason}" styleClass="app-text-preview"
+                      rendered="#{not editierbar and not empty position.reductionReason}" />
+        <p:tooltip for="reason-preview" value="#{position.reductionReason}" styleClass="app-tooltip" position="top"
+                   rendered="#{not editierbar and not empty position.reductionReason}" />
+        <h:panelGroup id="reason-site-manager" layout="block" styleClass="app-field-help app-text-preview"
+                      rendered="#{review.role eq 'GESCHAEFTSFUEHRUNG' and not empty position.reductionReasonSiteManager}">
+          #{ivy.cms.co('/Labels/Positions/SiteManager')}: #{position.reductionReasonSiteManager}
+        </h:panelGroup>
+        <p:tooltip for="reason-site-manager" value="#{position.reductionReasonSiteManager}" styleClass="app-tooltip"
+                   position="top"
+                   rendered="#{review.role eq 'GESCHAEFTSFUEHRUNG' and not empty position.reductionReasonSiteManager}" />
+      </p:column>
+      <p:column styleClass="app-col-actions" rendered="#{editierbar}"
+                ariaHeaderText="#{ivy.cms.co('/Labels/Positions/RowActions')}">
+        <h:panelGroup id="row-actions" layout="block" styleClass="app-row-actions">
+          <!-- Zeile als korrekt bestaetigen (Nachtrag 30.11.2026); erneuter Klick hebt die Bestaetigung auf -->
+          <p:commandButton id="row-confirm" icon="ti ti-check"
+                           actionListener="#{mockPruefRechner.zeileBestaetigen(invoice, review, position)}"
+                           title="#{position.confirmed ? ivy.cms.co('/Labels/Positions/RowUnconfirm') : ivy.cms.co('/Labels/Positions/RowConfirm')}"
+                           ariaLabel="#{position.confirmed ? ivy.cms.co('/Labels/Positions/RowUnconfirm') : ivy.cms.co('/Labels/Positions/RowConfirm')}"
+                           process="@this" update="@form:positions-table @form:positions-sum"
+                           styleClass="#{position.confirmed ? 'ui-button-success' : 'ui-button-secondary ui-button-flat'}" />
+          <p:commandButton id="row-action" icon="#{position.lineReduced ? 'ti ti-arrow-back-up' : 'ti ti-cut'}"
+                           actionListener="#{mockPruefRechner.zeileUmschalten(invoice, review, position)}"
+                           title="#{position.lineReduced ? ivy.cms.co('/Labels/Positions/RowRestore') : ivy.cms.co('/Labels/Positions/RowCut')}"
+                           ariaLabel="#{position.lineReduced ? ivy.cms.co('/Labels/Positions/RowRestore') : ivy.cms.co('/Labels/Positions/RowCut')}"
+                           process="@this" update="@form:positions-table @form:positions-sum"
+                           styleClass="ui-button-secondary ui-button-flat" />
+        </h:panelGroup>
+      </p:column>
+    </p:dataTable>
+  </div>
+
+  <ui:fragment rendered="#{editierbar and review.role eq 'BAULEITER'}">
+    <div class="i-grid i-gap i-grid-cols-2">
+      <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+        <p:outputLabel for="flat-deduction-site-manager" value="#{ivy.cms.co('/Labels/Positions/FlatDeduction')}" />
+        <p:inputNumber id="flat-deduction-site-manager" value="#{invoice.lumpSumReductionSiteManager}" minValue="0"
+                       maxValue="#{invoice.netAmount}" decimalPlaces="2" symbol=" €" symbolPosition="s">
+          <p:ajax event="change" listener="#{mockPruefRechner.berechnen(invoice, review)}" process="@this"
+                  update="@form:positions-sum" />
+        </p:inputNumber>
+        <h:outputText value="#{ivy.cms.co('/Labels/Positions/FlatDeductionHint')}" styleClass="app-field-help" />
+      </h:panelGroup>
+      <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+        <p:outputLabel for="flat-deduction-site-manager-reason" value="#{ivy.cms.co('/Labels/Positions/FlatDeductionReason')}" />
+        <p:inputText id="flat-deduction-site-manager-reason" value="#{invoice.lumpSumReductionSiteManagerReason}"
+                     maxlength="200" required="#{review.siteManagerLumpSumSet and param['form:freigeben'] ne null}"
+                     requiredMessage="#{ivy.cms.co('/Labels/Validation/DeductionReasonRequired')}">
+          <p:ajax event="change" process="@this" update="flat-deduction-site-manager-reason-message" />
+        </p:inputText>
+        <p:message id="flat-deduction-site-manager-reason-message" for="flat-deduction-site-manager-reason"
+                   styleClass="i-message" />
+      </h:panelGroup>
+    </div>
+  </ui:fragment>
+
+  <h:panelGroup id="positions-sum" layout="block">
+    <dl class="app-fields">
+      <div class="app-field app-field-number">
+        <dt>#{ivy.cms.co('/Labels/Positions/CheckedCount')}</dt>
+        <dd>#{review.checkedCount} / #{invoice.positions.size()}</dd>
+      </div>
+      <div class="app-field app-field-number">
+        <dt>#{ivy.cms.co('/Labels/Positions/SumNet')}</dt>
+        <dd>
+          <h:outputText value="#{invoice.netAmount}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+        </dd>
+      </div>
+      <div class="app-field app-field-number">
+        <dt>#{ivy.cms.co('/Labels/Positions/SumPositionCuts')}</dt>
+        <dd>
+          <h:outputText value="#{review.positionReduction}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+        </dd>
+      </div>
+      <div class="app-field app-field-number">
+        <dt>#{ivy.cms.co('/Labels/Positions/FlatDeductionSiteManager')}</dt>
+        <dd>
+          <h:outputText value="#{invoice.lumpSumReductionSiteManager}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+        </dd>
+      </div>
+      <ui:fragment rendered="#{review.role eq 'GESCHAEFTSFUEHRUNG'}">
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Labels/Positions/FlatDeductionManagement')}</dt>
+          <dd>
+            <h:outputText value="#{invoice.lumpSumReductionManagement}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </dd>
+        </div>
+      </ui:fragment>
+      <div class="app-field app-field-number">
+        <dt>#{ivy.cms.co('/Labels/Positions/SumAfterCuts')}</dt>
+        <dd>
+          <h:outputText value="#{review.netAfterReduction}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+        </dd>
+      </div>
+    </dl>
+  </h:panelGroup>
+</ui:composition>

@@ -11,8 +11,8 @@
       "config" : {
         "signature" : "start",
         "request" : {
-          "name" : "2a Beschaffungsantrag – Freigabe nacheinander",
-          "description" : "Antrag erfassen → Prüfung durch Manager → Freigabe durch Executive Manager. Die Aufgaben laufen nacheinander.",
+          "name" : "2 Beschaffungsantrag",
+          "description" : "Antrag erfassen → Prüfung durch Manager → Freigabe durch Executive Manager.",
           "category" : "human",
           "customFields" : [
             { "name" : "cssIcon", "value" : "ti ti-gender-female" }

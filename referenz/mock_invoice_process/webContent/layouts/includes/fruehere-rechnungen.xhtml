@@ -1,0 +1,58 @@
+<!-- Earlier invoices / instalments of the same supplier for the same project (JourFixe 27.11.2026, Nr. 34): number
+     with a link to the old invoice, date, amount, paid according to the accounting. Filled by the calling process
+     (Stammdaten / ERP); from go-live the history builds up in the system.
+     Folded by default; the title shows count, sum and paid sum, so the position above or below the invoice positions
+     no longer matters (JourFixe 04.12.2026).
+     Parameters (ui:param): invoice = mock_invoice_process.model.Invoice, review = mock_invoice_process.ui.ReviewSummary -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces" xmlns:pt="jakarta.faces.passthrough">
+  <!-- invoice:mock_invoice_process.model.Invoice -->
+  <!-- review:mock_invoice_process.ui.ReviewSummary -->
+  <p:panel id="earlier-invoices-fieldset" styleClass="i-panel app-panel-linked" toggleable="true" collapsed="true">
+    <f:facet name="header"><h:outputText styleClass="ti ti-history app-panel-linked-icon" pt:aria-hidden="true" />#{ivy.cms.co('/Labels/EarlierInvoices/Panel')}<span class="app-panel-summary">#{invoice.earlierInvoices.size()} #{ivy.cms.co('/Labels/EarlierInvoices/CountSuffix')} · #{ivy.cms.co('/Labels/EarlierInvoices/SumShort')} <h:outputText value="#{review.earlierInvoicesTotal}"><f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" /></h:outputText> · #{ivy.cms.co('/Labels/EarlierInvoices/PaidShort')} <h:outputText value="#{review.earlierInvoicesPaid}"><f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" /></h:outputText></span></f:facet>
+    <p:dataTable id="earlier-invoices-table" value="#{invoice.earlierInvoices}" var="rechnung"
+                 rowKey="#{rechnung.invoiceNumber}" paginator="true" paginatorPosition="bottom" rows="20"
+                 paginatorAlwaysVisible="false" emptyMessage="#{ivy.cms.co('/Labels/EarlierInvoices/Empty')}">
+      <p:column headerText="#{ivy.cms.co('/Labels/EarlierInvoices/Number')}" styleClass="app-col-number">
+        <p:link href="#{rechnung.url}" target="_blank" value="#{rechnung.invoiceNumber}"
+                title="#{ivy.cms.co('/Labels/EarlierInvoices/Open')}" />
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/EarlierInvoices/Description')}">
+        <h:outputText value="#{rechnung.description}" />
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/EarlierInvoices/Date')}" styleClass="app-col-number">
+        <h:outputText value="#{rechnung.invoiceDate}">
+          <f:convertDateTime pattern="dd.MM.yyyy" />
+        </h:outputText>
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/EarlierInvoices/Amount')}" styleClass="app-col-amount">
+        <h:outputText value="#{rechnung.grossAmount}">
+          <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+        </h:outputText>
+      </p:column>
+      <p:column headerText="#{ivy.cms.co('/Labels/EarlierInvoices/Paid')}" styleClass="app-col-amount">
+        <h:outputText value="#{rechnung.paidAmount}">
+          <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+        </h:outputText>
+      </p:column>
+    </p:dataTable>
+    <dl class="app-fields">
+      <div class="app-field app-field-number">
+        <dt>#{ivy.cms.co('/Labels/EarlierInvoices/Sum')}</dt>
+        <dd>
+          <h:outputText value="#{review.earlierInvoicesTotal}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+        </dd>
+      </div>
+      <div class="app-field app-field-number">
+        <dt>#{ivy.cms.co('/Labels/EarlierInvoices/SumPaid')}</dt>
+        <dd>
+          <h:outputText value="#{review.earlierInvoicesPaid}">
+            <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+          </h:outputText>
+        </dd>
+      </div>
+    </dl>
+  </p:panel>
+</ui:composition>

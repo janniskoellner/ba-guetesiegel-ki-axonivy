@@ -1,0 +1,297 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "75DCECB550D22A91",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "mock_invoice_process.ZweiteFachlichePruefung.ZweiteFachlichePruefungData"
+  },
+  "elements" : [
+    {
+      "type" : "HtmlDialogStart",
+      "name" : "start(Invoice)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            {
+              "name" : "invoice",
+              "type" : "mock_invoice_process.model.Invoice",
+              "desc" : "Rechnung"
+            }
+          ],
+          "map" : {
+            "out.invoice" : "param.invoice"
+          }
+        },
+        "result" : {
+          "params" : [
+            {
+              "name" : "invoice",
+              "type" : "mock_invoice_process.model.Invoice",
+              "desc" : "Rechnung mit allen Änderungen des Schritts"
+            },
+            {
+              "name" : "decision",
+              "type" : "String",
+              "desc" : "Entscheidung"
+            },
+            {
+              "name" : "comment",
+              "type" : "String",
+              "desc" : "Begründung"
+            },
+            {
+              "name" : "emailSupplier",
+              "type" : "Boolean",
+              "desc" : "Lieferant bei Ablehnung per E-Mail informieren"
+            },
+            {
+              "name" : "rejectionReason",
+              "type" : "String",
+              "desc" : "Ablehnungsgrund (Code)"
+            }
+          ],
+          "map" : {
+            "result.invoice" : "in.invoice",
+            "result.decision" : "in.decision",
+            "result.comment" : "in.comment",
+            "result.emailSupplier" : "in.emailSupplier",
+            "result.rejectionReason" : "in.rejectionReason"
+          }
+        },
+        "guid" : "8713EA322D1387B4"
+      },
+      "id" : "f0",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 64
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f100",
+          "to" : "f1"
+        }
+      ]
+    },
+    {
+      "id" : "f1",
+      "type" : "Script",
+      "name" : "Dialog vorbereiten",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\nimport mock_invoice_process.calc.KuerzungRechner;\nimport mock_invoice_process.ui.ReviewSummary;\nin.review = new ReviewSummary();\nin.review.role = \"GESCHAEFTSFUEHRUNG\";\n\nin.invoice = InvoiceDialogs.vorbereiten(in.invoice);\nin.documentView = InvoiceDialogs.dokumentAnsicht(in.invoice);\nKuerzungRechner.uebernehmeStandBauleiter(in.invoice);\nKuerzungRechner.berechne(in.invoice, in.review);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 64
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f101",
+          "to" : "f2"
+        }
+      ]
+    },
+    {
+      "id" : "f2",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 64
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "freigeben",
+      "config" : {
+        "guid" : "3AA39C3E2C19BD70"
+      },
+      "id" : "f3",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 160
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f102",
+          "to" : "f4"
+        }
+      ]
+    },
+    {
+      "id" : "f4",
+      "type" : "Script",
+      "name" : "Freigeben",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.decision = \"FREIGEGEBEN\";\nInvoiceDialogs.protokollieren(in.invoice, \"ZweiteFachlichePruefung\", in.decision, in.comment);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 160
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f103",
+          "to" : "f5"
+        }
+      ]
+    },
+    {
+      "id" : "f5",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 160
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "zurueckAnBauleiter",
+      "config" : {
+        "guid" : "C39B24EADB60534B"
+      },
+      "id" : "f6",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 256
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f104",
+          "to" : "f7"
+        }
+      ]
+    },
+    {
+      "id" : "f7",
+      "type" : "Script",
+      "name" : "Zurück an Bauleiter",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.decision = \"ZURUECK_AN_BAULEITER\";\nInvoiceDialogs.protokollieren(in.invoice, \"ZweiteFachlichePruefung\", in.decision, in.comment);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 256
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f105",
+          "to" : "f8"
+        }
+      ]
+    },
+    {
+      "id" : "f8",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 256
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "ablehnen",
+      "config" : {
+        "guid" : "D4890702D517B571"
+      },
+      "id" : "f9",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 352
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f106",
+          "to" : "f10"
+        }
+      ]
+    },
+    {
+      "id" : "f10",
+      "type" : "Script",
+      "name" : "Ablehnen",
+      "config" : {
+        "output" : {
+          "code" : "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.decision = \"ABGELEHNT\";\nInvoiceDialogs.protokollieren(in.invoice, \"ZweiteFachlichePruefung\", in.decision, in.comment, in.rejectionReason);"
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 352
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f107",
+          "to" : "f11"
+        }
+      ]
+    },
+    {
+      "id" : "f11",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 416,
+          "y" : 352
+        }
+      }
+    },
+    {
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "57E17B4F30D86AD4"
+      },
+      "id" : "f12",
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 448
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f108",
+          "to" : "f13"
+        }
+      ]
+    },
+    {
+      "id" : "f13",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : {
+          "x" : 256,
+          "y" : 448
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "BookingPosition",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Buchungsposition der Vorkontierung: eine Aufwandsbuchung je Sachkonto / Kostenstelle / Kostenträger / Steuersatz (Buchhaltung / ERP FibuBelege Position 110).",
+  "fields" : [ {
+      "name" : "positionNumber",
+      "type" : "java.lang.Integer",
+      "comment" : "Laufende Nummer der Buchungsposition",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "ledgerAccount",
+      "comment" : "Sachkonto (FibuBelege kontonummer)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "costType",
+      "comment" : "Kostenart (FibuBelege kostenart); leer = wie Sachkonto",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "costCenter",
+      "comment" : "Kostenstelle (FibuBelege kostenstelle)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "costUnit",
+      "comment" : "Kostenträger (Projektnummer); Element im FibuBeleg noch offen",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "netAmount",
+      "type" : "Double",
+      "comment" : "Nettobetrag der Buchung (FibuBelege betrag)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "taxRate",
+      "type" : "Double",
+      "comment" : "Steuersatz in Prozent",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "taxKey",
+      "comment" : "Steuerschlüssel in Buchhaltung / ERP, z. B. vvoll (19 %); übrige Schlüssel noch offen",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "bookingText",
+      "comment" : "Buchungstext",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "invoicePositionNumbers",
+      "type" : "java.util.List<java.lang.Integer>",
+      "comment" : "Nummern der Rechnungspositionen, die in dieser Buchung zusammengefasst sind",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "positionsText",
+      "comment" : "Positionsnummern als Text, z. B. '2, 3, 4' (Anzeige)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "uniform",
+      "type" : "Boolean",
+      "comment" : "Alle Positionen der Buchung haben dieselbe Kontierung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "groupStyle",
+      "comment" : "Nur Oberfläche: Farbklasse der zusammengefassten Buchung"
+    } ]
+}

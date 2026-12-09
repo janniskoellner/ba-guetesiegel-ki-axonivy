@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "SachlichPruefenData",
+  "namespace": "mock_invoice_process.SachlichPruefen",
+  "fields": [
+    {
+      "name": "invoice",
+      "type": "mock_invoice_process.model.Invoice",
+      "comment": "Rechnung"
+    },
+    {
+      "name": "documentView",
+      "type": "mock_invoice_process.ui.DocumentView",
+      "comment": "Dokumentvorschau: angezeigtes Dokument"
+    },
+    {
+      "name": "decision",
+      "comment": "Entscheidung des Schritts"
+    },
+    {
+      "name": "comment",
+      "comment": "Begründung (Pflicht je nach Entscheidung)"
+    },
+    {
+      "name": "emailSupplier",
+      "type": "Boolean",
+      "comment": "Lieferant bei Ablehnung per E-Mail informieren"
+    },
+    {
+      "name": "rejectionReason",
+      "comment": "Ablehnungsgrund (Code, Text im CMS /Labels/RejectionReason): Pflicht bei Ablehnung"
+    },
+    {
+      "name": "editing",
+      "type": "Boolean",
+      "comment": "Rechnungsdaten werden bearbeitet (Stift)"
+    },
+    {
+      "name": "allChecksOk",
+      "type": "Boolean",
+      "comment": "Alle automatischen Prüfpunkte ohne Abweichung"
+    },
+    {
+      "name": "releaseConfirmed",
+      "type": "Boolean",
+      "comment": "Direkte Freigabe bestätigt (Haken)"
+    },
+    {
+      "name": "masterData",
+      "type": "mock_invoice_process.model.MasterData",
+      "comment": "Stammdaten: Projekte und Bauleiter für die Zuordnung"
+    },
+    {
+      "name": "projectNumber",
+      "comment": "Zuordnung: gewähltes Projekt (Projektnummer)"
+    },
+    {
+      "name": "siteManager",
+      "comment": "Zuordnung: gewählter Bauleiter (Benutzername)"
+    },
+    {
+      "name": "siteManagerOptions",
+      "type": "java.util.List<mock_invoice_process.model.SelectOption>",
+      "comment": "Bauleiter des gewählten Projekts"
+    },
+    {
+      "name": "errorMessage",
+      "comment": "Meldung, wenn für „Weiter“ der Bauleiter fehlt"
+    }
+  ]
+}

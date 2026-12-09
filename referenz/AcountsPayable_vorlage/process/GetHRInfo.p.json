@@ -73,7 +73,13 @@
       "type" : "RequestStart",
       "name" : "start",
       "config" : {
-        "signature" : "start"
+        "signature" : "start",
+        "permission" : {
+          "anonymous" : false,
+          "roles" : [
+            "AlleProzesse"
+          ]
+        }
       },
       "visual" : {
         "at" : { "x" : 168, "y" : 312 }

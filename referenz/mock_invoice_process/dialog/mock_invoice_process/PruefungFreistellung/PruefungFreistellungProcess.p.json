@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id": "388FB4023837F7C3",
+  "kind": "HTML_DIALOG",
+  "config": {
+    "data": "mock_invoice_process.PruefungFreistellung.PruefungFreistellungData"
+  },
+  "elements": [
+    {
+      "type": "HtmlDialogStart",
+      "name": "start(Invoice)",
+      "config": {
+        "signature": "start",
+        "input": {
+          "params": [
+            {
+              "name": "invoice",
+              "type": "mock_invoice_process.model.Invoice",
+              "desc": "Rechnung"
+            }
+          ],
+          "map": {
+            "out.invoice": "param.invoice"
+          }
+        },
+        "result": {
+          "params": [
+            {
+              "name": "invoice",
+              "type": "mock_invoice_process.model.Invoice",
+              "desc": "Rechnung mit allen Änderungen des Schritts"
+            },
+            {
+              "name": "decision",
+              "type": "String",
+              "desc": "Entscheidung"
+            },
+            {
+              "name": "comment",
+              "type": "String",
+              "desc": "Begründung"
+            },
+            {
+              "name": "emailSupplier",
+              "type": "Boolean",
+              "desc": "Lieferant bei Ablehnung per E-Mail informieren"
+            },
+            {
+              "name": "rejectionReason",
+              "type": "String",
+              "desc": "Ablehnungsgrund (Code)"
+            }
+          ],
+          "map": {
+            "result.invoice": "in.invoice",
+            "result.decision": "in.decision",
+            "result.comment": "in.comment",
+            "result.emailSupplier": "in.emailSupplier",
+            "result.rejectionReason": "in.rejectionReason"
+          }
+        },
+        "guid": "66C7A869F86B9965"
+      },
+      "id": "f0",
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 64
+        }
+      },
+      "connect": [
+        {
+          "id": "f100",
+          "to": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "type": "Script",
+      "name": "Dialog vorbereiten",
+      "config": {
+        "output": {
+          "code": "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.invoice = InvoiceDialogs.vorbereiten(in.invoice);\nin.documentView = InvoiceDialogs.dokumentAnsicht(in.invoice);\nin.certificatePresent = InvoiceDialogs.freistellungLiegtVor(in.invoice);\nin.expiredSince = InvoiceDialogs.freistellungAbgelaufenSeit(in.invoice);\nin.withholdingTaxPercent = InvoiceDialogs.bauabzugsteuerProzent();\nin.deductionEnabled = false;\nin.deductionPercent = InvoiceDialogs.bauabzugsteuerProzent();"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 64
+        }
+      },
+      "connect": [
+        {
+          "id": "f101",
+          "to": "f14"
+        }
+      ]
+    },
+    {
+      "id": "f14",
+      "type": "Script",
+      "name": "Freistellung beim BZSt prüfen (Mock)",
+      "config": {
+        "output": {
+          "code": [
+            "import mock_invoice_process.demo.DemoSysteme;",
+            "import mock_invoice_process.dialog.FreistellungsAbgleich;",
+            "",
+            "DemoSysteme.bzstPruefen(in.invoice);",
+            "in.comparison = FreistellungsAbgleich.zeilen(in.invoice);",
+            "in.checkStatusClass = FreistellungsAbgleich.statusKlasse(in.invoice);",
+            "in.checkHint = FreistellungsAbgleich.hinweis(in.invoice);",
+            "in.checkHintLevel = FreistellungsAbgleich.hinweisStufe(in.invoice);"
+          ]
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 64
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f109",
+          "to": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "HtmlDialogEnd",
+      "visual": {
+        "at": {
+          "x": 576,
+          "y": 64
+        }
+      }
+    },
+    {
+      "type": "HtmlDialogEventStart",
+      "name": "weiterleiten",
+      "config": {
+        "guid": "8E69A7BBE2703138"
+      },
+      "id": "f3",
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f102",
+          "to": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "type": "Script",
+      "name": "Weiterleiten",
+      "config": {
+        "output": {
+          "code": "import mock_invoice_process.dialog.InvoiceDialogs;\n\nif (in.deductionEnabled) {\n  if (in.deductionPercent == null) {\n    in.deductionPercent = InvoiceDialogs.bauabzugsteuerProzent();\n  }\n  in.invoice.exemptionDeductionPercent = in.deductionPercent;\n  in.decision = \"WEITERGELEITET_MIT_KUERZUNG\";\n} else {\n  in.invoice.exemptionDeductionPercent = 0;\n  in.decision = \"WEITERGELEITET\";\n}\nInvoiceDialogs.protokollieren(in.invoice, \"PruefungFreistellung\", in.decision, in.comment);"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 160
+        }
+      },
+      "connect": [
+        {
+          "id": "f103",
+          "to": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "type": "HtmlDialogExit",
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 160
+        }
+      }
+    },
+    {
+      "type": "HtmlDialogEventStart",
+      "name": "zurueckstellen",
+      "config": {
+        "guid": "639E7F4AF9390E41"
+      },
+      "id": "f6",
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 256
+        }
+      },
+      "connect": [
+        {
+          "id": "f104",
+          "to": "f7"
+        }
+      ]
+    },
+    {
+      "id": "f7",
+      "type": "Script",
+      "name": "Zurückstellen",
+      "config": {
+        "output": {
+          "code": "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.decision = \"ZURUECKGESTELLT\";\nInvoiceDialogs.protokollieren(in.invoice, \"PruefungFreistellung\", in.decision, in.comment);"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 256
+        }
+      },
+      "connect": [
+        {
+          "id": "f105",
+          "to": "f8"
+        }
+      ]
+    },
+    {
+      "id": "f8",
+      "type": "HtmlDialogExit",
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 256
+        }
+      }
+    },
+    {
+      "type": "HtmlDialogEventStart",
+      "name": "ablehnen",
+      "config": {
+        "guid": "2F2DE7CFD17524EF"
+      },
+      "id": "f9",
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 352
+        }
+      },
+      "connect": [
+        {
+          "id": "f106",
+          "to": "f10"
+        }
+      ]
+    },
+    {
+      "id": "f10",
+      "type": "Script",
+      "name": "Ablehnen",
+      "config": {
+        "output": {
+          "code": "import mock_invoice_process.dialog.InvoiceDialogs;\n\nin.decision = \"ABGELEHNT\";\nInvoiceDialogs.protokollieren(in.invoice, \"PruefungFreistellung\", in.decision, in.comment, in.rejectionReason);"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 352
+        }
+      },
+      "connect": [
+        {
+          "id": "f107",
+          "to": "f11"
+        }
+      ]
+    },
+    {
+      "id": "f11",
+      "type": "HtmlDialogExit",
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 352
+        }
+      }
+    },
+    {
+      "type": "HtmlDialogEventStart",
+      "name": "close",
+      "config": {
+        "guid": "C14D1F4119AC7CB0"
+      },
+      "id": "f12",
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 448
+        }
+      },
+      "connect": [
+        {
+          "id": "f108",
+          "to": "f13"
+        }
+      ]
+    },
+    {
+      "id": "f13",
+      "type": "HtmlDialogExit",
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 448
+        }
+      }
+    },
+    {
+      "id": "f15",
+      "type": "HtmlDialogMethodStart",
+      "name": "eibePruefen()",
+      "config": {
+        "signature": "eibePruefen",
+        "guid": "F5851198C09243AC"
+      },
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 544
+        }
+      },
+      "connect": [
+        {
+          "id": "f110",
+          "to": "f16"
+        }
+      ]
+    },
+    {
+      "id": "f16",
+      "type": "Script",
+      "name": "Erneut beim BZSt prüfen (Mock)",
+      "config": {
+        "output": {
+          "code": [
+            "import mock_invoice_process.demo.DemoSysteme;",
+            "import mock_invoice_process.dialog.FreistellungsAbgleich;",
+            "",
+            "DemoSysteme.bzstPruefen(in.invoice);",
+            "in.comparison = FreistellungsAbgleich.zeilen(in.invoice);",
+            "in.checkStatusClass = FreistellungsAbgleich.statusKlasse(in.invoice);",
+            "in.checkHint = FreistellungsAbgleich.hinweis(in.invoice);",
+            "in.checkHintLevel = FreistellungsAbgleich.hinweisStufe(in.invoice);"
+          ]
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 544
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f111",
+          "to": "f17"
+        }
+      ]
+    },
+    {
+      "id": "f17",
+      "type": "HtmlDialogEnd",
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 544
+        }
+      }
+    }
+  ]
+}

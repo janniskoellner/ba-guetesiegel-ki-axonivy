@@ -1,0 +1,46 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Order",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Bestellung des Kreditors aus Stammdaten / ERP (Bestellabgleich).",
+  "fields" : [
+    {
+      "name" : "orderNumber",
+      "comment" : "Bestellnummer",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "orderDate",
+      "type" : "Date",
+      "comment" : "Bestelldatum",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "projectNumber",
+      "comment" : "Projektnummer (Kostenträger) der Bestellung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "netAmount",
+      "type" : "Double",
+      "comment" : "Bestellwert netto",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "openAmount",
+      "type" : "Double",
+      "comment" : "Noch nicht berechneter Betrag netto; leer = unbekannt",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

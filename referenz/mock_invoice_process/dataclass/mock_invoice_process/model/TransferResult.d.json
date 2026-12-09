@@ -1,0 +1,89 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "TransferResult",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Ergebnis einer Übergabe an ein Fremdsystem (Stammdaten / ERP, Buchhaltung / ERP).",
+  "fields" : [
+    {
+      "name" : "system",
+      "comment" : "Zielsystem: PDS (Stammdaten / ERP) oder EGECKO (Buchhaltung / ERP), technische Kennung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "success",
+      "type" : "Boolean",
+      "comment" : "Übergabe erfolgreich",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "placeholder",
+      "type" : "Boolean",
+      "comment" : "Schnittstelle nicht aktiv: es wurde nichts übertragen",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "duplicate",
+      "type" : "Boolean",
+      "comment" : "Bereits übergeben (Stammdaten / ERP: Vorgangsnummer vorhanden, Buchhaltung / ERP: identische Datei abgelegt); gilt als erfolgreich",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "message",
+      "comment" : "Meldung oder Fehlertext",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "reference",
+      "comment" : "Kennung im Zielsystem (Stammdaten / ERP: Vorgangsnummer, Buchhaltung / ERP: Dateiname der FibuBelege-Datei)",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "requestId",
+      "comment" : "Stammdaten / ERP: ImportRequestID aus doImport (Nachverfolgung)",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "state",
+      "comment" : "Stammdaten / ERP: letzter Status aus getImportResult (INPROCESS, SUCCESS, FAILED, TIMEOUT)",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "journal",
+      "comment" : "Stammdaten / ERP: Journal-Meldungen (eine Zeile je Eintrag)",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "bookingNumber",
+      "comment" : "Buchhaltung / ERP: zurückgemeldete Belegnummer",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "transferredAt",
+      "type" : "DateTime",
+      "comment" : "Zeitpunkt der Übergabe",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "InvoiceHeader",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Kopfdaten der Rechnung, wie die IDP-Auslese sie geliefert hat (Vergleich mit Änderungen in der sachlichen Prüfung).",
+  "fields" : [
+    {
+      "name" : "creditorName",
+      "comment" : "Rechnungssteller",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "invoiceNumber",
+      "comment" : "Rechnungsnummer",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "invoiceDate",
+      "type" : "Date",
+      "comment" : "Rechnungsdatum",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "grossAmount",
+      "type" : "Double",
+      "comment" : "Rechnungsbetrag brutto",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "recipient",
+      "comment" : "Rechnungsempfänger",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "project",
+      "comment" : "Projekt / Baustelle",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

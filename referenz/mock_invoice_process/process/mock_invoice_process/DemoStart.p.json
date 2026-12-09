@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id": "DF1E2E0BFCBEF2B7",
+  "config": {
+    "data": "mock_invoice_process.DemoStartData"
+  },
+  "elements": [
+    {
+      "id": "f0",
+      "type": "RequestStart",
+      "name": "Demo starten",
+      "config": {
+        "signature": "start",
+        "request": {
+          "name": "8 Rechnungseingang, komplex",
+          "description": "Öffnet die Auswahl der zehn Demo-Rechnungen und startet je gewählter Rechnung einen Fall."
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 96,
+          "y": 64
+        }
+      },
+      "connect": [
+        {
+          "id": "f0c",
+          "to": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "type": "DialogCall",
+      "name": "Demo-Rechnungen wählen",
+      "config": {
+        "dialog": "mock_invoice_process.DemoStart:start()",
+        "output": {
+          "map": {
+            "out": "in",
+            "out.keys": "result.keys",
+            "out.documentBase": "result.documentBase",
+            "out.useRoles": "result.useRoles"
+          }
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 256,
+          "y": 64
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f1c",
+          "to": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "Alternative",
+      "name": "noch Rechnungen?",
+      "config": {
+        "conditions": {
+          "f2a": "in.keys != null && !in.keys.isEmpty()"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 416,
+          "y": 64
+        }
+      },
+      "connect": [
+        {
+          "id": "f2a",
+          "to": "f3",
+          "label": {
+            "name": "ja"
+          }
+        },
+        {
+          "id": "f2b",
+          "to": "f5",
+          "label": {
+            "name": "nein"
+          },
+          "via": [
+            {
+              "x": 416,
+              "y": 176
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "Script",
+      "name": "Demo-Rechnung erzeugen",
+      "config": {
+        "output": {
+          "code": "import mock_invoice_process.demo.DemoRechnungen;\n\nin.invoice = DemoRechnungen.rechnung(in.keys.get(0), in.documentBase);\nin.masterData = DemoRechnungen.stammdaten();\nin.keys = DemoRechnungen.ohneErste(in.keys);"
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 576,
+          "y": 64
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f3c",
+          "to": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "type": "TriggerCall",
+      "name": "Rechnungseingang starten",
+      "config": {
+        "processCall": "mock_invoice_process/InvoiceProcessing:start(mock_invoice_process.model.Invoice,mock_invoice_process.model.MasterData,Boolean)",
+        "call": {
+          "map": {
+            "param.invoice": "in.invoice",
+            "param.masterData": "in.masterData",
+            "param.useRoles": "in.useRoles"
+          }
+        }
+      },
+      "visual": {
+        "at": {
+          "x": 768,
+          "y": 64
+        },
+        "size": {
+          "width": 128
+        }
+      },
+      "connect": [
+        {
+          "id": "f4c",
+          "to": "f2",
+          "via": [
+            {
+              "x": 768,
+              "y": -32
+            },
+            {
+              "x": 416,
+              "y": -32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "type": "TaskEnd",
+      "name": "gestartet",
+      "visual": {
+        "at": {
+          "x": 576,
+          "y": 176
+        }
+      }
+    }
+  ]
+}

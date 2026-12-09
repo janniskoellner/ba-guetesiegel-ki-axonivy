@@ -1,0 +1,62 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "ReviewSummary",
+  "namespace" : "mock_invoice_process.ui",
+  "comment" : "Rolle und berechnete Summen der fachlichen Prüfungen (KuerzungRechner); nur für die Anzeige, wird bei jedem Dialogstart neu berechnet.",
+  "fields" : [
+    {
+      "name" : "role",
+      "comment" : "Rolle der aktuellen Prüfung: BAULEITER oder GESCHAEFTSFUEHRUNG"
+    },
+    {
+      "name" : "positionReduction",
+      "type" : "Double",
+      "comment" : "Kürzung der Positionen"
+    },
+    {
+      "name" : "netAfterReduction",
+      "type" : "Double",
+      "comment" : "Nettosumme nach Kürzung"
+    },
+    {
+      "name" : "siteManagerReduction",
+      "type" : "Double",
+      "comment" : "Kürzung durch den Bauleiter (Positionen + Pauschale)"
+    },
+    {
+      "name" : "siteManagerChangedCount",
+      "type" : "java.lang.Integer",
+      "comment" : "Anzahl vom Bauleiter geänderter Positionen"
+    },
+    {
+      "name" : "checkedCount",
+      "type" : "java.lang.Integer",
+      "comment" : "Anzahl geprüfter Positionen (bestätigt oder geändert)"
+    },
+    {
+      "name" : "siteManagerLumpSumSet",
+      "type" : "Boolean",
+      "comment" : "Pauschale Kürzung Bauleiter > 0 (Grund Pflicht)"
+    },
+    {
+      "name" : "managementLumpSumSet",
+      "type" : "Boolean",
+      "comment" : "Pauschale Kürzung Geschäftsführung > 0 (Grund Pflicht)"
+    },
+    {
+      "name" : "otherRetentionSet",
+      "type" : "Boolean",
+      "comment" : "Sonstiger Einbehalt > 0 (Grund Pflicht)"
+    },
+    {
+      "name" : "earlierInvoicesTotal",
+      "type" : "Double",
+      "comment" : "Summe früherer Rechnungen"
+    },
+    {
+      "name" : "earlierInvoicesPaid",
+      "type" : "Double",
+      "comment" : "Davon gezahlt"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!-- Document preview of the dialogs (slot aside of app-page.xhtml): preview of the selected document, below it the list of
+     all documents of the invoice (invoice first, then attachments with their type from the IDP classification).
+     Documents come from the archive (DocuWare): the viewer needs a URL the browser can fetch.
+     Parameters (ui:param): document = mock_invoice_process.model.Document, e.g. #{data.invoice.document},
+     documentView = mock_invoice_process.ui.DocumentView (which document is shown), e.g. #{data.documentView}
+     JourFixe 27.11.2026, Nr. 33: attachments as their own section, shown one by one. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces" xmlns:pe="primefaces.extensions"
+  xmlns:pt="jakarta.faces.passthrough">
+  <!-- document:mock_invoice_process.model.Document -->
+  <!-- documentView:mock_invoice_process.ui.DocumentView -->
+  <p:panel id="document-fieldset" styleClass="i-panel app-document" header="#{ivy.cms.co('/Labels/Document/Panel')}">
+    <p class="app-intro">#{ivy.cms.co('/Labels/Document/Hint')}</p>
+
+    <h:panelGroup layout="block" rendered="#{ivyFreyaTheme.mode eq 'dark'}">
+      <p:commandButton id="pdf-dim-toggle" type="button" value="#{ivy.cms.co('/Labels/PdfDim')}" icon="ti ti-moon"
+                       onclick="mockAppPage.togglePdfDim()" styleClass="ui-button-secondary ui-button-flat" />
+    </h:panelGroup>
+
+    <h:panelGroup id="document-view" layout="block" styleClass="i-flex i-gap i-flex-col">
+      <pe:documentViewer id="invoice-document" value="#{documentView.currentUrl}" rendered="#{not empty documentView.currentUrl}"
+                         download="#{documentView.currentFileName}" width="100%" height="800" zoom="page-width" />
+      <p:link id="open-document" href="#{documentView.currentUrl}" target="_blank" rendered="#{not empty documentView.currentUrl}"
+              onclick="mockAppPage.collapseAside()" value="#{ivy.cms.co('/Labels/Document/Open')}" />
+      <h:outputText id="no-document" value="#{ivy.cms.co('/Labels/Document/None')}" styleClass="app-muted"
+                    rendered="#{empty documentView.currentUrl}" />
+    </h:panelGroup>
+
+    <!-- Further documents below the one shown (changed 30.11.2026) -->
+    <h:panelGroup id="document-list" layout="block" styleClass="app-doc-list">
+      <span class="app-doc-list-title">#{ivy.cms.co('/Labels/Document/List')}</span>
+      <p:commandLink id="invoice-document-link" process="@this" update="@form:document-list @form:document-view"
+                     rendered="#{not empty document.url}"
+                     styleClass="app-doc-item #{document.url eq documentView.currentUrl ? 'app-doc-item-current' : ''}"
+                     pt:aria-current="#{document.url eq documentView.currentUrl ? 'true' : 'false'}">
+        <f:setPropertyActionListener value="#{document.url}" target="#{documentView.currentUrl}" />
+        <f:setPropertyActionListener value="#{document.fileName}" target="#{documentView.currentFileName}" />
+        <h:outputText styleClass="ti ti-file-text" pt:aria-hidden="true" />
+        <span class="app-doc-item-title">#{document.fileName}</span>
+        <h:outputText value="#{ivy.cms.co('/Labels/Document/Type/RECHNUNG')}" styleClass="app-tag app-tag-outline" />
+      </p:commandLink>
+      <ui:repeat value="#{document.attachments}" var="anhang">
+        <p:commandLink process="@this" update="@form:document-list @form:document-view"
+                       styleClass="app-doc-item #{anhang.url eq documentView.currentUrl ? 'app-doc-item-current' : ''}"
+                       pt:aria-current="#{anhang.url eq documentView.currentUrl ? 'true' : 'false'}">
+          <f:setPropertyActionListener value="#{anhang.url}" target="#{documentView.currentUrl}" />
+          <f:setPropertyActionListener value="#{anhang.fileName}" target="#{documentView.currentFileName}" />
+          <h:outputText styleClass="ti ti-file-text" pt:aria-hidden="true" />
+          <span class="app-doc-item-title">#{anhang.title}</span>
+          <h:outputText value="#{ivy.cms.co('/Labels/Document/Type/'.concat(empty anhang.type ? 'SONSTIGES' : anhang.type))}"
+                        styleClass="app-tag app-tag-outline" />
+        </p:commandLink>
+      </ui:repeat>
+    </h:panelGroup>
+  </p:panel>
+</ui:composition>

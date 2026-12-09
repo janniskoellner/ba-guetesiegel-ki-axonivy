@@ -1,0 +1,37 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Document",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Rechnungsdokument (PDF) in DocuWare mit seinen Anhängen. Es wird nur die Referenz gehalten, nicht der Dateiinhalt.",
+  "fields" : [ {
+      "name" : "docuwareId",
+      "comment" : "Dokument-ID der Rechnung in DocuWare",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "cabinetId",
+      "comment" : "DocuWare-Ablage (File Cabinet), in der das Dokument liegt",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "fileName",
+      "comment" : "Dateiname des Rechnungs-PDFs",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "mimeType",
+      "comment" : "MIME-Typ, z. B. application/pdf",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "url",
+      "comment" : "Link für die Dokumentvorschau (DocuWare-Viewer)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "receivedAt",
+      "type" : "DateTime",
+      "comment" : "Eingang des Dokuments in DocuWare",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "attachments",
+      "type" : "java.util.List<mock_invoice_process.model.Attachment>",
+      "comment" : "Anhänge zum Dokument (Aufmaß, Stundenzettel, Fotos, Sonstiges)",
+      "modifiers" : [ "PERSISTENT" ]
+    } ]
+}

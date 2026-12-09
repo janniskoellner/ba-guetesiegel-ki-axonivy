@@ -49,8 +49,7 @@
         "permission" : {
           "anonymous" : false,
           "roles" : [
-            "Employee",
-            "Studie"
+            "AlleProzesse"
           ]
         },
         "task" : {

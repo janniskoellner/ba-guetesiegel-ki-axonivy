@@ -1,0 +1,218 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets" xmlns:ic="http://ivyteam.ch/jsf/component" xmlns:p="primefaces"
+  xmlns:pe="primefaces.extensions" xmlns:pt="jakarta.faces.passthrough" template="/layouts/app-page.xhtml">
+  <ui:param name="pageTitle" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Title')}" />
+  <ui:param name="pageSubject" value="#{data.invoice.invoiceNumber}" />
+  <ui:param name="pageDescription" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Subtitle')}" />
+  <ui:param name="backAction" value="close" />
+  <!-- Zurueck-Pfeil verlaesst den Task (zuruecksetzen, Aufgabenliste), statt den Prozess fortzusetzen -->
+  <ui:param name="backLeavesTask" value="#{true}" />
+  <ui:param name="leaveWarning" value="#{true}" />
+  <ui:param name="pageLayout" value="split" />
+  <ui:param name="footerLayout" value="actions" />
+
+  <ui:define name="actions">
+    <h:outputText id="invoice-type"
+      value="#{data.invoice.invoiceType eq 'SUBUNTERNEHMER' ? ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Subcontractor') : ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Material')}"
+      styleClass="app-tag app-tag-outline #{data.invoice.invoiceType eq 'SUBUNTERNEHMER' ? 'app-tag-yellow' : 'app-tag-blue'}" />
+  </ui:define>
+
+  <ui:define name="header-extra">
+    <ic:mock_invoice_process.ui.StepProgress id="step-progress" steps="#{mockRechnungsSchritte.of(3, data.invoice)}" />
+  </ui:define>
+
+  <ui:define name="body">
+    <p:dialog id="reject-dialog" widgetVar="rejectDialog"
+      header="#{ivy.cms.co('/Labels/RejectConfirm/Header')}"
+      modal="true" responsive="true" closable="false" draggable="false" resizable="false" styleClass="app-modal">
+      <div class="i-flex i-gap i-flex-col">
+        <p class="app-intro">#{ivy.cms.co('/Labels/RejectConfirm/Question')}</p>
+        <h:panelGroup layout="block">
+          <p:selectBooleanCheckbox id="email-supplier" value="#{data.emailSupplier}"
+            itemLabel="#{ivy.cms.co('/Labels/RejectConfirm/EmailSupplier')}" />
+          <h:outputText id="email-supplier-hint" value="#{ivy.cms.co('/Labels/RejectConfirm/EmailHint')}"
+            styleClass="app-field-help" />
+        </h:panelGroup>
+        <div class="i-flex i-gap-2 i-justify-end">
+          <p:commandButton id="reject-cancel" type="button" value="#{ivy.cms.co('/Labels/Cancel')}"
+            onclick="PF('rejectDialog').hide()" styleClass="ui-button-secondary ui-button-flat" />
+          <p:commandButton id="reject-submit" actionListener="#{logic.ablehnen}"
+            value="#{ivy.cms.co('/Labels/RejectConfirm/Confirm')}"
+            process="@form" update="@form" icon="ti ti-x" styleClass="ui-button-danger" />
+        </div>
+      </div>
+    </p:dialog>
+
+    <p:dialog id="reassign-dialog" widgetVar="reassignDialog" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/ReassignPanel')}"
+      modal="true" responsive="true" closable="false" draggable="false" resizable="false" styleClass="app-modal">
+      <div class="i-flex i-gap i-flex-col">
+        <p class="app-intro">#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/ReassignHint')}</p>
+        <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+          <p:outputLabel id="label-new-project" for="new-project" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/NewProject')}" />
+          <p:selectOneMenu id="new-project" value="#{data.newProjectNumber}" filter="true" filterMatchMode="contains">
+            <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+            <f:selectItems value="#{data.masterData.projects}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+            <p:ajax event="change" listener="#{logic.projektGewaehlt}" update="new-project-message new-project new-site-manager" />
+          </p:selectOneMenu>
+          <p:message id="new-project-message" for="new-project" styleClass="i-message" />
+        </h:panelGroup>
+        <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+          <p:outputLabel id="label-new-site-manager" for="new-site-manager" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/NewSiteManager')}" />
+          <p:selectOneMenu id="new-site-manager" value="#{data.newSiteManager}" filter="true" filterMatchMode="contains">
+            <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+            <f:selectItems value="#{data.siteManagerOptions}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+            <p:ajax event="change" update="new-site-manager-message new-site-manager" />
+          </p:selectOneMenu>
+          <p:message id="new-site-manager-message" for="new-site-manager" styleClass="i-message" />
+        </h:panelGroup>
+        <div class="i-flex i-gap-2 i-justify-end">
+          <p:commandButton id="reassign-cancel" type="button" value="#{ivy.cms.co('/Labels/Cancel')}"
+            onclick="PF('reassignDialog').hide()" styleClass="ui-button-secondary ui-button-flat" />
+          <p:commandButton id="reassign-submit" actionListener="#{logic.neuZuweisen}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Reassign')}"
+            process="@form" update="@form" icon="ti ti-check" styleClass="ui-button-primary" />
+        </div>
+      </div>
+    </p:dialog>
+
+    <p:panel id="invoice-fieldset" styleClass="i-panel" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/InvoicePanel')}">
+      <dl class="app-fields">
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Supplier')}</dt>
+          <dd><h:outputText id="rechnungssteller" value="#{data.invoice.creditor.name}" /></dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/InvoiceNumber')}</dt>
+          <dd><h:outputText id="rechnungsnummer" value="#{data.invoice.invoiceNumber}" /></dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/InvoiceDate')}</dt>
+          <dd>
+            <h:outputText id="rechnungsdatum" value="#{data.invoice.invoiceDate}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Amount')}</dt>
+          <dd>
+            <h:outputText id="rechnungsbetrag" value="#{data.invoice.grossAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Recipient')}</dt>
+          <dd><h:outputText id="empfaenger" value="#{data.invoice.recipient}" /></dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Project')}</dt>
+          <dd><h:outputText id="projekt" value="#{data.invoice.project}" /></dd>
+        </div>
+      </dl>
+    </p:panel>
+
+    <!-- Fruehere Rechnungen / Abschlaege: nach den Kopfdaten, vor den Positionen (30.11.2026) -->
+    <ui:include src="/layouts/includes/fruehere-rechnungen.xhtml">
+      <ui:param name="invoice" value="#{data.invoice}" />
+        <ui:param name="review" value="#{data.review}" />
+    </ui:include>
+
+    <!-- Positionen mit Kuerzungen: standardmaessig offen, bei Bedarf einklappbar (30.11.2026) -->
+    <p:panel id="positions-fieldset" styleClass="i-panel" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/PositionsPanel')}"
+      toggleable="true" collapsed="false">
+      <p class="app-intro">#{ivy.cms.co('/Labels/Positions/IntroSiteManager')}</p>
+      <ui:include src="/layouts/includes/pruefung-positionen.xhtml">
+        <ui:param name="invoice" value="#{data.invoice}" />
+        <ui:param name="review" value="#{data.review}" />
+        <ui:param name="editierbar" value="#{true}" />
+      </ui:include>
+    </p:panel>
+
+    <!-- Einbehalte: Sicherheitseinbehalt und sonstiger Einbehalt (JourFixe 27.11.2026, Nr. 30) -->
+    <p:panel id="retention-fieldset" styleClass="i-panel" header="#{ivy.cms.co('/Labels/Retention/Panel')}">
+      <p class="app-intro">#{ivy.cms.co('/Labels/Retention/Intro')}</p>
+      <div class="i-grid i-gap i-grid-cols-2">
+        <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+          <p:outputLabel id="label-retention" for="retention-percent" value="#{ivy.cms.co('/Labels/Retention/SecurityPercent')}" />
+          <p:inputNumber id="retention-percent" value="#{data.invoice.securityRetentionPercent}" minValue="0" maxValue="100"
+            decimalPlaces="2" symbol=" %" symbolPosition="s">
+            <p:ajax event="change" listener="#{mockPruefRechner.berechnen(data.invoice, data.review)}" process="@this"
+              update="retention-message retention-amount" />
+          </p:inputNumber>
+          <p:message id="retention-message" for="retention-percent" styleClass="i-message" />
+          <h:panelGroup id="retention-amount" layout="block" styleClass="app-field-help">
+            #{ivy.cms.co('/Labels/Retention/SecurityAmount')}:
+            <h:outputText value="#{data.invoice.securityRetentionAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </h:panelGroup>
+        </h:panelGroup>
+        <h:panelGroup layout="block" />
+        <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+          <p:outputLabel id="label-other-retention" for="other-retention" value="#{ivy.cms.co('/Labels/Retention/Other')}" />
+          <p:inputNumber id="other-retention" value="#{data.invoice.otherRetentionAmount}" minValue="0" decimalPlaces="2"
+            symbol=" €" symbolPosition="s">
+            <p:ajax event="change" listener="#{mockPruefRechner.berechnen(data.invoice, data.review)}" process="@this"
+              update="other-retention-message" />
+          </p:inputNumber>
+          <p:message id="other-retention-message" for="other-retention" styleClass="i-message" />
+          <h:outputText value="#{ivy.cms.co('/Labels/Retention/OtherHint')}" styleClass="app-field-help" />
+        </h:panelGroup>
+        <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+          <p:outputLabel id="label-other-retention-reason" for="other-retention-reason" value="#{ivy.cms.co('/Labels/Retention/OtherReason')}" />
+          <p:inputText id="other-retention-reason" value="#{data.invoice.otherRetentionReason}" maxlength="200"
+            required="#{data.review.otherRetentionSet and param['form:freigeben'] ne null}"
+            requiredMessage="#{ivy.cms.co('/Labels/Validation/RetentionReasonRequired')}">
+            <p:ajax event="change" process="@this" update="other-retention-reason-message" />
+          </p:inputText>
+          <p:message id="other-retention-reason-message" for="other-retention-reason" styleClass="i-message" />
+        </h:panelGroup>
+      </div>
+    </p:panel>
+
+    <!-- Entscheidung: standardmaessig eingeklappt; app.js klappt es auf, wenn eines seiner Felder bei der
+         Pflichtfeld-Pruefung einen Fehler hat (app-open-on-error), sonst manuell (30.11.2026) -->
+    <p:panel id="decision-fieldset" styleClass="i-panel app-open-on-error" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/DecisionPanel')}"
+      toggleable="true" collapsed="true">
+      <p class="app-intro">#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/DecisionHint')}</p>
+      <!-- Ablehnungsgrund: Pflicht nur bei Ablehnung, Auswahl der Pruefpunkte; Begruendung bleibt optional
+           (JourFixe 04.12.2026) -->
+      <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+        <p:outputLabel id="label-reject-reason" for="reject-reason" value="#{ivy.cms.co('/Labels/RejectionReason/Label')}" />
+        <p:selectOneMenu id="reject-reason" value="#{data.rejectionReason}" filter="true" filterMatchMode="contains"
+          required="#{param['form:reject-submit'] ne null}"
+          requiredMessage="#{ivy.cms.co('/Labels/Validation/ReasonRequired')}">
+          <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+          <f:selectItems value="#{mockAblehnungsgruende.fuer('FachlichePruefung')}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+          <p:ajax event="change" update="reject-reason-message reject-reason" />
+        </p:selectOneMenu>
+        <h:outputText id="reject-reason-hint" value="#{ivy.cms.co('/Labels/RejectionReason/Hint')}" styleClass="app-field-help" />
+        <p:message id="reject-reason-message" for="reject-reason" styleClass="i-message" />
+      </h:panelGroup>
+      <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+        <p:outputLabel id="label-comment" for="comment" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Comment')}" />
+        <p:inputTextarea id="comment" value="#{data.comment}" rows="3" autoResize="true" maxlength="1000"
+          placeholder="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/CommentHint')}">
+          <p:ajax event="change" update="comment-message comment" />
+        </p:inputTextarea>
+        <p:message id="comment-message" for="comment" styleClass="i-message" />
+      </h:panelGroup>
+    </p:panel>
+  </ui:define>
+
+  <ui:define name="aside">
+    <ui:include src="/layouts/includes/document-aside.xhtml">
+      <ui:param name="document" value="#{data.invoice.document}" />
+      <ui:param name="documentView" value="#{data.documentView}" />
+    </ui:include>
+  </ui:define>
+
+  <ui:define name="footer">
+    <p:commandButton id="reject" type="button" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Reject')}" icon="ti ti-x"
+      styleClass="ui-button-danger ui-button-outlined" onclick="PF('rejectDialog').show()" />
+    <p:commandButton id="reassign" type="button" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Reassign')}" icon="ti ti-exchange"
+      styleClass="ui-button-secondary" onclick="PF('reassignDialog').show()" />
+    <p:commandButton id="freigeben" actionListener="#{logic.freigeben}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/FachlichePruefung/Forward')}"
+      process="@form" update="@form" icon="ti ti-check" styleClass="ui-button-primary" />
+  </ui:define>
+</ui:composition>

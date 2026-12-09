@@ -13,6 +13,12 @@
         "request" : {
           "description" : "Die KI liest Rechnungsdaten aus einer im CMS hinterlegten Datei. Technische Demo: Das Ergebnis erscheint nur im Log, es entsteht keine Aufgabe.",
           "name" : "6d Dokumentextraktion – Datei aus dem CMS"
+        },
+        "permission" : {
+          "anonymous" : false,
+          "roles" : [
+            "AlleProzesse"
+          ]
         }
       },
       "visual" : {
@@ -75,6 +81,12 @@
         "request" : {
           "description" : "Die KI liest Rechnungsdaten aus einer PDF-Datei und einem Bild. Technische Demo: Das Ergebnis erscheint nur im Log, es entsteht keine Aufgabe.",
           "name" : "6c Dokumentextraktion – PDF und Bild"
+        },
+        "permission" : {
+          "anonymous" : false,
+          "roles" : [
+            "AlleProzesse"
+          ]
         }
       },
       "visual" : {

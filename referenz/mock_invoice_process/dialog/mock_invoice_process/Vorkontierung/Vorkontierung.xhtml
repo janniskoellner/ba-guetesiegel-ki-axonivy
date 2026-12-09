@@ -1,0 +1,585 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets" xmlns:ic="http://ivyteam.ch/jsf/component" xmlns:p="primefaces"
+  xmlns:pe="primefaces.extensions" xmlns:pt="jakarta.faces.passthrough" template="/layouts/app-page.xhtml">
+  <ui:param name="pageTitle" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Title')}" />
+  <ui:param name="pageSubject" value="#{data.invoice.invoiceNumber}" />
+  <ui:param name="pageDescription" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Subtitle')}" />
+  <ui:param name="backAction" value="close" />
+  <!-- Zurueck-Pfeil verlaesst den Task (zuruecksetzen, Aufgabenliste), statt den Prozess fortzusetzen -->
+  <ui:param name="backLeavesTask" value="#{true}" />
+  <ui:param name="leaveWarning" value="#{true}" />
+  <ui:param name="pageLayout" value="split" />
+  <ui:param name="footerLayout" value="actions" />
+
+  <ui:define name="actions">
+    <h:outputText id="invoice-type"
+      value="#{data.invoice.invoiceType eq 'SUBUNTERNEHMER' ? ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Subcontractor') : ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Material')}"
+      styleClass="app-tag app-tag-outline #{data.invoice.invoiceType eq 'SUBUNTERNEHMER' ? 'app-tag-yellow' : 'app-tag-blue'}" />
+  </ui:define>
+
+  <ui:define name="header-extra">
+    <ic:mock_invoice_process.ui.StepProgress id="step-progress" steps="#{mockRechnungsSchritte.of(5, data.invoice)}" />
+  </ui:define>
+
+  <ui:define name="body">
+    <!-- Rueckfrage fuer "Alle entfernen" und "Zuruecksetzen" (p:confirm) -->
+    <p:confirmDialog id="remove-all-confirm" global="true" closable="false">
+      <p:commandButton id="remove-all-no" type="button" value="#{ivy.cms.co('/Labels/Cancel')}"
+        styleClass="ui-confirmdialog-no ui-button-secondary ui-button-flat" />
+      <p:commandButton id="remove-all-yes" type="button" value="#{ivy.cms.co('/Labels/Confirm')}"
+        styleClass="ui-confirmdialog-yes ui-button-danger" />
+    </p:confirmDialog>
+
+    <p:dialog id="merge-dialog" widgetVar="mergeDialog" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/MergePanel')}"
+      modal="true" responsive="true" closable="false" draggable="false" resizable="false" styleClass="app-modal">
+      <div class="i-flex i-gap i-flex-col">
+        <p class="app-intro">#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/MergeHint')}</p>
+        <h:panelGroup id="merge-fields" layout="block" styleClass="i-flex i-gap i-flex-col">
+          <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+            <p:outputLabel id="label-merge-cost-center" for="merge-cost-center" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CostCenter')}" />
+            <p:selectOneMenu id="merge-cost-center" value="#{data.targetCostUnit}" filter="true" filterMatchMode="contains">
+              <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+              <f:selectItems value="#{data.masterData.costUnits}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+            </p:selectOneMenu>
+          </h:panelGroup>
+          <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+            <p:outputLabel id="label-merge-kore-cost-center" for="merge-kore-cost-center" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/KoreCostCenter')}" />
+            <p:selectOneMenu id="merge-kore-cost-center" value="#{data.targetCostCenter}" filter="true" filterMatchMode="contains">
+              <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+              <f:selectItems value="#{data.masterData.costCenters}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+            </p:selectOneMenu>
+          </h:panelGroup>
+          <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+            <p:outputLabel id="label-merge-account" for="merge-account" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Account')}" />
+            <p:selectOneMenu id="merge-account" value="#{data.targetLedgerAccount}" filter="true" filterMatchMode="contains">
+              <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+              <f:selectItems value="#{data.masterData.ledgerAccounts}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+            </p:selectOneMenu>
+          </h:panelGroup>
+          <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col">
+            <p:outputLabel id="label-merge-tax-rate" for="merge-tax-rate" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate')}" />
+            <p:selectOneButton id="merge-tax-rate" value="#{data.targetTaxRate}" unselectable="false">
+              <f:selectItem itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate19')}" itemValue="#{19.0}" />
+              <f:selectItem itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate7')}" itemValue="#{7.0}" />
+              <f:selectItem itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate0')}" itemValue="#{0.0}" />
+            </p:selectOneButton>
+          </h:panelGroup>
+        </h:panelGroup>
+        <div class="i-flex i-gap-2 i-justify-end">
+          <p:commandButton id="merge-cancel" type="button" value="#{ivy.cms.co('/Labels/Cancel')}"
+            onclick="PF('mergeDialog').hide()" styleClass="ui-button-secondary ui-button-flat" />
+          <p:commandButton id="merge-submit" actionListener="#{logic.zusammenfassen}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Merge')}"
+            process="@form" update="@form" icon="ti ti-check" styleClass="ui-button-primary" />
+        </div>
+      </div>
+    </p:dialog>
+
+    <!-- Rechnungsdaten -->
+    <p:panel id="invoice-fieldset" styleClass="i-panel" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/InvoicePanel')}">
+      <dl class="app-fields">
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Supplier')}</dt>
+          <dd><h:outputText id="rechnungssteller" value="#{data.invoice.creditor.name}" /></dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CreditorAccount')}</dt>
+          <dd><h:outputText id="personenkonto" value="#{data.invoice.creditor.creditorNumber}" /></dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/InvoiceNumber')}</dt>
+          <dd><h:outputText id="rechnungsnummer" value="#{data.invoice.invoiceNumber}" /></dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Client')}</dt>
+          <dd>
+            <h:outputText id="firma"
+              value="#{data.invoice.clientNumber eq '20' ? ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Client20') : (data.invoice.clientNumber eq '10' ? ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Client10') : data.invoice.clientNumber)}" />
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/DocumentNumber')}</dt>
+          <!-- Belegnummer vergibt Stammdaten / ERP oder Buchhaltung / ERP beim Export; wird zurueckgeschrieben (JourFixe 27.11.2026, Nr. 37) -->
+          <dd><h:outputText id="belegnummer" value="#{empty data.invoice.bookingNumber ? ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/DocumentNumberAfterExport') : data.invoice.bookingNumber}"
+            styleClass="#{empty data.invoice.bookingNumber ? 'app-muted' : ''}" /></dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Project')}</dt>
+          <dd><h:outputText id="projekt" value="#{data.invoice.project}" /></dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/InvoiceDate')}</dt>
+          <dd>
+            <h:outputText id="rechnungsdatum" value="#{data.invoice.invoiceDate}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/DocumentDate')}</dt>
+          <dd>
+            <h:outputText id="belegdatum" value="#{data.invoice.documentDate}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/ServiceDate')}</dt>
+          <dd>
+            <h:outputText id="leistungsdatum" value="#{data.invoice.serviceDate}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/NetAmount')}</dt>
+          <dd>
+            <h:outputText id="nettobetrag" value="#{data.invoice.netAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Amount')}</dt>
+          <dd>
+            <h:outputText id="rechnungsbetrag" value="#{data.invoice.grossAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </dd>
+        </div>
+      </dl>
+      <div class="i-grid i-gap i-grid-cols-2">
+        <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+          <p:outputLabel id="label-periode" for="periode" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Period')}" />
+          <p:inputMask id="periode" value="#{data.invoice.period}" mask="99/9999">
+            <p:ajax event="change" update="periode-message periode" />
+          </p:inputMask>
+          <p:message id="periode-message" for="periode" styleClass="i-message" />
+        </h:panelGroup>
+      </div>
+      <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+        <p:outputLabel id="label-buchungstext" for="buchungstext" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/BookingText')}" />
+        <p:inputText id="buchungstext" value="#{data.invoice.bookingText}" maxlength="60">
+          <p:ajax event="change" update="buchungstext-message buchungstext" />
+        </p:inputText>
+        <p:message id="buchungstext-message" for="buchungstext" styleClass="i-message" />
+      </h:panelGroup>
+    </p:panel>
+
+    <!-- Pruefpunkte: nur Abweichungen; ohne Abweichung der Erfolgshinweis. Gemeinsamer Container, damit AJAX-Updates
+         zwischen beiden wechseln koennen. -->
+    <h:panelGroup id="checks-area" layout="block">
+      <h:panelGroup id="all-ok-hint" layout="block" styleClass="app-hint app-hint-success" rendered="#{data.checksOk}">
+        <i class="ti ti-circle-check" aria-hidden="true" />
+        <div class="app-hint-body">
+          <div class="app-hint-title">#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/AllOkTitle')}</div>
+          #{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/AllOkText')}
+        </div>
+      </h:panelGroup>
+
+      <p:panel id="checks-fieldset" styleClass="i-panel app-panel-linked" rendered="#{not data.checksOk}">
+        <!-- Pruefpunkte farblich hervorgehoben wie "Ergebnis der ersten Pruefung" (app-panel-linked, Wunsch Joerg 26.11.2026) -->
+        <f:facet name="header"><i class="ti ti-list-check app-panel-linked-icon" aria-hidden="true"></i>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/ChecksPanel')}</f:facet>
+        <dl id="checks-list" class="app-fields">
+          <ui:fragment rendered="#{not data.controlSumOk}">
+            <div class="app-field app-field-wide">
+              <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CheckControlSum')}<span class="app-tag app-tag-red app-tag-inline"><i class="ti ti-alert-circle" aria-hidden="true" />#{ivy.cms.co('/Labels/Deviation')}</span></dt>
+              <dd>
+                <h:outputText id="control-sum-label" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/ControlSumDetail')} " />
+                <h:outputText id="control-sum-bookings" value="#{data.bookingsNetTotal}">
+                  <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+                </h:outputText>
+                <h:outputText id="control-sum-separator" value=" / " />
+                <h:outputText id="control-sum-invoice" value="#{data.invoice.netAmount}">
+                  <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+                </h:outputText>
+              </dd>
+            </div>
+          </ui:fragment>
+          <ui:fragment rendered="#{not data.accountingUniform}">
+            <div class="app-field app-field-wide">
+              <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CheckUniform')}<span class="app-tag app-tag-red app-tag-inline"><i class="ti ti-alert-circle" aria-hidden="true" />#{ivy.cms.co('/Labels/Deviation')}</span></dt>
+              <dd><h:outputText id="detail-uniform" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CheckUniformDetail')}" /></dd>
+            </div>
+          </ui:fragment>
+          <ui:fragment rendered="#{data.invoice.multipleBankAccounts}">
+            <div class="app-field app-field-wide">
+              <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CheckBank')}<span class="app-tag app-tag-yellow app-tag-inline"><i class="ti ti-alert-triangle" aria-hidden="true" />#{ivy.cms.co('/Labels/Deviation')}</span></dt>
+              <dd><h:outputText id="detail-bank" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CheckBankDetail')}" /></dd>
+            </div>
+          </ui:fragment>
+          <ui:fragment rendered="#{not data.debitEqualsCredit}">
+            <div class="app-field app-field-wide">
+              <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CheckSollHaben')}<span class="app-tag app-tag-red app-tag-inline"><i class="ti ti-alert-circle" aria-hidden="true" />#{ivy.cms.co('/Labels/Deviation')}</span></dt>
+              <dd>
+                <h:outputText id="soll-haben-label" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/SollHabenDetail')} " />
+                <h:outputText id="soll-haben-soll" value="#{data.debitTotal}">
+                  <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+                </h:outputText>
+                <h:outputText id="soll-haben-separator" value=" / " />
+                <h:outputText id="soll-haben-haben" value="#{data.invoice.grossAmount}">
+                  <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+                </h:outputText>
+              </dd>
+            </div>
+          </ui:fragment>
+          <ui:fragment rendered="#{not data.taxKeysKnown}">
+            <div class="app-field app-field-wide">
+              <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CheckTaxKey')}<span class="app-tag app-tag-red app-tag-inline"><i class="ti ti-alert-circle" aria-hidden="true" />#{ivy.cms.co('/Labels/Deviation')}</span></dt>
+              <dd><h:outputText id="detail-tax-key" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CheckTaxKeyDetail')}" /></dd>
+            </div>
+          </ui:fragment>
+          <ui:fragment rendered="#{not data.cashDiscountPresent}">
+            <div class="app-field app-field-wide">
+              <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CheckSkonto')}<span class="app-tag app-tag-red app-tag-inline"><i class="ti ti-alert-circle" aria-hidden="true" />#{ivy.cms.co('/Labels/Deviation')}</span></dt>
+              <dd>
+                <!-- Bestaetigung: Checkbox erlaubt (Dialog-Standard 7) -->
+                <p:selectBooleanCheckbox id="skonto-confirmed" value="#{data.invoice.noCashDiscountConfirmed}"
+                  itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/SkontoConfirm')}">
+                  <p:ajax event="change" listener="#{logic.neuBerechnen}" process="@this" update="@form:page-footer" />
+                </p:selectBooleanCheckbox>
+              </dd>
+            </div>
+          </ui:fragment>
+        </dl>
+      </p:panel>
+    </h:panelGroup>
+
+    <!-- Positionen mit Kontierungsvorschlag -->
+    <p:panel id="positions-fieldset" styleClass="i-panel" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/PositionsPanel')}">
+      <p class="app-intro">#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/PositionsHint')}</p>
+      <!-- Positionstabelle mit Eingaben je Zeile: Projektausnahme vom Tabellenstandard (kein Paginator, kein Zeilenklick) -->
+      <div class="app-table-scroll ui-fluid">
+        <p:dataTable id="positions-table" value="#{data.invoice.accountingPositions}" var="position" rowStyleClass="#{position.groupStyle}"
+          rowKey="#{position.positionNumber}" emptyMessage="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/NoPositions')}">
+          <p:column ariaHeaderText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Select')}" styleClass="app-col-select">
+            <p:selectBooleanCheckbox id="position-select" value="#{position.selected}" styleClass="app-no-dirty">
+              <p:ajax event="change" listener="#{logic.neuBerechnen}" process="@this" update="@form:positions-toolbar" />
+            </p:selectBooleanCheckbox>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Position')}" styleClass="app-col-index app-col-number">
+            <h:outputText id="position-number" value="#{position.positionNumber}" />
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Description')}" styleClass="app-col-input">
+            <h:outputText id="position-description" value="#{position.description}" rendered="#{not position.manual}" />
+            <p:inputText id="position-description-input" value="#{position.description}" rendered="#{position.manual}"
+              maxlength="200" placeholder="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Description')}" pt:aria-label="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Description')}">
+              <p:ajax event="change" process="@this" />
+            </p:inputText>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/NetAmountShort')}" styleClass="app-col-amount">
+            <h:outputText id="position-amount" value="#{position.totalPrice}" rendered="#{not position.manual}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+            <p:inputNumber id="position-amount-input" value="#{position.totalPrice}" rendered="#{position.manual}"
+              decimalPlaces="2" symbol=" €" symbolPosition="s" pt:aria-label="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/NetAmountShort')}">
+              <p:ajax event="change" listener="#{logic.neuBerechnen}" process="@this" update="@form:bookings-fieldset @form:tax-positions-fieldset @form:checks-area @form:page-footer" />
+            </p:inputNumber>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CostCenter')}" styleClass="app-col-input">
+            <p:selectOneMenu id="position-cost-center" value="#{position.costUnit}" autoWidth="false"
+              filter="true" filterMatchMode="contains">
+              <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+              <f:selectItems value="#{data.masterData.costUnits}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+              <p:ajax event="change" listener="#{logic.neuBerechnen}" process="@this" update="@form:bookings-fieldset @form:tax-positions-fieldset @form:checks-area @form:page-footer" />
+            </p:selectOneMenu>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/KoreCostCenter')}" styleClass="app-col-input">
+            <p:selectOneMenu id="position-kore-cost-center" value="#{position.costCenter}" autoWidth="false"
+              filter="true" filterMatchMode="contains">
+              <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+              <f:selectItems value="#{data.masterData.costCenters}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+              <p:ajax event="change" listener="#{logic.neuBerechnen}" process="@this" update="@form:bookings-fieldset @form:tax-positions-fieldset @form:checks-area @form:page-footer" />
+            </p:selectOneMenu>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Account')}" styleClass="app-col-input">
+            <p:selectOneMenu id="position-account" value="#{position.ledgerAccount}" autoWidth="false"
+              filter="true" filterMatchMode="contains">
+              <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+              <f:selectItems value="#{data.masterData.ledgerAccounts}" var="option" itemValue="#{option.value}" itemLabel="#{option.label}" />
+              <p:ajax event="change" listener="#{logic.neuBerechnen}" process="@this" update="@form:bookings-fieldset @form:tax-positions-fieldset @form:checks-area @form:page-footer" />
+            </p:selectOneMenu>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate')}" styleClass="app-col-input">
+            <p:selectOneMenu id="position-tax-rate" value="#{position.taxRate}" autoWidth="false"
+              filter="true" filterMatchMode="contains">
+              <f:selectItem itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate19')}" itemValue="#{19.0}" />
+              <f:selectItem itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate7')}" itemValue="#{7.0}" />
+              <f:selectItem itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate0')}" itemValue="#{0.0}" />
+              <p:ajax event="change" listener="#{logic.neuBerechnen}" process="@this" update="@form:bookings-fieldset @form:tax-positions-fieldset @form:checks-area @form:page-footer" />
+            </p:selectOneMenu>
+          </p:column>
+          <p:column styleClass="app-col-action" ariaHeaderText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/RemoveRow')}">
+            <p:commandButton id="position-remove" icon="ti ti-trash" actionListener="#{logic.positionEntfernen(position.positionNumber)}"
+              title="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/RemoveRow')}" ariaLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/RemoveRow')}"
+              process="@form" update="@form" styleClass="ui-button-secondary ui-button-flat" />
+          </p:column>
+        </p:dataTable>
+      </div>
+
+      <h:panelGroup id="positions-toolbar" layout="block" styleClass="i-flex i-flex-wrap i-gap i-justify-space-between">
+        <h:panelGroup id="positions-edit-actions" layout="block" styleClass="i-flex i-flex-wrap i-gap-2">
+          <p:commandButton id="add-row" actionListener="#{logic.positionHinzufuegen}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/AddRow')}"
+            process="@form" update="@form" icon="ti ti-plus" styleClass="ui-button-secondary" />
+          <p:commandButton id="remove-all" actionListener="#{logic.alleEntfernen}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/RemoveAll')}"
+            disabled="#{empty data.invoice.accountingPositions}" process="@form" update="@form" icon="ti ti-trash"
+            styleClass="ui-button-danger ui-button-outlined">
+            <p:confirm header="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/RemoveAllHeader')}" message="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/RemoveAllQuestion')}"
+              icon="ti ti-alert-triangle" />
+          </p:commandButton>
+          <p:commandButton id="reset-positions" actionListener="#{logic.kontierungZuruecksetzen}"
+            value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Reset')}" process="@form" update="@form" icon="ti ti-arrow-back-up"
+            styleClass="ui-button-secondary ui-button-flat">
+            <p:confirm header="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/ResetHeader')}" message="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/ResetQuestion')}"
+              icon="ti ti-alert-triangle" />
+          </p:commandButton>
+        </h:panelGroup>
+        <h:panelGroup id="positions-merge-actions" layout="block" styleClass="i-flex i-flex-wrap i-gap-2 i-align-self-center">
+          <h:outputText id="selected-count" value="#{data.selectedCount} #{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/SelectedCount')}"
+            styleClass="app-field-help i-align-self-center" />
+          <p:commandButton id="split" actionListener="#{logic.aufloesen}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Split')}"
+            disabled="#{data.selectedCount lt 1}" process="@form" update="@form" icon="ti ti-arrows-split"
+            styleClass="ui-button-secondary ui-button-flat" />
+          <!-- Alle zusammenfassen (JourFixe 04.12.2026): markiert alle Zeilen und oeffnet dasselbe Popup; Abbrechen laesst
+               die Markierung stehen (aufheben per Checkbox oder "Aufloesen") -->
+          <p:commandButton id="merge-all" actionListener="#{logic.alleMarkieren}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/MergeAll')}"
+            disabled="#{data.invoice.accountingPositions.size() lt 2}" process="@this positions-table"
+            update="positions-table positions-toolbar merge-fields"
+            oncomplete="if (!args.validationFailed) { PF('mergeDialog').show(); }"
+            icon="ti ti-select-all" styleClass="ui-button-secondary ui-button-flat" />
+          <p:commandButton id="merge" actionListener="#{logic.neuBerechnen}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Merge')}"
+            disabled="#{data.selectedCount lt 2}" process="@this positions-table" update="merge-fields"
+            oncomplete="if (!args.validationFailed) { PF('mergeDialog').show(); }"
+            icon="ti ti-arrows-join" styleClass="ui-button-secondary" />
+        </h:panelGroup>
+      </h:panelGroup>
+    </p:panel>
+
+    <!-- Abgeleitete Buchungen -->
+    <!-- Buchungen: standardmaessig eingeklappt, bei Bedarf aufklappbar (30.11.2026) -->
+    <p:panel id="bookings-fieldset" styleClass="i-panel" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/BookingsPanel')}"
+      toggleable="true" collapsed="true">
+      <div class="app-table-scroll">
+        <p:dataTable id="bookings-table" value="#{data.invoice.bookingPositions}" var="buchung" rowStyleClass="#{buchung.groupStyle}"
+          rowKey="#{buchung.positionNumber}" emptyMessage="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/NoBookings')}">
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Positions')}" styleClass="app-col-number">
+            <h:outputText id="booking-positions" value="#{buchung.positionsText}" />
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CostCenter')}" styleClass="app-col-number">
+            <h:outputText id="booking-cost-center" value="#{buchung.costUnit}" />
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/KoreCostCenter')}" styleClass="app-col-number">
+            <h:outputText id="booking-kore-cost-center" value="#{buchung.costCenter}" />
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Account')}" styleClass="app-col-number">
+            <h:outputText id="booking-account" value="#{buchung.ledgerAccount}" />
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxKey')}">
+            <h:outputText id="booking-tax-key" value="#{buchung.taxKey}" rendered="#{not empty buchung.taxKey}" />
+            <h:outputText id="booking-tax-key-open" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxKeyOpen')}"
+              rendered="#{empty buchung.taxKey}" styleClass="app-muted" />
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate')}" styleClass="app-col-narrow app-col-amount">
+            <h:outputText id="booking-tax-rate" value="#{buchung.taxRate}">
+              <f:convertNumber maxFractionDigits="0" />
+            </h:outputText>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/NetAmountShort')}" styleClass="app-col-amount">
+            <h:outputText id="booking-net" value="#{buchung.netAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Status')}">
+            <h:panelGroup id="booking-not-uniform" styleClass="app-tag app-tag-red" rendered="#{not buchung.uniform}">
+              <i class="ti ti-alert-circle" aria-hidden="true" />#{ivy.cms.co('/Labels/Deviation')}
+            </h:panelGroup>
+          </p:column>
+        </p:dataTable>
+      </div>
+      <dl class="app-fields">
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/SumNet')}</dt>
+          <dd>
+            <h:outputText id="sum-net" value="#{data.bookingsNetTotal}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/SumTax')}</dt>
+          <dd>
+            <h:outputText id="sum-tax" value="#{data.bookingsTaxTotal}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </dd>
+        </div>
+      </dl>
+    </p:panel>
+
+    <!-- Steuer je Steuerschluessel (FibuBelege-Steuerposition), einmal je Schluessel ermittelt; standardmaessig
+         eingeklappt (30.11.2026) -->
+    <p:panel id="tax-positions-fieldset" styleClass="i-panel" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxPositionsTitle')}"
+      toggleable="true" collapsed="true">
+      <div class="app-table-scroll">
+        <p:dataTable id="tax-positions-table" value="#{data.invoice.taxPositions}" var="steuer" rowKey="#{steuer.taxRate}"
+          emptyMessage="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/NoTaxPositions')}">
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxKey')}">
+            <h:outputText id="tax-key" value="#{steuer.taxKey}" rendered="#{not empty steuer.taxKey}" />
+            <h:panelGroup id="tax-key-open-group" rendered="#{empty steuer.taxKey}">
+              <h:outputText id="tax-key-open" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxKeyOpen')}" styleClass="app-muted" />
+              <span class="app-tag app-tag-red app-tag-inline"><i class="ti ti-alert-circle" aria-hidden="true" />#{ivy.cms.co('/Labels/Deviation')}</span>
+            </h:panelGroup>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxRate')}" styleClass="app-col-narrow app-col-amount">
+            <h:outputText id="tax-rate" value="#{steuer.taxRate}">
+              <f:convertNumber maxFractionDigits="0" />
+            </h:outputText>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/NetAmountShort')}" styleClass="app-col-amount">
+            <h:outputText id="tax-net" value="#{steuer.netAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxAmount')}" styleClass="app-col-amount">
+            <h:outputText id="tax-amount" value="#{steuer.taxAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxSource')}">
+            <h:outputText id="tax-source"
+              value="#{steuer.fromInvoice ? ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxSourceInvoice') : ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/TaxSourceCalculated')}" />
+          </p:column>
+        </p:dataTable>
+      </div>
+    </p:panel>
+
+    <!-- Zahlung und Einbehalt -->
+    <p:panel id="payment-fieldset" styleClass="i-panel" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/PaymentPanel')}">
+      <div class="i-grid i-gap i-grid-cols-2">
+        <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+          <p:outputLabel id="label-bank" for="bank" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/BankAccount')}" />
+          <p:selectOneMenu id="bank" value="#{data.invoice.iban}" filter="true" filterMatchMode="contains">
+            <f:selectItem itemLabel="#{ivy.cms.co('/Labels/PleaseSelect')}" itemValue="" noSelectionOption="true" />
+            <f:selectItems value="#{data.invoice.creditor.bankAccounts}" var="konto" itemValue="#{konto.iban}" itemLabel="#{konto.bankName} — #{konto.iban}" />
+            <p:ajax event="change" update="bank-message bank" />
+          </p:selectOneMenu>
+          <p:message id="bank-message" for="bank" styleClass="i-message" />
+        </h:panelGroup>
+        <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col">
+          <p:outputLabel id="label-payment-method" for="payment-method" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/PaymentMethod')}" />
+          <p:selectOneButton id="payment-method" value="#{data.invoice.paymentMethod}" unselectable="false">
+            <f:selectItem itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/PaymentTransfer')}" itemValue="UEBERWEISUNG" />
+            <f:selectItem itemLabel="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/PaymentDirectDebit')}" itemValue="LASTSCHRIFT" />
+            <p:ajax event="change" update="payment-method-message" />
+          </p:selectOneButton>
+          <p:message id="payment-method-message" for="payment-method" styleClass="i-message" />
+        </h:panelGroup>
+      </div>
+      <dl class="app-fields">
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/PaymentTerms')}</dt>
+          <dd><h:outputText id="payment-terms" value="#{data.invoice.paymentTerms}" /></dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/DueDate')}</dt>
+          <dd>
+            <h:outputText id="due-date" value="#{data.invoice.dueDate}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Skonto')}</dt>
+          <dd>
+            <h:outputText id="skonto-percent" value="#{data.invoice.cashDiscountPercent}">
+              <f:convertNumber maxFractionDigits="2" />
+            </h:outputText>
+            <h:outputText id="skonto-percent-sign" value=" % = " />
+            <h:outputText id="skonto-amount" value="#{data.invoice.cashDiscountAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+            <h:outputText id="skonto-until" value=" #{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Until')} " />
+            <h:outputText id="skonto-date" value="#{data.invoice.cashDiscountDate}">
+              <f:convertDateTime pattern="dd.MM.yyyy" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field">
+          <dt>#{ivy.cms.co('/Labels/Retention/SecurityPercent')}</dt>
+          <dd>
+            <h:outputText id="retention-percent" value="#{data.invoice.securityRetentionPercent}">
+              <f:convertNumber maxFractionDigits="2" />
+            </h:outputText>
+            <h:outputText id="retention-percent-sign" value=" % = " />
+            <h:outputText id="retention-amount" value="#{data.invoice.securityRetentionAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+            <div class="app-field-help">#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/RetentionHint')}</div>
+          </dd>
+        </div>
+        <!-- Sonstiger Einbehalt getrennt vom Sicherheitseinbehalt (JourFixe 27.11.2026, Nr. 30) -->
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Labels/Retention/Other')}</dt>
+          <dd>
+            <h:outputText id="other-retention" value="#{data.invoice.otherRetentionAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+            <h:panelGroup layout="block" styleClass="app-field-help" rendered="#{not empty data.invoice.otherRetentionReason}">#{data.invoice.otherRetentionReason}</h:panelGroup>
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Deductions')}</dt>
+          <dd>
+            <h:outputText id="deductions" value="#{data.invoice.reductionTotal}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </dd>
+        </div>
+        <div class="app-field app-field-number">
+          <dt>#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/PaymentAmount')}</dt>
+          <dd>
+            <h:outputText id="payment-amount" value="#{data.invoice.paymentAmount}">
+              <f:convertNumber type="currency" currencyCode="EUR" locale="de_DE" />
+            </h:outputText>
+          </dd>
+        </div>
+      </dl>
+    </p:panel>
+
+    <!-- Entscheidung: standardmaessig eingeklappt; app.js klappt es auf, wenn eines seiner Felder bei der
+         Pflichtfeld-Pruefung einen Fehler hat (app-open-on-error), sonst manuell (30.11.2026) -->
+    <p:panel id="decision-fieldset" styleClass="i-panel app-open-on-error" header="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/DecisionPanel')}"
+      toggleable="true" collapsed="true">
+      <p class="app-intro">#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/DecisionHint')}</p>
+      <h:panelGroup layout="block" styleClass="i-flex i-gap i-flex-col ui-fluid">
+        <p:outputLabel id="label-comment" for="comment" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Comment')}" />
+        <p:inputTextarea id="comment" value="#{data.comment}" rows="3" autoResize="true" maxlength="1000"
+          required="#{param['form:postpone'] ne null}"
+          requiredMessage="#{ivy.cms.co('/Labels/Validation/CommentRequired')}"
+          placeholder="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CommentHint')}">
+          <p:ajax event="change" update="comment-message comment" />
+        </p:inputTextarea>
+        <p:message id="comment-message" for="comment" styleClass="i-message" />
+      </h:panelGroup>
+    </p:panel>
+  </ui:define>
+
+  <ui:define name="aside">
+    <ui:include src="/layouts/includes/document-aside.xhtml">
+      <ui:param name="document" value="#{data.invoice.document}" />
+      <ui:param name="documentView" value="#{data.documentView}" />
+    </ui:include>
+  </ui:define>
+
+  <ui:define name="footer">
+    <!-- Gruppe mit ID fuer AJAX-Updates; display: contents, damit die Buttons in der Fussleiste ausgerichtet bleiben -->
+    <h:panelGroup id="page-footer" layout="block" styleClass="app-page-footer-group">
+      <h:outputText id="complete-blocked-hint" rendered="#{not data.completionPossible}"
+        value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/CompleteBlocked')}" styleClass="app-page-footer-hint" />
+      <p:commandButton id="postpone" actionListener="#{logic.zurueckstellen}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Postpone')}"
+        process="@form" update="@form" icon="ti ti-clock" styleClass="ui-button-secondary" />
+      <p:commandButton id="vorkontieren" actionListener="#{logic.vorkontieren}" value="#{ivy.cms.co('/Dialogs/mock_invoice_process/Vorkontierung/Complete')}"
+        disabled="#{not data.completionPossible}" process="@form" update="@form" icon="ti ti-check"
+        styleClass="ui-button-primary" />
+    </h:panelGroup>
+  </ui:define>
+</ui:composition>

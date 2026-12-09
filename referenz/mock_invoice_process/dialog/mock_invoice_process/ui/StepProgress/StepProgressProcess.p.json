@@ -1,0 +1,41 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "66C86232F6D29E3E",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "mock_invoice_process.ui.StepProgress.StepProgressData"
+  },
+  "elements" : [
+    {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start()",
+      "config" : {
+        "signature" : "start",
+        "guid" : "FDD80539BBC3BC1F"
+      },
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 64
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f2",
+          "to" : "f1"
+        }
+      ]
+    },
+    {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : {
+          "x" : 224,
+          "y" : 64
+        }
+      }
+    }
+  ]
+}

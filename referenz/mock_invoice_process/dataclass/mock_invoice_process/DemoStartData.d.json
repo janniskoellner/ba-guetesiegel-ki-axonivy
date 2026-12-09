@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "DemoStartData",
+  "namespace": "mock_invoice_process",
+  "comment": "Prozessdaten des Hilfsprozesses DemoStart: startet je gewählter Demo-Rechnung einen Fall InvoiceProcessing.",
+  "fields": [
+    {
+      "name": "keys",
+      "type": "java.util.List<String>",
+      "comment": "Noch zu startende Szenarien (DEMO-01 …)"
+    },
+    {
+      "name": "documentBase",
+      "comment": "Basis-URL der Rechnungs-PDFs (webContent/documents)"
+    },
+    {
+      "name": "invoice",
+      "type": "mock_invoice_process.model.Invoice",
+      "comment": "Rechnung des gerade gestarteten Szenarios"
+    },
+    {
+      "name": "masterData",
+      "type": "mock_invoice_process.model.MasterData",
+      "comment": "Stammdaten für den gestarteten Fall"
+    },
+    {
+      "name": "useRoles",
+      "type": "Boolean",
+      "comment": "Aufgaben nach Rollenkonzept (true) oder alle an Everybody (false)"
+    }
+  ]
+}

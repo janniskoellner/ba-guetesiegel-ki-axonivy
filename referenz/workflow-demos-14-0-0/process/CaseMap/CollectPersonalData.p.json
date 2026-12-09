@@ -14,7 +14,10 @@
           "isVisibleOnStartList" : false
         },
         "permission" : {
-          "anonymous" : false
+          "anonymous" : false,
+          "roles" : [
+            "AlleProzesse"
+          ]
         },
         "persistOnStart" : true,
         "task" : {

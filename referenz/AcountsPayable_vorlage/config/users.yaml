@@ -4,6 +4,10 @@ Users:
     Password: roger
     FullName: Roger Rabbit
     Mail: rabbit@test.com
+    Roles:
+      - AlleProzesse
   - Name: jannis
     Password: '1234'
     FullName: Jannis Köllner
+    Roles:
+      - AlleProzesse

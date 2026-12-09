@@ -13,6 +13,12 @@
         "request" : {
           "name" : "6b KI-Support-Ticket (Chatbot-Variante)",
           "description" : "Wie 6a, als Chatbot-Variante: Anfrage stellen → die KI ordnet das Ticket ein und legt eine Aufgabe für das passende Support-Team an."
+        },
+        "permission" : {
+          "anonymous" : false,
+          "roles" : [
+            "AlleProzesse"
+          ]
         }
       },
       "visual" : {

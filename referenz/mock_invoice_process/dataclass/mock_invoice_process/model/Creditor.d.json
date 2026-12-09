@@ -1,0 +1,101 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Creditor",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Kreditor (Lieferant/Subunternehmer) der Rechnung. Stammdaten kommen aus Stammdaten / ERP.",
+  "fields" : [ {
+      "name" : "creditorNumber",
+      "comment" : "Personenkonto / Kreditorenkonto (eindeutig je Kreditor; FibuBelege Position 350 kontonummer)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "name",
+      "comment" : "Name des Rechnungsstellers (pds_vorgang Lieferant/Bezeichnung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "street",
+      "comment" : "Straße und Hausnummer",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "postalCode",
+      "comment" : "Postleitzahl",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "city",
+      "comment" : "Ort",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "country",
+      "comment" : "Land (ISO-Code, z. B. DE)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "email",
+      "comment" : "E-Mail-Adresse, z. B. für die Benachrichtigung bei Ablehnung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "vatId",
+      "comment" : "Umsatzsteuer-Identifikationsnummer",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "taxNumber",
+      "comment" : "Steuernummer",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "supplierGroup",
+      "comment" : "Lieferantengruppe laut Stammdaten (Kreditor-Schlüsselung im ERP)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "subcontractor",
+      "type" : "Boolean",
+      "comment" : "Subunternehmer laut Lieferantengruppe (sonst Materiallieferant); Vorbelegung der Rechnungsart",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "iban",
+      "comment" : "IBAN der Hauptbankverbindung laut Stammdaten (Abgleich mit der IBAN auf der Rechnung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "bic",
+      "comment" : "BIC der Hauptbankverbindung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "bankName",
+      "comment" : "Name der Bank der Hauptbankverbindung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "bankAccounts",
+      "type" : "java.util.List<mock_invoice_process.model.BankAccount>",
+      "comment" : "Alle Bankverbindungen des Kreditors laut Stammdaten (Auswahl in der Vorkontierung)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "paymentTerms",
+      "comment" : "Zahlungsbedingung laut Stammdaten (später als Stammdaten / ERP-Nummer, offen)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "exemptionValidUntil",
+      "type" : "Date",
+      "comment" : "Freistellungsbescheinigung (§ 48b EStG) gültig bis; leer = keine Freistellung vorhanden",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "exemptionValidFrom",
+      "type" : "Date",
+      "comment" : "Freistellungsbescheinigung (§ 48b EStG) gültig ab",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "exemptionSecurityNumber",
+      "comment" : "Sicherheitsnummer der Freistellungsbescheinigung (8 oder 12 Ziffern), für die BZSt-Abfrage (EIBE)",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "exemptionState",
+      "comment" : "Bundesland des ausstellenden Finanzamts (EIBE-Länderschlüssel, Name oder Kürzel), für die BZSt-Abfrage",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "exemptionLastReminder",
+      "type" : "Date",
+      "comment" : "Datum der letzten Erinnerung an die Freistellungsbescheinigung",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "exemptionReminderCount",
+      "type" : "java.lang.Integer",
+      "comment" : "Anzahl der Erinnerungen an die Freistellungsbescheinigung",
+      "modifiers" : [ "PERSISTENT" ]
+    } ]
+}

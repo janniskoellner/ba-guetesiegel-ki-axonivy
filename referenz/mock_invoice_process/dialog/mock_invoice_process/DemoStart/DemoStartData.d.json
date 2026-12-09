@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "DemoStartData",
+  "namespace": "mock_invoice_process.DemoStart",
+  "comment": "Dialogdaten des Startdialogs der Demo.",
+  "fields": [
+    {
+      "name": "scenarios",
+      "type": "java.util.List<mock_invoice_process.demo.DemoScenario>",
+      "comment": "Die zehn Demo-Rechnungen"
+    },
+    {
+      "name": "keys",
+      "type": "java.util.List<String>",
+      "comment": "Ergebnis: zu startende Szenarien"
+    },
+    {
+      "name": "documentBase",
+      "comment": "Basis-URL der Rechnungs-PDFs"
+    },
+    {
+      "name": "errorMessage",
+      "comment": "Meldung, wenn nichts markiert ist"
+    },
+    {
+      "name": "useRoles",
+      "type": "Boolean",
+      "comment": "Auswahl: Rollenkonzept anwenden"
+    }
+  ]
+}

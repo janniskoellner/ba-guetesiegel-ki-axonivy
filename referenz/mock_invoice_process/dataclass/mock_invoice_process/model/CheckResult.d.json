@@ -1,0 +1,30 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "CheckResult",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Ergebnis eines automatischen Prüfpunkts der sachlichen Prüfung.",
+  "fields" : [
+    {
+      "name" : "code",
+      "comment" : "Prüfpunkt: Pflichtangaben, Empfaenger, Anschrift, Iban, Dublette, Rechnerisch, Baustelle, Bestellung (CMS-Label /Dialogs/mock_invoice_process/SachlichPruefen/Check<code>)",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "ok",
+      "type" : "Boolean",
+      "comment" : "Prüfpunkt ohne Abweichung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "detail",
+      "comment" : "Beschreibung der Abweichung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

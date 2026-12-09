@@ -1,0 +1,53 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "EarlierInvoice",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Frühere Rechnung / Abschlag desselben Kreditors für dasselbe Projekt.",
+  "fields" : [
+    {
+      "name" : "invoiceNumber",
+      "comment" : "Rechnungsnummer",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "description",
+      "comment" : "Bezeichnung, z. B. 1. Abschlagsrechnung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "invoiceDate",
+      "type" : "Date",
+      "comment" : "Rechnungsdatum",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "grossAmount",
+      "type" : "Double",
+      "comment" : "Betrag brutto",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "paidAmount",
+      "type" : "Double",
+      "comment" : "Gezahlt laut Finanzbuchhaltung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "url",
+      "comment" : "Link zum Dokument (DocuWare)",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

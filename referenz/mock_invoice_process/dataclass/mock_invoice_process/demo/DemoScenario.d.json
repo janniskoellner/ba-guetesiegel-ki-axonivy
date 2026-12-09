@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "DemoScenario",
+  "namespace": "mock_invoice_process.demo",
+  "comment": "Zeile des Startdialogs DemoStart: eine Demo-Rechnung mit ihrem festen Szenario.",
+  "fields": [
+    {
+      "name": "key",
+      "comment": "Schlüssel des Szenarios, DEMO-01 bis DEMO-10 (steht später in Invoice.invoiceId)"
+    },
+    {
+      "name": "number",
+      "type": "java.lang.Integer",
+      "comment": "Laufende Nummer 1 bis 10"
+    },
+    {
+      "name": "creditorName",
+      "comment": "Rechnungssteller"
+    },
+    {
+      "name": "invoiceNumber",
+      "comment": "Rechnungsnummer"
+    },
+    {
+      "name": "invoiceType",
+      "comment": "MATERIAL oder SUBUNTERNEHMER"
+    },
+    {
+      "name": "grossAmount",
+      "type": "Double",
+      "comment": "Bruttobetrag"
+    },
+    {
+      "name": "title",
+      "comment": "Kurztitel des Szenarios (CMS)"
+    },
+    {
+      "name": "description",
+      "comment": "Was an dieser Rechnung besonders ist (CMS)"
+    },
+    {
+      "name": "path",
+      "comment": "Erwarteter Weg durch die Dialoge (CMS)"
+    },
+    {
+      "name": "documentUrl",
+      "comment": "Link zum Rechnungs-PDF"
+    },
+    {
+      "name": "selected",
+      "type": "Boolean",
+      "comment": "Zum Starten markiert"
+    }
+  ]
+}

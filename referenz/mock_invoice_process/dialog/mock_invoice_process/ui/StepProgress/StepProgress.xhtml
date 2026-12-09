@@ -1,0 +1,31 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
+  xmlns:cc="jakarta.faces.composite" xmlns:ic="http://ivyteam.ch/jsf/component"
+  xmlns:p="primefaces">
+<cc:interface componentType="IvyComponent">
+  <!-- Read via cc.attrs only, not as start parameters (see input.ChoiceCheckboxes) -->
+  <!-- Steps and short text, e.g. steps="#{mockRechnungsSchritte.of(3, data.invoice)}"; typed so the XHTML validator can check step properties -->
+  <cc:attribute name="steps" type="mock_invoice_process.ui.ProgressSteps" required="true" />
+</cc:interface>
+
+<cc:implementation>
+  <!-- Numbered steps on a line that fills up to the current step; styles in webContent/resources/app/app.css (section 1, project part) -->
+  <h:panelGroup id="step-progress" layout="block" styleClass="step-progress">
+    <ol class="step-progress-list" aria-label="#{cc.attrs.steps.text}">
+      <ui:repeat value="#{cc.attrs.steps.items}" var="step">
+        <li class="step-progress-item step-progress-#{step.state}">
+          <span class="step-progress-marker">
+            <ui:fragment rendered="#{step.done}"><i class="ti ti-check" /></ui:fragment>
+            <ui:fragment rendered="#{not step.done}">#{step.number}</ui:fragment>
+          </span>
+          <span class="step-progress-title">#{step.title}</span>
+          <!-- Who edited the step and when (JourFixe 27.11.2026); not in the compact view -->
+          <ui:fragment rendered="#{step.edited}"><span class="step-progress-meta">#{step.user} · #{step.time}</span></ui:fragment>
+        </li>
+      </ui:repeat>
+    </ol>
+    <!-- "Schritt 3 von 5: Fachliche Prüfung": for screen readers and small screens -->
+    <div class="step-progress-compact" aria-hidden="true">#{cc.attrs.steps.text}</div>
+  </h:panelGroup>
+</cc:implementation>
+</html>

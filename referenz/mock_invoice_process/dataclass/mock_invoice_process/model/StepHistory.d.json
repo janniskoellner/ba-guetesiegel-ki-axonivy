@@ -1,0 +1,51 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "StepHistory",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Verlaufseintrag: ein bearbeiteter Prozessschritt mit Entscheidung, Benutzer und Zeitpunkt.",
+  "fields" : [
+    {
+      "name" : "step",
+      "comment" : "Schritt: SachlichPruefen, PruefungFreistellung, FachlichePruefung, ZweiteFachlichePruefung, Vorkontierung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "decision",
+      "comment" : "Entscheidung des Schritts, z. B. WEITER, FREIGEGEBEN, ABGELEHNT",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "reason",
+      "comment" : "Ablehnungsgrund (Code, Text im CMS /Labels/RejectionReason), nur bei Ablehnung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "comment",
+      "comment" : "Begründung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "user",
+      "comment" : "Benutzername",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "finishedAt",
+      "type" : "DateTime",
+      "comment" : "Zeitpunkt der Entscheidung",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

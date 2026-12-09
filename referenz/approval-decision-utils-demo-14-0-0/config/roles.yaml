@@ -2,3 +2,5 @@
 Roles:
   # Darf alle Demo-Prozesse starten, die nicht fuer die Studie freigegeben sind (User "studie" hat diese Rolle NICHT)
   - Id: AlleProzesse
+  # Studien-Teilnehmer (User "studie"); hier definiert, weil ticketRequest.ivp diese Rolle verlangt
+  - Id: Studie

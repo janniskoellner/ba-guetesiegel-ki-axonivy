@@ -1,0 +1,16 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "DocumentView",
+  "namespace" : "mock_invoice_process.ui",
+  "comment" : "Oberflächenzustand der Dokumentvorschau (welches Dokument gerade angezeigt wird).",
+  "fields" : [
+    {
+      "name" : "currentUrl",
+      "comment" : "URL des angezeigten Dokuments"
+    },
+    {
+      "name" : "currentFileName",
+      "comment" : "Dateiname des angezeigten Dokuments (Download)"
+    }
+  ]
+}

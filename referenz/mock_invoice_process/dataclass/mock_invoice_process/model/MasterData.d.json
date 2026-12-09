@@ -1,0 +1,48 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "MasterData",
+  "namespace" : "mock_invoice_process.model",
+  "comment" : "Stammdaten für die Auswahllisten der Dialoge; der aufrufende Prozess füllt sie aus Stammdaten / ERP.",
+  "fields" : [
+    {
+      "name" : "projects",
+      "type" : "java.util.List<mock_invoice_process.model.SelectOption>",
+      "comment" : "Projekte (Neuzuweisung in der fachlichen Prüfung)",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "siteManagers",
+      "type" : "java.util.List<mock_invoice_process.model.SelectOption>",
+      "comment" : "Bauleiter mit Projekt in parentValue",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "costUnits",
+      "type" : "java.util.List<mock_invoice_process.model.SelectOption>",
+      "comment" : "Kostenträger (Projekte inkl. Lager/Verwaltung)",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "costCenters",
+      "type" : "java.util.List<mock_invoice_process.model.SelectOption>",
+      "comment" : "Kostenstellen",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    },
+    {
+      "name" : "ledgerAccounts",
+      "type" : "java.util.List<mock_invoice_process.model.SelectOption>",
+      "comment" : "Sachkonten",
+      "modifiers" : [
+        "PERSISTENT"
+      ]
+    }
+  ]
+}

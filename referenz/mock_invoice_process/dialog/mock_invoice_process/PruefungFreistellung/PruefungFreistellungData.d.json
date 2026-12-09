@@ -1,0 +1,76 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "PruefungFreistellungData",
+  "namespace" : "mock_invoice_process.PruefungFreistellung",
+  "fields" : [
+    {
+      "name" : "invoice",
+      "type" : "mock_invoice_process.model.Invoice",
+      "comment" : "Rechnung"
+    },
+    {
+      "name" : "documentView",
+      "type" : "mock_invoice_process.ui.DocumentView",
+      "comment" : "Dokumentvorschau: angezeigtes Dokument"
+    },
+    {
+      "name" : "decision",
+      "comment" : "Entscheidung des Schritts"
+    },
+    {
+      "name" : "comment",
+      "comment" : "Begründung (Pflicht je nach Entscheidung)"
+    },
+    {
+      "name" : "emailSupplier",
+      "type" : "Boolean",
+      "comment" : "Lieferant bei Ablehnung per E-Mail informieren"
+    },
+    {
+      "name" : "rejectionReason",
+      "comment" : "Ablehnungsgrund (Code, Text im CMS /Labels/RejectionReason): Pflicht bei Ablehnung"
+    },
+    {
+      "name" : "comparison",
+      "type" : "java.util.List<mock_invoice_process.ui.ExemptionComparisonRow>",
+      "comment" : "Gegenüberstellung Stammdaten / ERP ↔ BZSt (EIBE), berechnet aus invoice.exemptionCheck"
+    },
+    {
+      "name" : "checkStatusClass",
+      "comment" : "Farbklasse der Status-Pill der BZSt-Prüfung (app-tag-*)"
+    },
+    {
+      "name" : "checkHint",
+      "comment" : "Hinweis zum Ergebnis der BZSt-Prüfung"
+    },
+    {
+      "name" : "checkHintLevel",
+      "comment" : "Stufe des Hinweises: info, warning oder error"
+    },
+    {
+      "name" : "certificatePresent",
+      "type" : "Boolean",
+      "comment" : "Freistellungsbescheinigung liegt vor (gültig)"
+    },
+    {
+      "name" : "expiredSince",
+      "type" : "Date",
+      "comment" : "Ablaufdatum einer abgelaufenen Freistellung"
+    },
+    {
+      "name" : "withholdingTaxPercent",
+      "type" : "Double",
+      "comment" : "Bauabzugsteuer in Prozent (§ 48 EStG)"
+    },
+    {
+      "name" : "deductionEnabled",
+      "type" : "Boolean",
+      "comment" : "Weiterleitung mit Kürzung"
+    },
+    {
+      "name" : "deductionPercent",
+      "type" : "Double",
+      "comment" : "Kürzung in Prozent (Standard = Bauabzugsteuer)"
+    }
+  ]
+}

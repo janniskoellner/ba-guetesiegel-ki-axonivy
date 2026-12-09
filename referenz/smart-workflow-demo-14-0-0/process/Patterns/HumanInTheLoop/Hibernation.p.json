@@ -94,6 +94,12 @@
         "request" : {
           "name" : "6e KI mit Mensch im Ablauf (Human in the Loop)",
           "description" : "Die KI schlägt drei Eissorten vor und legt eine Aufgabe an, in der ein Mensch die Entscheidung trifft."
+        },
+        "permission" : {
+          "anonymous" : false,
+          "roles" : [
+            "AlleProzesse"
+          ]
         }
       },
       "visual" : {

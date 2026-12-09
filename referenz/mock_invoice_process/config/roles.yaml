@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/roles.json
+Roles:
+  - Id: Verwaltung
+    Name: Verwaltung (sachliche Prüfung)
+  - Id: Bauleiter
+    Name: Bauleiter (fachliche Prüfung)
+  - Id: Geschaeftsfuehrung
+    Name: Geschäftsführung (Freistellung, 2. fachliche Prüfung)
+  - Id: Buchhaltung
+    Name: Buchhaltung (Vorkontierung)

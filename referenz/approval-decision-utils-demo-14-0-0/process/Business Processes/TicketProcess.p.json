@@ -10,10 +10,15 @@
       "name" : "ticketRequest.ivp",
       "config" : {
         "signature" : "ticketRequest",
+        "request" : {
+          "name" : "4 Ticket-Freigabe",
+          "description" : "Ticket beantragen → Review → Bestätigung → Ergebnis. Mehrstufige Freigabe mit Entscheidungshistorie."
+        },
         "permission" : {
           "anonymous" : false,
           "roles" : [
-            "AlleProzesse"
+            "AlleProzesse",
+            "Studie"
           ]
         },
         "case" : {
