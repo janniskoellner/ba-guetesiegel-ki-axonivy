@@ -1,2 +1,0 @@
-# Platzhalter: Die Engine läuft mit ihrer Standardkonfiguration (Demo-Modus).
-# Durch die ivy.yaml des Kollegen ersetzen, sobald sie vorliegt; danach: docker compose restart ivy

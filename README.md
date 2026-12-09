@@ -1,64 +1,68 @@
 # ba-guetesiegel-ki-axonivy
 
-Studienmaterial zur Bachelorarbeit „Konzeption eines Gütesiegels für KI-generierte Prozessanwendungen am Beispiel von Axon Ivy“. Für jeden Prüffall gibt es eine **Referenzlösung** (von Dritten entwickelt) und eine **KI-Variante** (per Vibecoding mit Claude erzeugt). Beide werden gleich gebaut, gleich deployt, gleich getestet und gleich gemessen.
+Studienmaterial zur Bachelorarbeit „Konzeption eines Gütesiegels für KI-generierte Prozessanwendungen am Beispiel von Axon Ivy“. Für jeden Prüffall gibt es eine **Referenzlösung** (von Hand entwickelt) und eine **KI-Variante** (per Vibecoding mit Claude erzeugt). Beide werden gleich gebaut, gleich deployt, gleich getestet und gleich gemessen.
 
 ## Aufbau
 
 ```
-.devcontainer/ Entwicklungsumgebung: Dev Container mit Axon Ivy Engine 14.0.0, Java 25, Maven, Claude Code
-cases/       Unterlagen je Prüffall (Stand alte Auswahl P00–P08, wird neu aufgesetzt)
-               fall.md        Steckbrief: Quelle, Commit, Lizenz, Abgrenzung, Voraussetzungen
+referenz/     Originale (Referenzlösungen) als Ivy-Projekte, je Projekt genau einmal; Änderungen nur dokumentiert in fall.md
+               .devcontainer/           eigener Dev Container (Engine 14.0.0, Java 25, Maven, Claude Code)
+               .claude/                 Claude-Einstellungen, Hooks und Skills
+               *-14-0-0                 öffentliche Projekte der Axon Ivy AG
+               AcountsPayable_vorlage   eigenes Schulungsprojekt (P06), braucht IvyLowCodeComponents
+               mock_invoice_process     internes Projekt (P08), Fremdsysteme simuliert
+               (alle übernommen aus der Testumgebung Ivytest)
+ki/          KI-Varianten, ein Ivy-Projekt je Prüffall
+               .devcontainer/, .claude/ identisch zu referenz/
+cases/       Unterlagen je Prüffall P01–P08
+               fall.md        Steckbrief: Herkunft, Abgrenzung, Voraussetzungen, Änderungen am Original
                aufgabe.md     Aufgabenbeschreibung für das Vibecoding
                protokoll.md   Prompts, Modell, Datum, manuelle Eingriffe
                testfaelle.md  fachliche Testfälle, identisch für beide Varianten
-reference/   Originale (Referenzlösungen) als Ivy-Projekte, je Projekt genau einmal, unverändert
-               *-14-0-0       öffentliche Projekte der Axon Ivy AG (übernommen aus der Testumgebung Ivytest)
-               kitamura       interner PoC (P07, Kunde A)
-generated/   KI-Varianten, ein Ivy-Projekt je Prüffall
 results/     screening/ (Projektsichtung) · measurements/ · ratings/ (Blindbewertung) · analysis/
-mocks/       Attrappen externer Dienste (DocuWare, natif.ai) mit Testdaten und Test-PDFs (für P07)
 scripts/     sichtung_messung.sh
-archive/     docker-compose/: frühere Umgebung (compose.yaml, ivy.yaml, deploy.sh, launcher.zip), nicht mehr in Gebrauch
 ```
 
 ## Prüffälle
 
-> Veraltet: Die Tabelle zeigt die alte Auswahl. Die Referenzen von P00–P06 und P08 sind aus `reference/` entfernt (in der Git-Historie bis Commit c0e4cd9).
+Verbindliche Auswahl vom 09.12.2026. Die Nummer entspricht dem Startnamen in der Dev-Workflow-UI.
 
-| Fall | Prozess | Referenz (`reference/…`) | KI-Variante (`generated/…`) |
-|---|---|---|---|
-| P00 | Pretest Quick-Start | `quick-start-tutorial` | `p00-pretest` |
-| P01 | Beschaffungsantrag | `workflow-demos` | `p01-beschaffungsantrag` |
-| P02 | Mitarbeiter-Onboarding/-Austritt | `workflow-demos` | `p02-onboarding` |
-| P03 | Bestellung mit Benachrichtigung | `workflow-demos` | `p03-bestellung` |
-| P04 | Bestellabwicklung mit Lager | `error-handling-demos` | `p04-bestellabwicklung` |
-| P05 | Urlaubsantrag mit Nebenschritten | `portal-developer-examples` (+ Portal) | `p05-urlaubsantrag` |
-| P06 | Lieferanten-Onboarding mit KI-Agenten | `smart-workflow-supplier-demo` (+ Smart Workflow) | `p06-lieferanten-onboarding` |
-| P07 | Eingangsrechnung bis zur fachlichen Freigabe (intern, Kunde A) | `kitamura` (+ IDP, DocuWare) | `p07-eingangsrechnung` |
-| P08 | Rechnungsprüfung Bau, Klick-Prototyp (intern, Kunde B) | `pvb_rechnungseingang` | `p08-rechnungspruefung` |
+| Fall | Prozess | Referenz (`referenz/…`) | Prozessdatei | Größe | Quelle |
+|---|---|---|---|---|---|
+| P01 | Urlaubsantrag | `portal-user-examples-14-0-0` | `Start Processes/LeaveRequest` | klein | öffentlich |
+| P02 | Beschaffungsantrag | `workflow-demos-14-0-0` | `Humantask/ProcurementRequestUserTask` | klein | öffentlich |
+| P03 | Mitarbeiter-Onboarding | `workflow-demos-14-0-0` | `Trigger/NewEmployee` + `Trigger/ParkingLotReservation` | klein | öffentlich |
+| P04 | Ticket-Freigabe | `approval-decision-utils-demo-14-0-0` | `Business Processes/TicketProcess` | mittel | öffentlich |
+| P05 | Bestellabwicklung | `workflow-demos-14-0-0` | `BusinessNotification/OrderProcess` | mittel | öffentlich |
+| P06 | Rechnungsfreigabe, einfach | `AcountsPayable_vorlage` | `AcountsPayable/InvoiceProcessing` | mittel | eigen |
+| P07 | KI-Support-Anfrage | `smart-workflow-demo-14-0-0` | `Business/AxonIvySupport` | mittel | öffentlich |
+| P08 | Rechnungseingang, komplex | `mock_invoice_process` | `DemoStart` + `InvoiceProcessing` | groß | intern |
 
-P00–P06 sind öffentliche Projekte der Axon Ivy AG. P07 und P08 sind interne Projekte der Wertschöpfer IT GmbH (vertraulich, Sperrvermerk); P08 ist ein Klick-Prototyp ohne durchgängige Prozesslogik. P01–P03 teilen sich ein Referenzprojekt. Bei P07 wird nur ein Teilprozess bewertet, weil der PoC danach unvollständig ist. Was genau zum Prüfobjekt gehört, steht in `cases/Pxx/fall.md`.
+**Reserve**, falls Zeit für 10 Fälle bleibt: `Humantask/ProcurementRequestParallel` (Beschaffung mit parallelen Aufgaben) und `Signal/NewEmployee` + `Signal/KeyCardDelivery` (Onboarding per Signal), beide in `workflow-demos-14-0-0`.
+
+Öffentlich verfügbare Projekte können in den Trainingsdaten des KI-Modells enthalten sein. Das wird in der Arbeit als Einschränkung genannt. Was genau zum Prüfobjekt gehört, steht in `cases/Pxx/fall.md`. Frühere Auswahlen (u. a. Kitamura, pvb_rechnungseingang, Attrappen in `mocks/`) sind nur noch in der Git-Historie (bis Commit 2e959cb).
 
 ## Ausführen
 
-Das Repository in VS Code öffnen und „Reopen in Container“ wählen. Der Dev Container installiert die Axon Ivy Engine 14.0.0 und die Axon-Ivy-Extension; die Extension startet die Engine und deployt alle Ivy-Projekte im Workspace in die Entwickler-Applikation.
+`referenz/` und `ki/` haben je einen eigenen, identischen Dev Container. Den jeweiligen Ordner (nicht das ganze Repository) in VS Code öffnen und „Reopen in Container“ wählen. Der Container sieht nur diesen Ordner; `cases/`, `results/` und der andere Ordner sind darin nicht vorhanden. Git läuft deshalb nur außerhalb der Container. Der Dev Container installiert die Axon Ivy Engine 14.0.0 und die Axon-Ivy-Extension; die Extension startet die Engine und deployt alle Ivy-Projekte im Ordner in die Entwickler-Applikation.
 
-- **Prozesse starten:** Dev-Workflow-UI unter `http://localhost:8080/~Developer-<workspace>/dev-workflow-ui/faces/home.xhtml` (Port 8080 wird weitergeleitet).
-- **Verwaltung:** Engine Cockpit unter `http://localhost:8080/system/engine-cockpit`.
+- **Prozesse starten:** Dev-Workflow-UI unter `http://localhost:<port>/~Developer-referenz/dev-workflow-ui/faces/home.xhtml` bzw. `~Developer-ki/…`. Der erste Container bekommt Port 8080, ein zweiter gleichzeitig laufender einen anderen (z. B. 8081); der tatsächliche Port steht im Reiter „Ports“.
+- **Verwaltung:** Engine Cockpit unter `http://localhost:<port>/system/engine-cockpit`.
 - **Engine-Konfiguration:** `.devcontainer/setup-engine-config.sh` (läuft nach jedem Container-Rebuild, schaltet die PrimeFaces-CSP ab).
 - **Claude-Hooks:** `.claude/hooks/protect-ivy-versions.py` verhindert Änderungen an Ivy-Versionen, `.claude/hooks/report-file-changes.py` meldet jede geänderte Datei.
-- **Externe Dienste (P07):** Die Attrappen in `mocks/` laufen im Dev Container noch nicht automatisch.
+- **Claude-Konfiguration:** Beide Container nutzen dasselbe Docker-Volume `axonivy-claude-config` (Anmeldung, Einstellungen, Verlauf).
+- **Externe Dienste:** P07 braucht einen OpenAI-Schlüssel als Engine-Variable; P06 braucht für einen vollständigen Durchlauf Internet (genderize.io) und Daten in CreditorDB. P08 simuliert alle Fremdsysteme selbst.
 
-Die frühere Umgebung mit `docker compose` (Engine 14.0.2, eine Applikation je Fall und Variante, Startseite `launcher`) liegt unter `archive/docker-compose/`.
+Die frühere Umgebung mit `docker compose` (Engine 14.0.2) ist nur noch in der Git-Historie.
 
 ## Entwickeln (VS Code)
 
-- **Immer nur ein Projekt öffnen:** z. B. `generated/p01-beschaffungsantrag`, nie `reference/` und `generated/` zusammen.
+- **Nie beide Ordner zusammen öffnen:** `referenz/` und `ki/` immer getrennt, jeweils in ihrem eigenen Container.
 - **Eigene Projekt-IDs:** KI-Projekte bekommen eine eigene `groupId`/`artifactId` (z. B. `de.wertschoepfer.ba` / `p01-beschaffungsantrag`).
-- **Originale unverändert lassen:** Die Projekte in `reference/` werden nicht verändert.
+- **Originale nur dokumentiert ändern:** Jede Änderung an `referenz/` steht mit Grund und Urheber in `cases/Pxx/fall.md`.
 
 ## Regeln für die Studie
 
 - **Gleiche Bedingungen:** gleiche Engine-Version, gleiches Build- und Deploy-Verfahren, gleiche Testfälle und gleiche Messkonfiguration für beide Varianten.
 - **Nachvollziehbarkeit:** Jede KI-Variante entsteht nur aus `aufgabe.md`. Jeder Prompt und jeder manuelle Eingriff steht in `protokoll.md`.
-- **Keine Geheimnisse ins Repository:** API-Keys (z. B. LLM-Key für P06) nur als Variable in der Engine setzen. Die Zuordnung der Blindbewertung (`results/ratings/zuordnung`) bleibt intern.
+- **Keine Geheimnisse ins Repository:** API-Keys (z. B. OpenAI-Schlüssel für P07) nur als Variable in der Engine setzen. Die Zuordnung der Blindbewertung (`results/ratings/zuordnung`) bleibt intern.

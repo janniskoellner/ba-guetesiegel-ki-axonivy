@@ -1,5 +1,0 @@
-# Im Portal sichtbare Startprozesse dieses Falls (Datei unter process/ : Signatur).
-# scripts/deploy.sh blendet in der Build-Kopie alle anderen Startprozesse des Projekts aus
-# (Ivy-Option „In Startliste anzeigen“ = aus). reference/ bleibt unverändert.
-Signal/NewEmployee.p.json:addUser
-Signal/QuitEmployee.p.json:start

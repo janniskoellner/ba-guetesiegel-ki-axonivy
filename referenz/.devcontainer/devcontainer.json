@@ -1,0 +1,61 @@
+{
+  "name": "Axon Ivy",
+
+  "image": "mcr.microsoft.com/devcontainers/base:trixie",
+
+  "forwardPorts": [
+    8080
+  ],
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    },
+
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "25",
+      "installMaven": "true",
+      "jdkDistro": "tem"
+    },
+
+    "ghcr.io/axonivy/devcontainer-features/engine:1": {
+      "downloadUrl": "https://developer.axonivy.com/permalink/14.0.0/axonivy-engine-slim.zip"
+    },
+
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.claude && chmod +x .devcontainer/setup-engine-config.sh && ./.devcontainer/setup-engine-config.sh",
+
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "axonivy.vscode-designer-14@140.0.2026092511",
+        "anthropic.claude-code"
+      ],
+      "settings": {
+        "axonivy.engine.runByExtension": true,
+        "axonivy.engine.releaseTrain": "/usr/lib/axonivy-engine",
+        "java.jdt.ls.java.home": "/usr/local/sdkman/candidates/java/current",
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-25",
+            "path": "/usr/local/sdkman/candidates/java/current",
+            "default": true
+          }
+        ],
+        "java.configuration.updateBuildConfiguration": "automatic"
+      }
+    }
+  },
+
+  "mounts": [
+    "source=axonivy-claude-config,target=/home/vscode/.claude,type=volume"
+  ],
+
+  "remoteUser": "vscode"
+}
